@@ -1917,11 +1917,12 @@ const tableViewButton = document.querySelector('#table-view-button');
 const tableView = document.querySelector('#table-view');
 const benchmarkCsvSelect = document.querySelector('#benchmark-csv-select');
 const benchmarkTableElement = document.querySelector('#benchmark-table');
+const satTotalsReport = document.querySelector('#sat-totals-report');
 const tableStatus = document.querySelector('#table-status');
 let benchmarkTable;
 let benchmarkTableRequest = 0;
-let loadedBenchmarkCsv = '';
-let loadingBenchmarkCsv = '';
+let loadedBenchmarkDataset = '';
+let loadingBenchmarkDataset = '';
 
 function parseBenchmarkTableCsv(csvText) {
 	const { headers, rows } = parseCsv(csvText);
@@ -1939,17 +1940,20 @@ function parseBenchmarkTableCsv(csvText) {
 	return { headers, data };
 }
 
-async function loadBenchmarkTableCsv() {
+async function loadBenchmarkDataset() {
 	const fileName = benchmarkCsvSelect.value;
 	const label = benchmarkCsvSelect.options[benchmarkCsvSelect.selectedIndex]?.textContent ?? fileName;
 	const request = ++benchmarkTableRequest;
-	loadingBenchmarkCsv = fileName;
-	loadedBenchmarkCsv = '';
+	loadingBenchmarkDataset = fileName;
+	loadedBenchmarkDataset = '';
 	if (benchmarkTable) {
 		benchmarkTable.destroy();
 		benchmarkTable = undefined;
 	}
 	benchmarkTableElement.replaceChildren();
+	benchmarkTableElement.hidden = true;
+	satTotalsReport.textContent = '';
+	satTotalsReport.hidden = true;
 	tableStatus.textContent = `Loading ${label}...`;
 
 	try {
@@ -1957,8 +1961,17 @@ async function loadBenchmarkTableCsv() {
 		const response = await fetch(csvUrl);
 		if (!response.ok) throw new Error(`Request failed with status ${response.status}.`);
 
-		const { headers, data } = parseBenchmarkTableCsv(await response.text());
+		const responseText = await response.text();
 		if (request !== benchmarkTableRequest) return;
+		if (fileName.endsWith('.txt')) {
+			satTotalsReport.textContent = responseText;
+			satTotalsReport.hidden = false;
+			loadedBenchmarkDataset = fileName;
+			tableStatus.textContent = 'SAT totals report loaded.';
+			return;
+		}
+
+		const { headers, data } = parseBenchmarkTableCsv(responseText);
 
 		const columns = headers.map(field => ({
 			title: field,
@@ -1973,6 +1986,7 @@ async function loadBenchmarkTableCsv() {
 				: { sorter: 'number' }),
 		}));
 
+		benchmarkTableElement.hidden = false;
 		benchmarkTable = new Tabulator(benchmarkTableElement, {
 			data,
 			columns,
@@ -1985,14 +1999,14 @@ async function loadBenchmarkTableCsv() {
 			paginationCounter: 'rows',
 			placeholder: 'No rows in this dataset.',
 		});
-		loadedBenchmarkCsv = fileName;
+		loadedBenchmarkDataset = fileName;
 		tableStatus.textContent = `${data.length.toLocaleString()} rows · ${headers.length.toLocaleString()} columns`;
 	} catch (error) {
 		if (request !== benchmarkTableRequest) return;
 		console.error(`Unable to load benchmarking dataset "${fileName}":`, error);
 		tableStatus.textContent = `Unable to load ${label}: ${error.message}`;
 	} finally {
-		if (request === benchmarkTableRequest) loadingBenchmarkCsv = '';
+		if (request === benchmarkTableRequest) loadingBenchmarkDataset = '';
 	}
 }
 
@@ -2004,8 +2018,8 @@ function setActiveView(view) {
 	tableViewButton.setAttribute('aria-pressed', String(isTableView));
 
 	if (isTableView) {
-		if (loadedBenchmarkCsv !== benchmarkCsvSelect.value && loadingBenchmarkCsv !== benchmarkCsvSelect.value) {
-			void loadBenchmarkTableCsv();
+		if (loadedBenchmarkDataset !== benchmarkCsvSelect.value && loadingBenchmarkDataset !== benchmarkCsvSelect.value) {
+			void loadBenchmarkDataset();
 		}
 	} else {
 		window.requestAnimationFrame(() => map.invalidateSize());
@@ -2014,4 +2028,5 @@ function setActiveView(view) {
 
 mapViewButton.addEventListener('click', () => setActiveView('map'));
 tableViewButton.addEventListener('click', () => setActiveView('table'));
-benchmarkCsvSelect.addEventListener('change', () => void loadBenchmarkTableCsv());
+benchmarkCsvSelect.addEventListener('change', () => void loadBenchmarkDataset());
+setActiveView('table');

@@ -39,12 +39,12 @@
 			<h1>Lancashire BHS invertebrate benchmarking</h1>
 		</div>
 		<nav class="view-switch" aria-label="Choose map or table view">
-			<button id="map-view-button" type="button" aria-pressed="true">Map</button>
-			<button id="table-view-button" type="button" aria-pressed="false">Data table</button>
+			<button id="table-view-button" type="button" aria-pressed="true">Data table</button>
+			<button id="map-view-button" type="button" aria-pressed="false">Map</button>
 		</nav>
 	</header>
 
-	<main class="workspace" data-view="map">
+	<main class="workspace" data-view="table">
 		<aside class="sidebar" aria-label="Map controls">
 			<!-- <section class="intro">
 				<p class="eyebrow">EXPLORE THE LANDSCAPE</p>
@@ -212,11 +212,11 @@
 			<div class="coordinate-readout" id="coordinates">54.05° N&nbsp; · &nbsp;2.80° W</div>
 		</section>
 
-		<section class="table-view" id="table-view" aria-labelledby="table-view-heading" hidden>
+		<section class="table-view" id="table-view" aria-labelledby="table-view-heading">
 			<div class="table-toolbar">
 				<div class="table-view-copy">
 					<h2 id="table-view-heading">Benchmarking data</h2>
-					<p>Browse and sort the site statistics used by the map.</p>
+					<p>Browse and sort the site statistics.</p>
 				</div>
 				<label class="table-source-picker" for="benchmark-csv-select">
 					<span>Dataset</span>
@@ -225,10 +225,12 @@
 						<option value="sat-sites-sssi-in-lern.csv">SSSI sites in LERN</option>
 						<option value="sat-sites-tetrads.csv">Tetrads</option>
 						<option value="sat-sites-monads.csv">Monads</option>
+						<option value="sat-totals.txt">SAT totals report</option>
 					</select>
 				</label>
 			</div>
 			<div id="benchmark-table" aria-label="Selected benchmarking dataset"></div>
+			<pre class="sat-totals-report" id="sat-totals-report" aria-label="SAT totals report" hidden></pre>
 			<p class="table-status" id="table-status" role="status" aria-live="polite">Choose a dataset to load its statistics.</p>
 		</section>
 	</main>

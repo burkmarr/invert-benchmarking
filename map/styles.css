@@ -712,6 +712,10 @@ body {
 	border-radius: 7px;
 }
 
+#benchmark-table[hidden] {
+	display: none;
+}
+
 #benchmark-table .tabulator {
 	height: 100%;
 	border: 0;
@@ -726,6 +730,28 @@ body {
 
 #benchmark-table .tabulator .tabulator-row.tabulator-row-even {
 	background: #f8faf9;
+}
+
+.sat-totals-report {
+	min-width: 0;
+	min-height: 0;
+	flex: 1 1 auto;
+	margin: 0;
+	padding: 16px 18px;
+	overflow: auto;
+	color: #344b57;
+	background: #fff;
+	border: 1px solid #dfe6e8;
+	border-radius: 7px;
+	font-family: "Cascadia Code", Consolas, monospace;
+	font-size: 12px;
+	line-height: 1.55;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.sat-totals-report[hidden] {
+	display: none;
 }
 
 .table-status {

@@ -54,7 +54,7 @@ const siteDefs = {
 
 const lastNYears = 50;
 const currentYear = new Date().getFullYear();
-const reportTxt = "E:\\Tanyptera\\benchmarking\\data\\sat-totals.txt";
+const reportTxt = "E:\\Tanyptera\\benchmarking\\map\\data\\benchmarking\\sat-totals.txt";
 const sitesReportCsv = "E:\\Tanyptera\\benchmarking\\map\\data\\benchmarking\\sat-sites-<suffix>.csv";
 const osgb36Crs = '+proj=tmerc +lat_0=49 +lon_0=-2 +k=0.9996012717 +x_0=400000 +y_0=-100000 +ellps=airy +datum=OSGB36 +units=m +no_defs';
 

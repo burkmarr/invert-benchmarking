@@ -5,10 +5,11 @@ selectable vector overlays; multiple overlays can be enabled at once. It uses
 MapLibre GL through
 `@maplibre/maplibre-gl-leaflet`; OpenStreetMap and OpenTopoMap are available as
 basemaps.
-Use **Map** and **Data table** in the header to switch between the map and
-benchmarking CSVs. The table view can display the BHS, SSSI-in-LERN, tetrad, or
-monad statistics from `data/benchmarking/`; sort columns or filter site names
-in the Tabulator table.
+The app opens in **Data table** view with the BHS dataset selected. Use **Data
+table** and **Map** in the header to switch between the benchmarking data and
+map. The dataset picker displays the BHS, SSSI-in-LERN, tetrad, or monad CSV in
+a sortable, filterable Tabulator table, or shows `data/benchmarking/sat-totals.txt`
+as formatted text.
 The **Greyscale** checkbox applies to whichever basemap is selected.
 The selected basemap, greyscale setting, and opacity are saved in browser
 storage and restored on the next visit.
