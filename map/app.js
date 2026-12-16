@@ -1720,6 +1720,18 @@ benchmarkBorderWidthInput.addEventListener('input', () => {
 benchmarkBorderWidthInput.addEventListener('change', saveBenchmarkSharedStyle);
 void populateBenchmarkColumns();
 
+function closeLayerStylePanels() {
+	for (const list of layerLists) {
+		for (const entry of list.querySelectorAll('.layer-entry')) {
+			const settingsPanel = entry.querySelector('.layer-settings');
+			const styleButton = entry.querySelector('.layer-swatch-button');
+			if (!settingsPanel || !styleButton) continue;
+			settingsPanel.hidden = true;
+			styleButton.setAttribute('aria-expanded', 'false');
+		}
+	}
+}
+
 function createLayerControl(layer, layerList) {
 	const entry = document.createElement('div');
 	entry.className = 'layer-entry';
@@ -1819,15 +1831,7 @@ function createLayerControl(layer, layerList) {
 	const styleButton = row.querySelector('.layer-swatch-button');
 	styleButton.addEventListener('click', () => {
 		const shouldOpen = settingsPanel.hidden;
-		for (const list of layerLists) {
-			for (const otherEntry of list.querySelectorAll('.layer-entry')) {
-				const otherSettingsPanel = otherEntry.querySelector('.layer-settings');
-				const otherStyleButton = otherEntry.querySelector('.layer-swatch-button');
-				if (!otherSettingsPanel || !otherStyleButton) continue;
-				otherSettingsPanel.hidden = true;
-				otherStyleButton.setAttribute('aria-expanded', 'false');
-			}
-		}
+		closeLayerStylePanels();
 		if (shouldOpen) {
 			settingsPanel.hidden = false;
 			styleButton.setAttribute('aria-expanded', 'true');
@@ -1882,6 +1886,12 @@ for (const layer of bapLayers) {
 for (const layer of lnrsLayers) {
 	createLayerControl(layer, lnrsLayerOptions);
 }
+
+document.addEventListener('pointerdown', event => {
+	if (!(event.target instanceof Element)) return;
+	if (event.target.closest('.layer-entry .layer-settings, .layer-entry .layer-swatch-button')) return;
+	closeLayerStylePanels();
+});
 
 const coordinates = document.querySelector('#coordinates');
 map.on('mousemove', event => {
