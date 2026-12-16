@@ -10,6 +10,10 @@ table** and **Map** in the header to switch between the benchmarking data and
 map. The dataset picker displays the BHS, SSSI-in-LERN, tetrad, or monad CSV in
 a sortable, filterable Tabulator table, or shows `data/benchmarking/sat-totals.txt`
 as formatted text.
+When a non-site column is sorted, **Highlight top N% on sort** highlights its
+cells and the corresponding site names for that share of the sorted rows (10%
+by default); enter a whole-number percentage from 1 to 100. Sorting by site
+name does not highlight cells.
 The **Greyscale** checkbox applies to whichever basemap is selected.
 The selected basemap, greyscale setting, and opacity are saved in browser
 storage and restored on the next visit.

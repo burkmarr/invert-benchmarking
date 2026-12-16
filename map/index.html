@@ -218,16 +218,25 @@
 					<h2 id="table-view-heading">Benchmarking data</h2>
 					<p>Browse and sort the site statistics.</p>
 				</div>
-				<label class="table-source-picker" for="benchmark-csv-select">
-					<span>Dataset</span>
-					<select id="benchmark-csv-select">
-						<option value="sat-sites-bhs.csv">BHS sites</option>
-						<option value="sat-sites-sssi-in-lern.csv">SSSI sites in LERN</option>
-						<option value="sat-sites-tetrads.csv">Tetrads</option>
-						<option value="sat-sites-monads.csv">Monads</option>
-						<option value="sat-totals.txt">SAT totals report</option>
-					</select>
-				</label>
+				<div class="table-controls">
+					<label class="table-source-picker" for="benchmark-csv-select">
+						<span>Dataset</span>
+						<select id="benchmark-csv-select">
+							<option value="sat-sites-bhs.csv">BHS sites</option>
+							<option value="sat-sites-sssi-in-lern.csv">SSSI sites in LERN</option>
+							<option value="sat-sites-tetrads.csv">Tetrads</option>
+							<option value="sat-sites-monads.csv">Monads</option>
+							<option value="sat-totals.txt">SAT totals report</option>
+						</select>
+					</label>
+					<label class="table-highlight-picker" for="highlight-top-percent">
+						<span>Highlight top N% on sort</span>
+						<span class="table-percent-input">
+							<input id="highlight-top-percent" type="number" min="1" max="100" step="1" value="10" required aria-label="Top percentage to highlight">
+							<span aria-hidden="true">%</span>
+						</span>
+					</label>
+				</div>
 			</div>
 			<div id="benchmark-table" aria-label="Selected benchmarking dataset"></div>
 			<pre class="sat-totals-report" id="sat-totals-report" aria-label="SAT totals report" hidden></pre>

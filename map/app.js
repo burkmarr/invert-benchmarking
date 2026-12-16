@@ -1919,10 +1919,12 @@ const benchmarkCsvSelect = document.querySelector('#benchmark-csv-select');
 const benchmarkTableElement = document.querySelector('#benchmark-table');
 const satTotalsReport = document.querySelector('#sat-totals-report');
 const tableStatus = document.querySelector('#table-status');
+const highlightTopPercentInput = document.querySelector('#highlight-top-percent');
 let benchmarkTable;
 let benchmarkTableRequest = 0;
 let loadedBenchmarkDataset = '';
 let loadingBenchmarkDataset = '';
+let activeSortField = '';
 
 function parseBenchmarkTableCsv(csvText) {
 	const { headers, rows } = parseCsv(csvText);
@@ -1940,10 +1942,31 @@ function parseBenchmarkTableCsv(csvText) {
 	return { headers, data };
 }
 
+function updateTopSortedColumnHighlights() {
+	if (!benchmarkTable) return;
+
+	benchmarkTableElement.querySelectorAll('.top-sort-highlight').forEach(cell => {
+		cell.classList.remove('top-sort-highlight');
+	});
+	if (!activeSortField || activeSortField === 'site' || !highlightTopPercentInput.checkValidity()) return;
+
+	const percentage = highlightTopPercentInput.valueAsNumber;
+	const rows = benchmarkTable.getRows('active');
+	const highlightCount = Math.ceil(rows.length * percentage / 100);
+	for (const row of rows.slice(0, highlightCount)) {
+		const sortedCell = row.getCell(activeSortField);
+		const siteNameCell = row.getCell('site');
+		if (sortedCell) sortedCell.getElement().classList.add('top-sort-highlight');
+		if (siteNameCell) siteNameCell.getElement().classList.add('top-sort-highlight');
+	}
+}
+
 async function loadBenchmarkDataset() {
 	const fileName = benchmarkCsvSelect.value;
 	const label = benchmarkCsvSelect.options[benchmarkCsvSelect.selectedIndex]?.textContent ?? fileName;
 	const request = ++benchmarkTableRequest;
+	activeSortField = '';
+	highlightTopPercentInput.disabled = fileName.endsWith('.txt');
 	loadingBenchmarkDataset = fileName;
 	loadedBenchmarkDataset = '';
 	if (benchmarkTable) {
@@ -1983,7 +2006,10 @@ async function loadBenchmarkDataset() {
 					headerFilter: 'input',
 					headerFilterPlaceholder: 'Filter sites',
 				}
-				: { sorter: 'number' }),
+				: {
+					sorter: 'number',
+					headerSortStartingDir: 'desc',
+				}),
 		}));
 
 		benchmarkTableElement.hidden = false;
@@ -1999,6 +2025,12 @@ async function loadBenchmarkDataset() {
 			paginationCounter: 'rows',
 			placeholder: 'No rows in this dataset.',
 		});
+		benchmarkTable.on('dataSorted', sorters => {
+			activeSortField = sorters[0]?.field ?? '';
+			updateTopSortedColumnHighlights();
+		});
+		benchmarkTable.on('dataFiltered', updateTopSortedColumnHighlights);
+		benchmarkTable.on('renderComplete', updateTopSortedColumnHighlights);
 		loadedBenchmarkDataset = fileName;
 		tableStatus.textContent = `${data.length.toLocaleString()} rows · ${headers.length.toLocaleString()} columns`;
 	} catch (error) {
@@ -2029,4 +2061,17 @@ function setActiveView(view) {
 mapViewButton.addEventListener('click', () => setActiveView('map'));
 tableViewButton.addEventListener('click', () => setActiveView('table'));
 benchmarkCsvSelect.addEventListener('change', () => void loadBenchmarkDataset());
+highlightTopPercentInput.addEventListener('input', () => {
+	highlightTopPercentInput.setCustomValidity('');
+});
+highlightTopPercentInput.addEventListener('change', () => {
+	const percentage = highlightTopPercentInput.valueAsNumber;
+	if (!highlightTopPercentInput.checkValidity() || !Number.isInteger(percentage)) {
+		highlightTopPercentInput.setCustomValidity('Enter a whole number from 1 to 100.');
+		highlightTopPercentInput.reportValidity();
+		return;
+	}
+	highlightTopPercentInput.setCustomValidity('');
+	updateTopSortedColumnHighlights();
+});
 setActiveView('table');
