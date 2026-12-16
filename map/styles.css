@@ -139,6 +139,44 @@ body {
 	color: #a8c0ce;
 }
 
+.view-switch {
+	display: flex;
+	flex: 0 0 auto;
+	gap: 3px;
+	margin-left: auto;
+	padding: 3px;
+	background: rgb(255 255 255 / 10%);
+	border: 1px solid rgb(255 255 255 / 14%);
+	border-radius: 8px;
+}
+
+.view-switch button {
+	min-width: 76px;
+	padding: 7px 10px;
+	color: #dce6ea;
+	background: transparent;
+	border: 0;
+	border-radius: 5px;
+	font: inherit;
+	font-size: 11px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.view-switch button:hover {
+	background: rgb(255 255 255 / 10%);
+}
+
+.view-switch button[aria-pressed="true"] {
+	color: #203342;
+	background: #f7fafb;
+}
+
+.view-switch button:focus-visible {
+	outline: 2px solid #a8d7c0;
+	outline-offset: 2px;
+}
+
 .status-indicator {
 	width: 7px;
 	height: 7px;
@@ -596,6 +634,105 @@ body {
 	min-width: 0;
 	flex: 1;
 	background: #e3e9e9;
+}
+
+.workspace[data-view="table"] > .sidebar,
+.workspace[data-view="table"] > .map-shell {
+	display: none;
+}
+
+.table-view {
+	display: flex;
+	min-width: 0;
+	min-height: 0;
+	flex: 1 1 auto;
+	flex-direction: column;
+	padding: 22px 24px 16px;
+	background: #f2f5f6;
+}
+
+.table-view[hidden] {
+	display: none;
+}
+
+.table-toolbar {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 20px;
+	margin-bottom: 14px;
+}
+
+.table-view-copy h2 {
+	margin: 0;
+	color: #203342;
+	font-size: 18px;
+	font-weight: 680;
+	letter-spacing: -0.02em;
+}
+
+.table-view-copy p {
+	margin: 5px 0 0;
+	color: #71818a;
+	font-size: 11px;
+}
+
+.table-source-picker {
+	display: grid;
+	min-width: 220px;
+	gap: 5px;
+	color: #52636c;
+	font-size: 10px;
+	font-weight: 600;
+}
+
+.table-source-picker select {
+	min-height: 32px;
+	padding: 5px 8px;
+	color: #344b57;
+	background: #fff;
+	border: 1px solid #d5e0dc;
+	border-radius: 5px;
+	font: inherit;
+}
+
+.table-source-picker select:focus-visible {
+	outline: 2px solid #378268;
+	outline-offset: 2px;
+}
+
+#benchmark-table {
+	min-width: 0;
+	min-height: 0;
+	flex: 1 1 auto;
+	overflow: hidden;
+	background: #fff;
+	border: 1px solid #dfe6e8;
+	border-radius: 7px;
+}
+
+#benchmark-table .tabulator {
+	height: 100%;
+	border: 0;
+	color: #455660;
+	font-size: 11px;
+}
+
+#benchmark-table .tabulator .tabulator-header .tabulator-col {
+	background: #f3f7f5;
+	color: #344b57;
+}
+
+#benchmark-table .tabulator .tabulator-row.tabulator-row-even {
+	background: #f8faf9;
+}
+
+.table-status {
+	flex: 0 0 auto;
+	margin: 8px 2px 0;
+	color: #71818a;
+	font-size: 10px;
 }
 
 #map {

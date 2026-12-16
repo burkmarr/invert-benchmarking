@@ -9,16 +9,19 @@
 	<link rel="preconnect" href="https://tile.openstreetmap.org">
 	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 	<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.3.0/dist/maplibre-gl.css">
+	<link rel="stylesheet" href="https://unpkg.com/tabulator-tables@6.3.1/dist/css/tabulator.min.css">
 	<link rel="stylesheet" href="./styles.css">
 	<script type="importmap">
 		{
 			"imports": {
 				"@maplibre/maplibre-gl-leaflet": "https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/dist/leaflet-maplibre-gl.mjs",
+				"csv-parse/browser/esm/sync": "https://unpkg.com/csv-parse@7.0.3/dist/esm/sync.js",
 				"fflate": "https://unpkg.com/fflate@0.8.3/esm/browser.js",
 				"html2canvas": "https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.esm.js",
 				"leaflet": "https://unpkg.com/leaflet@1.9.4/dist/leaflet-src.esm.js",
 				"maplibre-gl": "https://unpkg.com/maplibre-gl@6.3.0/dist/maplibre-gl.mjs",
-				"pmtiles": "https://unpkg.com/pmtiles@4.5.0/dist/esm/index.js"
+				"pmtiles": "https://unpkg.com/pmtiles@4.5.0/dist/esm/index.js",
+				"tabulator-tables": "https://unpkg.com/tabulator-tables@6.3.1/dist/js/tabulator_esm.min.js"
 			}
 		}
 	</script>
@@ -35,9 +38,13 @@
 			<!-- <p class="eyebrow">LANCASHIRE · FIELD ATLAS</p> -->
 			<h1>Lancashire BHS invertebrate benchmarking</h1>
 		</div>
+		<nav class="view-switch" aria-label="Choose map or table view">
+			<button id="map-view-button" type="button" aria-pressed="true">Map</button>
+			<button id="table-view-button" type="button" aria-pressed="false">Data table</button>
+		</nav>
 	</header>
 
-	<main class="workspace">
+	<main class="workspace" data-view="map">
 		<aside class="sidebar" aria-label="Map controls">
 			<!-- <section class="intro">
 				<p class="eyebrow">EXPLORE THE LANDSCAPE</p>
@@ -203,6 +210,26 @@
 				<div class="benchmark-legend-ticks" id="benchmark-legend-ticks" aria-label="Integer values on the colour scale"></div>
 			</div>
 			<div class="coordinate-readout" id="coordinates">54.05° N&nbsp; · &nbsp;2.80° W</div>
+		</section>
+
+		<section class="table-view" id="table-view" aria-labelledby="table-view-heading" hidden>
+			<div class="table-toolbar">
+				<div class="table-view-copy">
+					<h2 id="table-view-heading">Benchmarking data</h2>
+					<p>Browse and sort the site statistics used by the map.</p>
+				</div>
+				<label class="table-source-picker" for="benchmark-csv-select">
+					<span>Dataset</span>
+					<select id="benchmark-csv-select">
+						<option value="sat-sites-bhs.csv">BHS sites</option>
+						<option value="sat-sites-sssi-in-lern.csv">SSSI sites in LERN</option>
+						<option value="sat-sites-tetrads.csv">Tetrads</option>
+						<option value="sat-sites-monads.csv">Monads</option>
+					</select>
+				</label>
+			</div>
+			<div id="benchmark-table" aria-label="Selected benchmarking dataset"></div>
+			<p class="table-status" id="table-status" role="status" aria-live="polite">Choose a dataset to load its statistics.</p>
 		</section>
 	</main>
 

@@ -3,6 +3,7 @@ import html2canvas from 'html2canvas';
 import * as maplibregl from 'maplibre-gl';
 import { maplibreGL } from '@maplibre/maplibre-gl-leaflet';
 import { Protocol } from 'pmtiles';
+import { TabulatorFull as Tabulator } from 'tabulator-tables';
 
 const protocol = new Protocol();
 maplibregl.addProtocol('pmtiles', protocol.tile);
@@ -1909,3 +1910,108 @@ for (const basemap of Object.values(basemaps)) {
 }
 
 downloadMapButton.addEventListener('click', () => void downloadMapImage());
+
+const workspace = document.querySelector('.workspace');
+const mapViewButton = document.querySelector('#map-view-button');
+const tableViewButton = document.querySelector('#table-view-button');
+const tableView = document.querySelector('#table-view');
+const benchmarkCsvSelect = document.querySelector('#benchmark-csv-select');
+const benchmarkTableElement = document.querySelector('#benchmark-table');
+const tableStatus = document.querySelector('#table-status');
+let benchmarkTable;
+let benchmarkTableRequest = 0;
+let loadedBenchmarkCsv = '';
+let loadingBenchmarkCsv = '';
+
+function parseBenchmarkTableCsv(csvText) {
+	const { headers, rows } = parseCsv(csvText);
+	if (headers.some(header => !header)) throw new Error('The CSV file contains an empty column name.');
+	if (new Set(headers).size !== headers.length) throw new Error('The CSV file contains duplicate column names.');
+	const data = rows.map(record => Object.fromEntries(
+		headers.map(header => {
+			const value = record[header];
+			if (header === 'site' || value.trim() === '') return [header, value];
+			const numericValue = Number(value);
+			return [header, Number.isFinite(numericValue) ? numericValue : value];
+		}),
+	));
+
+	return { headers, data };
+}
+
+async function loadBenchmarkTableCsv() {
+	const fileName = benchmarkCsvSelect.value;
+	const label = benchmarkCsvSelect.options[benchmarkCsvSelect.selectedIndex]?.textContent ?? fileName;
+	const request = ++benchmarkTableRequest;
+	loadingBenchmarkCsv = fileName;
+	loadedBenchmarkCsv = '';
+	if (benchmarkTable) {
+		benchmarkTable.destroy();
+		benchmarkTable = undefined;
+	}
+	benchmarkTableElement.replaceChildren();
+	tableStatus.textContent = `Loading ${label}...`;
+
+	try {
+		const csvUrl = new URL(`./data/benchmarking/${fileName}`, import.meta.url);
+		const response = await fetch(csvUrl);
+		if (!response.ok) throw new Error(`Request failed with status ${response.status}.`);
+
+		const { headers, data } = parseBenchmarkTableCsv(await response.text());
+		if (request !== benchmarkTableRequest) return;
+
+		const columns = headers.map(field => ({
+			title: field,
+			field,
+			minWidth: field === 'site' ? 210 : 120,
+			...(field === 'site'
+				? {
+					frozen: true,
+					headerFilter: 'input',
+					headerFilterPlaceholder: 'Filter sites',
+				}
+				: { sorter: 'number' }),
+		}));
+
+		benchmarkTable = new Tabulator(benchmarkTableElement, {
+			data,
+			columns,
+			height: '100%',
+			layout: 'fitData',
+			initialSort: [{ column: 'site', dir: 'asc' }],
+			pagination: true,
+			paginationSize: 50,
+			paginationSizeSelector: [25, 50, 100],
+			paginationCounter: 'rows',
+			placeholder: 'No rows in this dataset.',
+		});
+		loadedBenchmarkCsv = fileName;
+		tableStatus.textContent = `${data.length.toLocaleString()} rows · ${headers.length.toLocaleString()} columns`;
+	} catch (error) {
+		if (request !== benchmarkTableRequest) return;
+		console.error(`Unable to load benchmarking dataset "${fileName}":`, error);
+		tableStatus.textContent = `Unable to load ${label}: ${error.message}`;
+	} finally {
+		if (request === benchmarkTableRequest) loadingBenchmarkCsv = '';
+	}
+}
+
+function setActiveView(view) {
+	const isTableView = view === 'table';
+	workspace.dataset.view = view;
+	tableView.hidden = !isTableView;
+	mapViewButton.setAttribute('aria-pressed', String(!isTableView));
+	tableViewButton.setAttribute('aria-pressed', String(isTableView));
+
+	if (isTableView) {
+		if (loadedBenchmarkCsv !== benchmarkCsvSelect.value && loadingBenchmarkCsv !== benchmarkCsvSelect.value) {
+			void loadBenchmarkTableCsv();
+		}
+	} else {
+		window.requestAnimationFrame(() => map.invalidateSize());
+	}
+}
+
+mapViewButton.addEventListener('click', () => setActiveView('map'));
+tableViewButton.addEventListener('click', () => setActiveView('table'));
+benchmarkCsvSelect.addEventListener('change', () => void loadBenchmarkTableCsv());
