@@ -419,6 +419,7 @@ setupLayerAccordion('#bap-layers-toggle', '#bap-layer-options');
 setupLayerAccordion('#lnrs-layers-toggle', '#lnrs-layer-options');
 setupLayerAccordion('#table-dataset-toggle', '#table-dataset-panel');
 setupLayerAccordion('#table-highlighting-toggle', '#table-highlighting-panel');
+setupLayerAccordion('#table-species-quality-toggle', '#table-species-quality-panel');
 
 benchmarkColourInput.value = benchmarkSharedStyle.color;
 benchmarkOpacityInput.value = String(benchmarkSharedStyle.fillOpacity);
@@ -1342,7 +1343,7 @@ async function populateBenchmarkColumns() {
 		if (!tetradsLayer) throw new Error('The Tetrads benchmarking layer is not configured.');
 
 		const { headers } = await loadBenchmarkCsv(tetradsLayer);
-		const columns = headers.filter(column => column !== 'site');
+		const columns = headers.filter(column => column !== 'site' && column !== 'siteId');
 		if (columns.length === 0) throw new Error('The CSV contains no statistic columns.');
 
 		benchmarkColumnSelect.replaceChildren(new Option('None selected', ''));
@@ -1923,11 +1924,23 @@ const benchmarkDatasetInputs = document.querySelectorAll('input[name="benchmark-
 const benchmarkTableElement = document.querySelector('#benchmark-table');
 const satTotalsReport = document.querySelector('#sat-totals-report');
 const tableStatus = document.querySelector('#table-status');
+const speciesQualityRecalculateButton = document.querySelector('.species-quality-recalculate');
+const speciesQualityProgress = document.querySelector('#species-quality-progress');
+const speciesQualityProgressStatus = document.querySelector('#species-quality-progress-status');
+const speciesQualityInputs = [
+	document.querySelector('#lancs-rare-threshold'),
+	document.querySelector('#lancs-scarce-threshold'),
+	document.querySelector('#lancs-scarce-score'),
+	document.querySelector('#lancs-rare-score'),
+	document.querySelector('#nationally-scarce-score'),
+	document.querySelector('#nationally-rare-score'),
+];
 const highlightingHelpDialog = document.querySelector('#highlighting-help-dialog');
 const highlightingHelpTitle = document.querySelector('#highlighting-help-title');
 const highlightingHelpText = document.querySelector('#highlighting-help-text');
 const highlightTopPercentInput = document.querySelector('#highlight-top-percent');
 const highlightNationalThresholdPercentInput = document.querySelector('#highlight-national-threshold-percent');
+const useLernRatioInput = document.querySelector('#use-lern-ratio-for-threshold-percent');
 const topSitesPercentLabel = document.querySelector('#top-sites-percent-label');
 const pantheonThresholdValue = document.querySelector('#pantheon-threshold-value');
 const calculatedThresholdValue = document.querySelector('#calculated-threshold-value');
@@ -1935,8 +1948,12 @@ const calculatedThresholdLabelValue = document.querySelector('#calculated-thresh
 const numberOfSitesHighlightedValue = document.querySelector('#number-of-sites-highlighted-value');
 const topPantheonThresholdValue = document.querySelector('#top-pantheon-threshold-value');
 const lernSatTaxaAtNPercentValue = document.querySelector('#lern-sat-taxa-at-n-percent-value');
+const lernSatTaxaBoundaryOperator = document.querySelector('#lern-sat-taxa-boundary-operator');
 const lernSatTaxaBoundaryValue = document.querySelector('#lern-sat-taxa-boundary-value');
 const numberOfSitesAtLernSatTaxaBoundaryValue = document.querySelector('#number-of-sites-at-lern-sat-taxa-boundary-value');
+const ratioPantheonSatTaxaValue = document.querySelector('#ratio-pantheon-sat-taxa-value');
+const ratioLernSatTaxaValue = document.querySelector('#ratio-lern-sat-taxa-value');
+const ratioLernToPantheonValue = document.querySelector('#ratio-lern-to-pantheon-value');
 const highlightModeInputs = document.querySelectorAll('input[name="highlight-mode"]');
 let benchmarkTable;
 let benchmarkTableRequest = 0;
@@ -1947,6 +1964,7 @@ let loadedTableStatus = '';
 let satThresholds;
 let satThresholdsPromise;
 let highlightingHelpPromise;
+let speciesQualityScoresByDataset = new Map();
 
 function parseBenchmarkTableCsv(csvText) {
 	const { headers, rows } = parseCsv(csvText);
@@ -1968,6 +1986,186 @@ function getSelectedBenchmarkDataset() {
 	const selectedDataset = document.querySelector('input[name="benchmark-dataset"]:checked');
 	if (!selectedDataset) throw new Error('No benchmarking dataset is selected.');
 	return selectedDataset;
+}
+
+function updateSpeciesQualityProgress(message, value, state = '') {
+	speciesQualityProgress.hidden = false;
+	speciesQualityProgress.value = value;
+	speciesQualityProgressStatus.hidden = false;
+	speciesQualityProgressStatus.textContent = message;
+	if (state) {
+		speciesQualityProgressStatus.dataset.state = state;
+	} else {
+		delete speciesQualityProgressStatus.dataset.state;
+	}
+}
+
+function readSpeciesQualityParameters() {
+	const [lancsRareThresholdInput, lancsScarceThresholdInput, lancsScarceScoreInput,
+		lancsRareScoreInput, nationallyScarceScoreInput, nationallyRareScoreInput] = speciesQualityInputs;
+	const inputs = [
+		['Lancs rare threshold', lancsRareThresholdInput],
+		['Lancs scarce threshold', lancsScarceThresholdInput],
+		['Lancs scarce', lancsScarceScoreInput],
+		['Lancs rare', lancsRareScoreInput],
+		['Nationally scarce', nationallyScarceScoreInput],
+		['Nationally rare', nationallyRareScoreInput],
+	];
+	const values = {};
+	for (const [label, input] of inputs) {
+		if (!input.checkValidity() || !Number.isFinite(input.valueAsNumber)) {
+			input.reportValidity();
+			throw new Error(`Enter a valid value for ${label}.`);
+		}
+		values[label] = input.valueAsNumber;
+	}
+	return {
+		lancsRareThreshold: values['Lancs rare threshold'],
+		lancsScarceThreshold: values['Lancs scarce threshold'],
+		lancsScarceScore: values['Lancs scarce'],
+		lancsRareScore: values['Lancs rare'],
+		nationallyScarceScore: values['Nationally scarce'],
+		nationallyRareScore: values['Nationally rare'],
+	};
+}
+
+async function loadSpeciesQualityCsv(fileName, requiredColumn) {
+	const csvUrl = new URL(`./data/benchmarking/${fileName}`, import.meta.url);
+	const response = await fetch(csvUrl);
+	if (!response.ok) throw new Error(`Request for ${fileName} failed with status ${response.status}.`);
+	return parseCsv(await response.text(), requiredColumn);
+}
+
+function requireCsvColumns(headers, requiredColumns, fileName) {
+	const missingColumns = requiredColumns.filter(column => !headers.includes(column));
+	if (missingColumns.length > 0) {
+		throw new Error(`${fileName} is missing required columns: ${missingColumns.join(', ')}.`);
+	}
+}
+
+async function recalculateSpeciesQuality() {
+	let parameters;
+	try {
+		parameters = readSpeciesQualityParameters();
+	} catch (error) {
+		updateSpeciesQualityProgress(error.message, speciesQualityProgress.value, 'error');
+		return;
+	}
+
+	speciesQualityRecalculateButton.disabled = true;
+	for (const input of speciesQualityInputs) input.disabled = true;
+	speciesQualityProgress.max = benchmarkingLayers.length;
+	updateSpeciesQualityProgress('Loading taxon status and site links...', 0);
+
+	try {
+		await new Promise(resolve => window.requestAnimationFrame(resolve));
+		const [{ headers: statusHeaders, rows: statusRows }, { headers: siteTaxaHeaders, rows: siteTaxaRows }] =
+			await Promise.all([
+				loadSpeciesQualityCsv('lern-taxa-status.csv', 'tvk'),
+				loadSpeciesQualityCsv('site-taxa.csv', 'site'),
+			]);
+		requireCsvColumns(statusHeaders, ['tvk', 'gbstatus', 'tpercent'], 'lern-taxa-status.csv');
+		requireCsvColumns(siteTaxaHeaders, ['site', 'tvk'], 'site-taxa.csv');
+
+		const statusByTvk = new Map();
+		for (const row of statusRows) {
+			const tvk = row.tvk.trim();
+			if (!tvk) throw new Error('lern-taxa-status.csv contains an empty TVK.');
+			if (statusByTvk.has(tvk)) throw new Error(`lern-taxa-status.csv contains duplicate TVK "${tvk}".`);
+			const tpercentValue = row.tpercent.trim();
+			const tpercent = tpercentValue === '' ? null : Number(tpercentValue);
+			if (tpercent !== null && !Number.isFinite(tpercent)) {
+				throw new Error(`The tpercent value for "${tvk}" is not a number.`);
+			}
+			statusByTvk.set(tvk, { gbstatus: row.gbstatus.trim().toLowerCase(), tpercent });
+		}
+
+		const taxaBySite = new Map();
+		for (const row of siteTaxaRows) {
+			const siteId = row.site.trim();
+			const tvk = row.tvk.trim();
+			if (!siteId || !tvk) throw new Error('site-taxa.csv contains an empty site ID or TVK.');
+			const siteTaxa = taxaBySite.get(siteId) ?? [];
+			siteTaxa.push(tvk);
+			taxaBySite.set(siteId, siteTaxa);
+		}
+
+		const scoresByDataset = new Map();
+		let taxaWithoutStatusCount = 0;
+		for (let datasetIndex = 0; datasetIndex < benchmarkingLayers.length; datasetIndex += 1) {
+			const layer = benchmarkingLayers[datasetIndex];
+			const fileName = layer.statisticsCsv;
+			const { headers, rows } = await loadBenchmarkCsv(layer);
+			requireCsvColumns(headers, ['siteId'], fileName);
+			const scores = [];
+			const seenSiteIds = new Set();
+			for (let rowIndex = 0; rowIndex < rows.length; rowIndex += 1) {
+				const siteId = rows[rowIndex].siteId.trim();
+				if (!siteId) throw new Error(`${fileName} contains an empty siteId.`);
+				if (seenSiteIds.has(siteId)) throw new Error(`${fileName} contains duplicate siteId "${siteId}".`);
+				seenSiteIds.add(siteId);
+
+				let nr = 0;
+				let ns = 0;
+				let lr = 0;
+				let ls = 0;
+				for (const tvk of taxaBySite.get(siteId) ?? []) {
+					const status = statusByTvk.get(tvk);
+					if (!status) {
+						taxaWithoutStatusCount += 1;
+						continue;
+					}
+					if (status.gbstatus === 'nr') {
+						nr += 1;
+					} else if (status.gbstatus === 'ns') {
+						ns += 1;
+					} else if (status.tpercent !== null && status.tpercent <= parameters.lancsRareThreshold) {
+						lr += 1;
+					} else if (status.tpercent !== null && status.tpercent <= parameters.lancsScarceThreshold) {
+						ls += 1;
+					}
+				}
+				const score = nr * parameters.nationallyRareScore
+					+ ns * parameters.nationallyScarceScore
+					+ lr * parameters.lancsRareScore
+					+ ls * parameters.lancsScarceScore;
+				if (!Number.isFinite(score)) throw new Error(`The score for siteId "${siteId}" is not finite.`);
+				scores.push({ siteId, nr, ns, lr, ls, score });
+
+				if ((rowIndex + 1) % 100 === 0 || rowIndex === rows.length - 1) {
+					const progress = datasetIndex + (rowIndex + 1) / rows.length;
+					updateSpeciesQualityProgress(
+						`Calculating ${layer.name} scores (${(rowIndex + 1).toLocaleString()} of ${rows.length.toLocaleString()} sites; dataset ${datasetIndex + 1} of ${benchmarkingLayers.length})...`,
+						progress,
+					);
+					await new Promise(resolve => window.requestAnimationFrame(resolve));
+				}
+			}
+			scoresByDataset.set(fileName, scores);
+			if (rows.length === 0) {
+				updateSpeciesQualityProgress(
+					`Calculated ${layer.name} scores (dataset ${datasetIndex + 1} of ${benchmarkingLayers.length}).`,
+					datasetIndex + 1,
+				);
+			}
+		}
+
+		speciesQualityScoresByDataset = scoresByDataset;
+		updateSpeciesQualityProgress(
+			taxaWithoutStatusCount === 0
+				? 'Species quality scores calculated for all SAT-site datasets.'
+				: `Species quality scores calculated for all SAT-site datasets. ${taxaWithoutStatusCount.toLocaleString()} site/taxon links had no matching status record and were not scored.`,
+			benchmarkingLayers.length,
+		);
+		const selectedFile = getSelectedBenchmarkDataset().value;
+		if (speciesQualityScoresByDataset.has(selectedFile)) await loadBenchmarkDataset();
+	} catch (error) {
+		console.error('Unable to recalculate species quality scores:', error);
+		updateSpeciesQualityProgress(`Unable to calculate species quality scores: ${error.message}`, speciesQualityProgress.value, 'error');
+	} finally {
+		speciesQualityRecalculateButton.disabled = false;
+		for (const input of speciesQualityInputs) input.disabled = false;
+	}
 }
 
 function loadHighlightingHelp() {
@@ -2005,8 +2203,10 @@ async function showHighlightingHelp(key) {
 function parseSatThresholds(csvText) {
 	const { headers, rows } = parseCsv(csvText, 'sat');
 	const satField = headers.find(header => header.trim() === 'sat');
+	const panNField = headers.find(header => header.trim() === 'panN');
+	const lernNField = headers.find(header => header.trim() === 'lernN');
 	const thresholdField = headers.find(header => header.trim() === 'natThreshold');
-	if (!satField || !thresholdField) {
+	if (!satField || !panNField || !lernNField || !thresholdField) {
 		throw new Error('The SAT threshold file is missing required columns.');
 	}
 
@@ -2014,12 +2214,20 @@ function parseSatThresholds(csvText) {
 	const seenSats = new Set();
 	for (const record of rows) {
 		const sat = record[satField]?.trim();
+		const panNValue = record[panNField]?.trim();
+		const lernNValue = record[lernNField]?.trim();
 		const thresholdValue = record[thresholdField]?.trim();
 		if (!sat) throw new Error('The SAT threshold file contains an empty SAT name.');
+		if (!panNValue || !lernNValue) throw new Error(`The panN or lernN value for "${sat}" is missing.`);
 		if (thresholdValue === undefined) throw new Error(`The SAT threshold for "${sat}" is missing.`);
 		if (seenSats.has(sat)) throw new Error(`The SAT threshold file contains duplicate entries for "${sat}".`);
 		seenSats.add(sat);
 
+		const panN = Number(panNValue);
+		const lernN = Number(lernNValue);
+		if (!Number.isFinite(panN) || !Number.isFinite(lernN)) {
+			throw new Error(`The panN or lernN value for "${sat}" is not a number.`);
+		}
 		let natThreshold = null;
 		if (thresholdValue !== '') {
 			natThreshold = Number(thresholdValue);
@@ -2027,7 +2235,7 @@ function parseSatThresholds(csvText) {
 				throw new Error(`The SAT threshold for "${sat}" is not a number.`);
 			}
 		}
-		thresholds.set(sat, { natThreshold });
+		thresholds.set(sat, { panN, lernN, natThreshold });
 	}
 	if (![...thresholds.values()].some(threshold => threshold.natThreshold !== null)) {
 		throw new Error('The SAT threshold file contains no usable thresholds.');
@@ -2051,8 +2259,36 @@ function loadSatThresholds() {
 	return satThresholdsPromise;
 }
 
+function updateNationalThresholdPercentFromRatio(thresholdData) {
+	if (!useLernRatioInput.checked || !thresholdData || thresholdData.panN <= 0) return false;
+	const percentage = Math.round(thresholdData.lernN / thresholdData.panN * 100);
+	const value = String(percentage);
+	if (highlightNationalThresholdPercentInput.value === value) return false;
+	highlightNationalThresholdPercentInput.value = value;
+	return true;
+}
+
+function updateThresholdPercentControlState() {
+	const isTotalsReport = getSelectedBenchmarkDataset().value.endsWith('.txt');
+	const selectedMode = document.querySelector('input[name="highlight-mode"]:checked')?.value;
+	const isNationalThresholdSelected = selectedMode === 'national-threshold';
+	highlightTopPercentInput.disabled = isTotalsReport || selectedMode !== 'top-percent';
+	useLernRatioInput.disabled = isTotalsReport || !isNationalThresholdSelected;
+	highlightNationalThresholdPercentInput.disabled = isTotalsReport
+		|| !isNationalThresholdSelected
+		|| useLernRatioInput.checked;
+}
+
 function formatThresholdValue(value) {
 	return value.toLocaleString(undefined, { maximumFractionDigits: 2 });
+}
+
+function getTopPercentSortValue(row) {
+	const value = row.getData()[activeSortField];
+	return value === null || value === undefined
+		|| (typeof value === 'string' && value.trim() === '')
+		? 0
+		: value;
 }
 
 function updateTopSitesPercentLabel() {
@@ -2069,13 +2305,21 @@ function clearThresholdModeReadouts() {
 function clearTopPercentReadouts() {
 	topPantheonThresholdValue.textContent = '—';
 	lernSatTaxaAtNPercentValue.textContent = '—';
+	lernSatTaxaBoundaryOperator.textContent = '>=';
 	lernSatTaxaBoundaryValue.textContent = '—';
 	numberOfSitesAtLernSatTaxaBoundaryValue.textContent = '—';
+}
+
+function clearRatioReadouts() {
+	ratioPantheonSatTaxaValue.textContent = '—';
+	ratioLernSatTaxaValue.textContent = '—';
+	ratioLernToPantheonValue.textContent = '—';
 }
 
 function clearHighlightReadouts() {
 	clearThresholdModeReadouts();
 	clearTopPercentReadouts();
+	clearRatioReadouts();
 }
 
 async function updateThresholdReadouts() {
@@ -2086,8 +2330,12 @@ async function updateThresholdReadouts() {
 		clearHighlightReadouts();
 		return;
 	}
-	if (selectedMode === 'top-percent') clearThresholdModeReadouts();
-	else clearTopPercentReadouts();
+	if (selectedMode === 'top-percent') {
+		clearThresholdModeReadouts();
+		clearRatioReadouts();
+	} else {
+		clearTopPercentReadouts();
+	}
 
 	try {
 		const thresholds = satThresholds ?? await loadSatThresholds();
@@ -2096,12 +2344,16 @@ async function updateThresholdReadouts() {
 			return;
 		}
 		const thresholdData = thresholds.get(activeSortField);
+		const ratioChanged = selectedMode === 'national-threshold'
+			&& updateNationalThresholdPercentFromRatio(thresholdData);
+		if (ratioChanged && selectedMode === 'national-threshold') updateTopSortedColumnHighlights();
 		if (selectedMode === 'top-percent') {
 			topPantheonThresholdValue.textContent = thresholdData && thresholdData.natThreshold !== null
 				? formatThresholdValue(thresholdData.natThreshold)
 				: '—';
 			if (!thresholdData || !highlightTopPercentInput.checkValidity() || !benchmarkTable) {
 				lernSatTaxaAtNPercentValue.textContent = '—';
+				lernSatTaxaBoundaryOperator.textContent = '>=';
 				lernSatTaxaBoundaryValue.textContent = '—';
 				numberOfSitesAtLernSatTaxaBoundaryValue.textContent = '—';
 				return;
@@ -2110,25 +2362,42 @@ async function updateThresholdReadouts() {
 			const rows = benchmarkTable.getRows('active');
 			const highlightCount = Math.ceil(rows.length * highlightTopPercentInput.valueAsNumber / 100);
 			const lastHighlightedRow = rows[highlightCount - 1];
-			const value = lastHighlightedRow?.getData()[activeSortField];
+			const value = lastHighlightedRow
+				? getTopPercentSortValue(lastHighlightedRow)
+				: undefined;
 			lernSatTaxaAtNPercentValue.textContent = typeof value === 'number'
 				? formatThresholdValue(value)
 				: '—';
 			if (typeof value !== 'number') {
+				lernSatTaxaBoundaryOperator.textContent = '>=';
 				lernSatTaxaBoundaryValue.textContent = '—';
 				numberOfSitesAtLernSatTaxaBoundaryValue.textContent = '—';
 				return;
 			}
 
+			const hasZeroCutoff = value === 0;
+			lernSatTaxaBoundaryOperator.textContent = hasZeroCutoff ? '>' : '>=';
 			lernSatTaxaBoundaryValue.textContent = formatThresholdValue(value);
 			const sitesAtOrAbove = rows.reduce((count, row) => {
-				const rowValue = row.getData()[activeSortField];
-				return typeof rowValue === 'number' && rowValue >= value ? count + 1 : count;
+				const rowValue = getTopPercentSortValue(row);
+				return typeof rowValue === 'number'
+					&& (hasZeroCutoff ? rowValue > 0 : rowValue >= value)
+					? count + 1
+					: count;
 			}, 0);
 			numberOfSitesAtLernSatTaxaBoundaryValue.textContent = sitesAtOrAbove.toLocaleString();
 			return;
 		}
 
+		ratioPantheonSatTaxaValue.textContent = thresholdData
+			? thresholdData.panN.toLocaleString()
+			: '—';
+		ratioLernSatTaxaValue.textContent = thresholdData
+			? thresholdData.lernN.toLocaleString()
+			: '—';
+		ratioLernToPantheonValue.textContent = thresholdData && thresholdData.panN > 0
+			? `${Math.round(thresholdData.lernN / thresholdData.panN * 100)}%`
+			: '—';
 		const hasNationalThreshold = thresholdData && thresholdData.natThreshold !== null;
 		pantheonThresholdValue.textContent = hasNationalThreshold
 			? formatThresholdValue(thresholdData.natThreshold)
@@ -2169,6 +2438,7 @@ async function updateThresholdReadouts() {
 			lernSatTaxaAtNPercentValue.textContent = '—';
 		} else {
 			clearThresholdModeReadouts();
+			clearRatioReadouts();
 		}
 		if (loadedTableStatus) tableStatus.textContent = `Unable to load SAT threshold data: ${error.message}`;
 	}
@@ -2191,11 +2461,14 @@ function updateTopSortedColumnHighlights() {
 		}
 		const highlightCount = Math.ceil(rows.length * highlightTopPercentInput.valueAsNumber / 100);
 		const boundaryRow = rows[highlightCount - 1];
-		const boundaryValue = boundaryRow?.getData()[activeSortField];
+		if (!boundaryRow) return;
+		const boundaryValue = getTopPercentSortValue(boundaryRow);
 		if (typeof boundaryValue !== 'number') return;
+		const hasZeroCutoff = boundaryValue === 0;
 		for (const row of rows) {
-			const value = row.getData()[activeSortField];
-			if (typeof value !== 'number' || value < boundaryValue) continue;
+			const value = getTopPercentSortValue(row);
+			if (typeof value !== 'number'
+				|| (hasZeroCutoff ? value <= 0 : value < boundaryValue)) continue;
 			const sortedCell = row.getCell(activeSortField);
 			const siteNameCell = row.getCell('site');
 			if (sortedCell) sortedCell.getElement().classList.add('top-sort-highlight');
@@ -2230,8 +2503,7 @@ async function loadBenchmarkDataset() {
 	loadedTableStatus = '';
 	const isTotalsReport = fileName.endsWith('.txt');
 	for (const input of highlightModeInputs) input.disabled = isTotalsReport;
-	highlightTopPercentInput.disabled = isTotalsReport;
-	highlightNationalThresholdPercentInput.disabled = isTotalsReport;
+	updateThresholdPercentControlState();
 	loadingBenchmarkDataset = fileName;
 	loadedBenchmarkDataset = '';
 	if (benchmarkTable) {
@@ -2262,7 +2534,21 @@ async function loadBenchmarkDataset() {
 
 		const { headers, data } = parseBenchmarkTableCsv(responseText);
 
-		const columns = headers.map(field => ({
+		const datasetScores = speciesQualityScoresByDataset.get(fileName);
+		if (datasetScores) {
+			const scoreBySiteId = new Map(datasetScores.map(site => [site.siteId, site.score]));
+			for (const row of data) {
+				const score = scoreBySiteId.get(String(row.siteId));
+				if (score === undefined) {
+					throw new Error(`No calculated species quality score was found for siteId "${row.siteId}".`);
+				}
+				row.score = score;
+			}
+		}
+
+		const displayHeaders = headers.filter(field => field !== 'siteId');
+		if (datasetScores) displayHeaders.splice(displayHeaders.indexOf('site') + 1, 0, 'score');
+		const columns = displayHeaders.map(field => ({
 			title: field,
 			field,
 			minWidth: field === 'site' ? 210 : 120,
@@ -2298,7 +2584,7 @@ async function loadBenchmarkDataset() {
 		benchmarkTable.on('dataFiltered', updateTopSortedColumnHighlights);
 		benchmarkTable.on('renderComplete', updateTopSortedColumnHighlights);
 		loadedBenchmarkDataset = fileName;
-		loadedTableStatus = `${data.length.toLocaleString()} rows · ${headers.length.toLocaleString()} columns`;
+		loadedTableStatus = `${data.length.toLocaleString()} rows · ${displayHeaders.length.toLocaleString()} columns`;
 		tableStatus.textContent = loadedTableStatus;
 	} catch (error) {
 		if (request !== benchmarkTableRequest) return;
@@ -2311,6 +2597,7 @@ async function loadBenchmarkDataset() {
 
 async function handleHighlightModeChange() {
 	const selectedMode = document.querySelector('input[name="highlight-mode"]:checked')?.value;
+	updateThresholdPercentControlState();
 	if (selectedMode === 'national-threshold') {
 		try {
 			await loadSatThresholds();
@@ -2337,7 +2624,7 @@ function setupHighlightPercentInput(input) {
 	input.addEventListener('change', () => {
 		const percentage = input.valueAsNumber;
 		if (!input.checkValidity() || !Number.isInteger(percentage)) {
-			input.setCustomValidity('Enter a whole number from 1 to 100.');
+			input.setCustomValidity(`Enter a whole number from ${input.min} to ${input.max}.`);
 			input.reportValidity();
 			return;
 		}
@@ -2371,10 +2658,15 @@ for (const datasetInput of benchmarkDatasetInputs) {
 for (const modeInput of highlightModeInputs) {
 	modeInput.addEventListener('change', () => void handleHighlightModeChange());
 }
+useLernRatioInput.addEventListener('change', () => {
+	updateThresholdPercentControlState();
+	updateTopSortedColumnHighlights();
+});
 for (const helpButton of document.querySelectorAll('[data-highlighting-help]')) {
 	helpButton.addEventListener('click', () => void showHighlightingHelp(helpButton.dataset.highlightingHelp));
 }
 setupHighlightPercentInput(highlightTopPercentInput);
 setupHighlightPercentInput(highlightNationalThresholdPercentInput);
+speciesQualityRecalculateButton.addEventListener('click', () => void recalculateSpeciesQuality());
 updateTopSitesPercentLabel();
 setActiveView('table');

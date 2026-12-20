@@ -293,7 +293,7 @@
 											<dd id="lern-sat-taxa-at-n-percent-value">—</dd>
 										</div>
 										<div>
-											<dt>Sites &gt;= <span id="lern-sat-taxa-boundary-value">—</span> SAT taxa (highlighted)</dt>
+											<dt>Sites <span id="lern-sat-taxa-boundary-operator">&gt;=</span> <span id="lern-sat-taxa-boundary-value">—</span> SAT taxa (highlighted)</dt>
 											<dd id="number-of-sites-at-lern-sat-taxa-boundary-value">—</dd>
 										</div>
 									</dl>
@@ -313,7 +313,7 @@
 									</div>
 									<label class="table-highlight-picker" for="highlight-national-threshold-percent">
 										<span class="table-percent-input">
-											<input id="highlight-national-threshold-percent" type="number" min="1" max="100" step="1" value="100" required aria-label="Percentage of national threshold to highlight">
+											<input id="highlight-national-threshold-percent" type="number" min="0" max="100" step="1" value="100" required aria-label="Percentage of national threshold to highlight">
 											<span aria-hidden="true">%</span>
 											<span class="table-percent-input-label">Pantheon SAT threshold percentage</span>
 										</span>
@@ -332,7 +332,67 @@
 											<dd id="number-of-sites-highlighted-value">—</dd>
 										</div>
 									</dl>
+									<label class="benchmark-null-values-control table-threshold-ratio-control" for="use-lern-ratio-for-threshold-percent">
+										<input id="use-lern-ratio-for-threshold-percent" type="checkbox">
+										<span>Use ratio of LERN SAT taxa to Pantheon SAT taxa to set SAT threshold percentage</span>
+									</label>
+									<dl class="table-threshold-readouts" aria-live="polite">
+										<div>
+											<dt>Pantheon SAT taxa</dt>
+											<dd id="ratio-pantheon-sat-taxa-value">—</dd>
+										</div>
+										<div>
+											<dt>LERN SAT taxa</dt>
+											<dd id="ratio-lern-sat-taxa-value">—</dd>
+										</div>
+										<div>
+											<dt>Ratio of LERN to Pantheon SAT taxa</dt>
+											<dd id="ratio-lern-to-pantheon-value">—</dd>
+										</div>
+									</dl>
 								</div>
+							</div>
+						</div>
+					</section>
+					<section class="control-section layer-section" aria-labelledby="table-species-quality-heading">
+						<button id="table-species-quality-toggle" class="section-heading layer-section-toggle" type="button"
+							aria-expanded="false" aria-controls="table-species-quality-panel">
+							<span class="layer-section-heading-copy">
+								<span class="layer-section-title" id="table-species-quality-heading" role="heading" aria-level="3">Species quality</span>
+							</span>
+							<span class="accordion-chevron" aria-hidden="true"></span>
+						</button>
+						<div id="table-species-quality-panel" hidden>
+							<div class="species-quality-options">
+								<label class="species-quality-field" for="lancs-rare-threshold">
+									<span>Lancs rare threshold</span>
+									<input id="lancs-rare-threshold" type="number" min="0" max="10" step="0.1" value="0.6" required>
+								</label>
+								<label class="species-quality-field" for="lancs-scarce-threshold">
+									<span>Lancs scarce threshold</span>
+									<input id="lancs-scarce-threshold" type="number" min="0" max="10" step="0.1" value="4" required>
+								</label>
+								<label class="species-quality-field" for="lancs-scarce-score">
+									<span>Lancs scarce</span>
+									<input id="lancs-scarce-score" type="number" step="any" value="1" required>
+								</label>
+								<label class="species-quality-field" for="lancs-rare-score">
+									<span>Lancs rare</span>
+									<input id="lancs-rare-score" type="number" step="any" value="2" required>
+								</label>
+								<label class="species-quality-field" for="nationally-scarce-score">
+									<span>Nationally scarce</span>
+									<input id="nationally-scarce-score" type="number" step="any" value="4" required>
+								</label>
+								<label class="species-quality-field" for="nationally-rare-score">
+									<span>Nationally rare</span>
+									<input id="nationally-rare-score" type="number" step="any" value="8" required>
+								</label>
+								<button class="species-quality-recalculate" type="button">Recalculate</button>
+								<progress id="species-quality-progress" class="species-quality-progress" max="4" value="0" hidden
+									aria-label="Species quality calculation progress"></progress>
+								<p id="species-quality-progress-status" class="species-quality-progress-status" role="status"
+									aria-live="polite" hidden></p>
 							</div>
 						</div>
 					</section>

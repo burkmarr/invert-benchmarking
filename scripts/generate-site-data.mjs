@@ -6,28 +6,9 @@ import { readFile, writeFile } from 'node:fs/promises';
 import proj4 from 'proj4';
 import RBush from 'rbush';
 
-const dataDefs = {
-    tanhub: {
-        recs: "E:\\Tanyptera\\benchmarking\\data\\TanHub records\\occurrences-lern-2026-11-17.csv",
-        taxa: "E:\\Tanyptera\\benchmarking\\data\\TanHub taxa\\taxa-2026-11-17.csv",
-        recsDateFld: "From date",
-        recsGrFld: "Grid ref",
-        recsLinkFld: "Exact taxon ID",
-        taxaLinkFld: "Taxon ID",
-        taxaSatsFld: "Pantheon SAT",
-        csvColPrefix: "tanhub"
-    },
-    moth: {
-        recs: "E:\\Tanyptera\\benchmarking\\data\\Moth records\\Mapmate_records_final_except_stage-2026-11-05.csv",
-        taxa: "E:\\Tanyptera\\benchmarking\\data\\Pantheon\\pantheon-traits-processed.csv",
-        recsDateFld: "RecordDate",
-        recsGrFld: "OSGridRef",
-        recsLinkFld: "Taxon_version_key",
-        taxaLinkFld: "tvk",
-        taxaSatsFld: "sats",
-        csvColPrefix: "moth"
-    }
-}
+const recordsInput = "E:\\Tanyptera\\benchmarking\\data\\preprocessed\\records.csv";
+const pantheon = "E:\\Tanyptera\\benchmarking\\data\\Pantheon\\pantheon-traits-processed.csv";
+const tanHubTaxa = "E:\\Tanyptera\\benchmarking\\data\\TanHub taxa\\taxa-2026-11-17.csv";
 
 const siteDefs = {
     bhs: {
@@ -52,10 +33,9 @@ const siteDefs = {
     }
 }
 
-const lastNYears = 50;
-const currentYear = new Date().getFullYear();
 const reportTxt = "E:\\Tanyptera\\benchmarking\\map\\data\\benchmarking\\sat-totals.txt";
 const sitesReportCsv = "E:\\Tanyptera\\benchmarking\\map\\data\\benchmarking\\sat-sites-<suffix>.csv";
+const siteTaxaCsv = "E:\\Tanyptera\\benchmarking\\map\\data\\benchmarking\\site-taxa.csv";
 const osgb36Crs = '+proj=tmerc +lat_0=49 +lon_0=-2 +k=0.9996012717 +x_0=400000 +y_0=-100000 +ellps=airy +datum=OSGB36 +units=m +no_defs';
 
 function createCsvParser(filePath, requiredColumns) {
@@ -83,14 +63,6 @@ function parseSats(value, filePath, taxonKey) {
     }
 
     return [...new Set(sats.map(sat => sat.trim()).filter(Boolean))];
-}
-
-function parseYear(value) {
-    const match = value?.match(/(?:^|[^\d])(\d{4})(?=$|[^\d])/);
-    if (!match) return null;
-
-    const year = Number(match[1]);
-    return year > 0 ? year : null;
 }
 
 function gridRefToWgs84(value) {
@@ -193,7 +165,7 @@ for (const [siteType, siteDef] of Object.entries(siteDefs)) {
 
 const siteReportSats = new Set();
 const noSats = new Set();
-function countRecordAtSites(gridRef, sats, taxonKey, groupPrefix) {
+function countRecordAtSites(gridRef, sats, tvk) {
     const satValues = sats ?? noSats;
     for (const sat of satValues) siteReportSats.add(sat);
 
@@ -219,112 +191,110 @@ function countRecordAtSites(gridRef, sats, taxonKey, groupPrefix) {
             const siteCountsByName = siteAnalysis.siteCountsByName;
             const siteCounts = siteCountsByName.get(siteName) ?? {
                 countsBySat: new Map(),
+                tvks: new Set(),
                 recsN: 0,
                 recsSatN: 0,
-                groups: new Map(),
             };
+            if (tvk) siteCounts.tvks.add(tvk);
             siteCounts.recsN += 1;
-            const groupCounts = siteCounts.groups.get(groupPrefix) ?? { recsN: 0, recsSatN: 0 };
-            groupCounts.recsN += 1;
             if (satValues.size > 0) {
                 siteCounts.recsSatN += 1;
-                groupCounts.recsSatN += 1;
             }
 
             for (const sat of satValues) {
                 const taxa = siteCounts.countsBySat.get(sat) ?? new Set();
-                taxa.add(taxonKey);
+                taxa.add(tvk);
                 siteCounts.countsBySat.set(sat, taxa);
             }
-            siteCounts.groups.set(groupPrefix, groupCounts);
             siteCountsByName.set(siteName, siteCounts);
         }
     }
 }
 
-async function countUniqueTaxaBySat(dataDef, group) {
+async function countUniqueTaxaBySat() {
     const startedAt = Date.now();
-    const satsByTaxon = new Map();
-    console.log(`${group}: loading taxa with SAT values`);
-    for await (const record of createCsvParser(dataDef.taxa, [
-        dataDef.taxaLinkFld,
-        dataDef.taxaSatsFld,
+    const satsByTvk = new Map();
+    const tanHubSatTvks = new Set();
+    console.log(`Loading TanHub SAT assignments from ${tanHubTaxa}`);
+    for await (const record of createCsvParser(tanHubTaxa, [
+        'Scientific name identifier',
+        'Pantheon SAT',
     ])) {
-        const taxonKey = record[dataDef.taxaLinkFld]?.trim();
-        if (!taxonKey) continue;
+        const tvk = record['Scientific name identifier']?.trim();
+        if (!tvk) continue;
 
-        const sats = parseSats(record[dataDef.taxaSatsFld], dataDef.taxa, taxonKey);
-        if (sats.length === 0) continue;
-
-        const taxonSats = satsByTaxon.get(taxonKey) ?? new Set();
+        const sats = parseSats(record['Pantheon SAT'], tanHubTaxa, tvk);
+        const taxonSats = satsByTvk.get(tvk) ?? new Set();
         for (const sat of sats) taxonSats.add(sat);
-        satsByTaxon.set(taxonKey, taxonSats);
+        satsByTvk.set(tvk, taxonSats);
+        if (sats.length > 0) tanHubSatTvks.add(tvk);
     }
+    console.log(
+        `Loaded TanHub taxon matches for ${satsByTvk.size.toLocaleString()} TVKs `
+        + `(${tanHubSatTvks.size.toLocaleString()} with SAT values)`,
+    );
+
+    let pantheonFallbackTvks = 0;
+    let pantheonFallbackSatTvks = 0;
+    console.log(`Loading Pantheon SAT assignments for TVKs not found in TanHub`);
+    for await (const record of createCsvParser(pantheon, ['tvk', 'sats'])) {
+        const tvk = record.tvk?.trim();
+        if (!tvk || satsByTvk.has(tvk)) continue;
+
+        const sats = parseSats(record.sats, pantheon, tvk);
+        satsByTvk.set(tvk, new Set(sats));
+        pantheonFallbackTvks += 1;
+        if (sats.length > 0) pantheonFallbackSatTvks += 1;
+    }
+    console.log(
+        `Loaded Pantheon fallback data for ${pantheonFallbackTvks.toLocaleString()} TVKs `
+        + `(${pantheonFallbackSatTvks.toLocaleString()} with SAT values)`,
+    );
 
     const taxaBySat = new Map();
     const recordCounts = {
         total: 0,
-        yearUnparsed: 0,
-        tooOld: 0,
         includedWithSat: 0,
         includedWithoutSat: 0,
     };
-    console.log(`${group}: processing occurrence records`);
-    for await (const record of createCsvParser(dataDef.recs, [
-        dataDef.recsDateFld,
-        dataDef.recsGrFld,
-        dataDef.recsLinkFld,
-    ])) {
+    console.log(`Processing preprocessed records from ${recordsInput}`);
+    for await (const record of createCsvParser(recordsInput, ['tvk', 'name', 'gridref'])) {
         recordCounts.total += 1;
         if (recordCounts.total % 100000 === 0) {
-            console.log(`${group}: ${recordCounts.total.toLocaleString()} records processed`);
-        }
-        const year = parseYear(record[dataDef.recsDateFld]);
-        if (year === null) {
-            recordCounts.yearUnparsed += 1;
-            continue;
-        }
-        if (year < currentYear - lastNYears) {
-            recordCounts.tooOld += 1;
-            continue;
+            console.log(`${recordCounts.total.toLocaleString()} preprocessed records processed`);
         }
 
-        const taxonKey = record[dataDef.recsLinkFld]?.trim();
-        const sats = taxonKey ? satsByTaxon.get(taxonKey) : undefined;
+        const tvk = record.tvk?.trim();
+        const sats = tvk ? satsByTvk.get(tvk) : undefined;
         if (sats?.size) {
             recordCounts.includedWithSat += 1;
         } else {
             recordCounts.includedWithoutSat += 1;
         }
-        countRecordAtSites(record[dataDef.recsGrFld], sats, taxonKey, dataDef.csvColPrefix);
+        countRecordAtSites(record.gridref, sats, tvk);
 
         for (const sat of sats ?? []) {
             const taxa = taxaBySat.get(sat) ?? new Set();
-            taxa.add(taxonKey);
+            taxa.add(tvk);
             taxaBySat.set(sat, taxa);
         }
     }
 
     console.log(
-        `${group}: finished ${recordCounts.total.toLocaleString()} records `
+        `Finished ${recordCounts.total.toLocaleString()} preprocessed records `
         + `in ${((Date.now() - startedAt) / 1000).toFixed(1)} seconds`,
     );
     return { taxaBySat, recordCounts };
 }
 
-function formatReportSection(group, taxaBySat, recordCounts) {
-    const lines = [`${group}:`];
-    if (recordCounts) {
-        lines.push(
-            `  Records: ${recordCounts.total}`,
-            `  Records ignored (year could not be parsed): ${recordCounts.yearUnparsed}`,
-            `  Records ignored (more than ${lastNYears} years before ${currentYear}): ${recordCounts.tooOld}`,
-            `  Included records for taxa with a SAT value: ${recordCounts.includedWithSat}`,
-            `  Included records for taxa with no SAT value: ${recordCounts.includedWithoutSat}`,
-        );
-    }
-
-    lines.push('  Unique taxa per SAT:');
+function formatReportSection(taxaBySat, recordCounts) {
+    const lines = [
+        'Preprocessed records:',
+        `  Records: ${recordCounts.total.toLocaleString()}`,
+        `  Records with a SAT value: ${recordCounts.includedWithSat.toLocaleString()}`,
+        `  Records without a SAT value: ${recordCounts.includedWithoutSat.toLocaleString()}`,
+        '  Unique taxa per SAT:',
+    ];
     if (taxaBySat.size === 0) {
         lines.push('    No matching taxa with SAT values');
     } else {
@@ -335,32 +305,8 @@ function formatReportSection(group, taxaBySat, recordCounts) {
     return lines.join('\n');
 }
 
-const reportSections = [];
-const combinedTaxaBySat = new Map();
-const combinedRecordCounts = {
-    total: 0,
-    yearUnparsed: 0,
-    tooOld: 0,
-    includedWithSat: 0,
-    includedWithoutSat: 0,
-};
-for (const [group, dataDef] of Object.entries(dataDefs)) {
-    const { taxaBySat, recordCounts } = await countUniqueTaxaBySat(dataDef, group);
-    reportSections.push(formatReportSection(group, taxaBySat, recordCounts));
-
-    for (const countName of Object.keys(combinedRecordCounts)) {
-        combinedRecordCounts[countName] += recordCounts[countName];
-    }
-
-    for (const [sat, taxa] of taxaBySat) {
-        const combinedTaxa = combinedTaxaBySat.get(sat) ?? new Set();
-        for (const taxonKey of taxa) combinedTaxa.add(taxonKey);
-        combinedTaxaBySat.set(sat, combinedTaxa);
-    }
-}
-
-reportSections.push(formatReportSection('combined', combinedTaxaBySat, combinedRecordCounts));
-const report = `${reportSections.join('\n\n')}\n`;
+const { taxaBySat, recordCounts } = await countUniqueTaxaBySat();
+const report = `${formatReportSection(taxaBySat, recordCounts)}\n`;
 await writeFile(reportTxt, report, 'utf8');
 console.log(report);
 
@@ -370,31 +316,30 @@ function escapeCsv(value) {
 }
 
 const siteSatNames = [...siteReportSats].sort((first, second) => first.localeCompare(second));
-const groupRecordColumns = Object.values(dataDefs).flatMap(({ csvColPrefix }) => [
-    `${csvColPrefix}RecsN`,
-    `${csvColPrefix}RecsSatN`,
-]);
+let nextSiteId = 1;
+const siteTaxaRows = [['site', 'tvk']];
 for (const [siteType, siteAnalysis] of siteAnalyses) {
     const startedAt = Date.now();
     const siteCountsByName = siteAnalysis.siteCountsByName;
     const siteRows = [
-        ['site', ...siteSatNames, 'satN', 'satTaxaN', 'recsN', 'recsSatN', ...groupRecordColumns],
+        ['siteId', 'site', ...siteSatNames, 'satN', 'satTaxaN', 'recsN', 'recsSatN'],
         ...[...siteCountsByName]
             .sort(([first], [second]) => first.localeCompare(second))
             .map(([siteName, siteCounts]) => {
+                const siteId = nextSiteId;
+                nextSiteId += 1;
+                for (const tvk of [...siteCounts.tvks].sort()) {
+                    siteTaxaRows.push([siteId, tvk]);
+                }
                 const satCounts = [...siteCounts.countsBySat.values()];
-                const groupCounts = Object.values(dataDefs).flatMap(({ csvColPrefix }) => {
-                    const counts = siteCounts.groups.get(csvColPrefix) ?? { recsN: 0, recsSatN: 0 };
-                    return [counts.recsN, counts.recsSatN];
-                });
                 return [
+                    siteId,
                     siteName,
                     ...siteSatNames.map(sat => siteCounts.countsBySat.get(sat)?.size ?? ''),
                     satCounts.length,
                     satCounts.reduce((total, taxa) => total + taxa.size, 0),
                     siteCounts.recsN,
                     siteCounts.recsSatN,
-                    ...groupCounts,
                 ];
             }),
     ];
@@ -408,3 +353,10 @@ for (const [siteType, siteAnalysis] of siteAnalyses) {
         `${siteType}: wrote ${outputFile} in ${((Date.now() - startedAt) / 1000).toFixed(1)} seconds`,
     );
 }
+
+await writeFile(
+    siteTaxaCsv,
+    `${siteTaxaRows.map(row => row.map(escapeCsv).join(',')).join('\n')}\n`,
+    'utf8',
+);
+console.log(`Wrote ${siteTaxaRows.length - 1} site/taxon pairs to ${siteTaxaCsv}`);

@@ -5,6 +5,6 @@
 	},
 	"national-threshold": {
 		"title": "Highlight sites over calculated threshold",
-		"text": "For the sorted SAT column, the cutoff is the national threshold multiplied by the chosen percentage and rounded up to the nearest integer. Every active site with a numeric value greater than or equal to that cutoff is highlighted. Filters limit the active sites considered. SATs without a national threshold cannot be highlighted using this option."
+		"text": "For the sorted SAT column, the cutoff is the national threshold multiplied by the chosen percentage and rounded up to the nearest integer. Every active site with a numeric value greater than or equal to that cutoff is highlighted. Filters limit the active sites considered. SATs without a national threshold cannot be highlighted using this option. Check the ratio option to set the percentage automatically to lernN divided by panN, rounded to the nearest integer; the percentage input is disabled while this option is checked."
 	}
 }

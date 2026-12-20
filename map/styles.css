@@ -694,6 +694,79 @@ body {
 	box-shadow: -4px 0 16px rgb(31 56 72 / 5%);
 }
 
+.species-quality-options {
+	display: grid;
+	gap: 9px;
+	padding: 0 2px;
+}
+
+.species-quality-field {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	color: #52636c;
+	font-size: 10px;
+	font-weight: 600;
+}
+
+.species-quality-field input {
+	width: 76px;
+	min-height: 32px;
+	padding: 5px 7px;
+	color: #344b57;
+	background: #fff;
+	border: 1px solid #d5e0dc;
+	border-radius: 5px;
+	font: inherit;
+}
+
+.species-quality-field input:focus-visible {
+	outline: 2px solid #378268;
+	outline-offset: 2px;
+}
+
+.species-quality-recalculate {
+	min-height: 34px;
+	margin-top: 4px;
+	padding: 7px 10px;
+	color: #fff;
+	background: #378268;
+	border: 1px solid #2f735c;
+	border-radius: 5px;
+	font: inherit;
+	font-size: 11px;
+	font-weight: 650;
+	cursor: pointer;
+}
+
+.species-quality-recalculate:hover {
+	background: #2f735c;
+}
+
+.species-quality-recalculate:focus-visible {
+	outline: 2px solid #378268;
+	outline-offset: 2px;
+}
+
+.species-quality-progress {
+	width: 100%;
+	height: 7px;
+	margin: 2px 0 0;
+	accent-color: #378268;
+}
+
+.species-quality-progress-status {
+	margin: 0;
+	color: #52636c;
+	font-size: 10px;
+	line-height: 1.4;
+}
+
+.species-quality-progress-status[data-state="error"] {
+	color: #a33b37;
+}
+
 .table-highlight-options {
 	display: grid;
 	gap: 15px;
@@ -799,6 +872,16 @@ body {
 	margin: 0;
 	font-variant-numeric: tabular-nums;
 	font-weight: 650;
+}
+
+.table-threshold-ratio-control {
+	align-items: center;
+	margin: 12px 0 0 22px;
+	line-height: 1.45;
+}
+
+.table-threshold-ratio-control input {
+	margin-top: 0;
 }
 
 .highlighting-help-dialog {
