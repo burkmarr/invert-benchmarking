@@ -417,6 +417,8 @@ setupLayerAccordion('#basemap-toggle', '#basemap-panel');
 setupLayerAccordion('#other-layers-toggle', '#other-layer-options');
 setupLayerAccordion('#bap-layers-toggle', '#bap-layer-options');
 setupLayerAccordion('#lnrs-layers-toggle', '#lnrs-layer-options');
+setupLayerAccordion('#table-dataset-toggle', '#table-dataset-panel');
+setupLayerAccordion('#table-highlighting-toggle', '#table-highlighting-panel');
 
 benchmarkColourInput.value = benchmarkSharedStyle.color;
 benchmarkOpacityInput.value = String(benchmarkSharedStyle.fillOpacity);
@@ -1239,7 +1241,7 @@ function updateSelectedCounts() {
 	);
 }
 
-function parseCsv(csvText) {
+function parseCsv(csvText, requiredColumn = 'site') {
 	const text = csvText.replace(/^\uFEFF/, '');
 	const records = [];
 	let record = [];
@@ -1280,7 +1282,9 @@ function parseCsv(csvText) {
 	}
 
 	const headers = records.shift()?.map(header => header.trim()) ?? [];
-	if (!headers.includes('site')) throw new Error('The CSV does not contain a "site" column.');
+	if (requiredColumn && !headers.includes(requiredColumn)) {
+		throw new Error(`The CSV does not contain a "${requiredColumn}" column.`);
+	}
 	const rows = records
 		.filter(values => values.some(value => value.trim() !== ''))
 		.map(values => Object.fromEntries(
@@ -1915,16 +1919,34 @@ const workspace = document.querySelector('.workspace');
 const mapViewButton = document.querySelector('#map-view-button');
 const tableViewButton = document.querySelector('#table-view-button');
 const tableView = document.querySelector('#table-view');
-const benchmarkCsvSelect = document.querySelector('#benchmark-csv-select');
+const benchmarkDatasetInputs = document.querySelectorAll('input[name="benchmark-dataset"]');
 const benchmarkTableElement = document.querySelector('#benchmark-table');
 const satTotalsReport = document.querySelector('#sat-totals-report');
 const tableStatus = document.querySelector('#table-status');
+const highlightingHelpDialog = document.querySelector('#highlighting-help-dialog');
+const highlightingHelpTitle = document.querySelector('#highlighting-help-title');
+const highlightingHelpText = document.querySelector('#highlighting-help-text');
 const highlightTopPercentInput = document.querySelector('#highlight-top-percent');
+const highlightNationalThresholdPercentInput = document.querySelector('#highlight-national-threshold-percent');
+const topSitesPercentLabel = document.querySelector('#top-sites-percent-label');
+const pantheonThresholdValue = document.querySelector('#pantheon-threshold-value');
+const calculatedThresholdValue = document.querySelector('#calculated-threshold-value');
+const calculatedThresholdLabelValue = document.querySelector('#calculated-threshold-label-value');
+const numberOfSitesHighlightedValue = document.querySelector('#number-of-sites-highlighted-value');
+const topPantheonThresholdValue = document.querySelector('#top-pantheon-threshold-value');
+const lernSatTaxaAtNPercentValue = document.querySelector('#lern-sat-taxa-at-n-percent-value');
+const lernSatTaxaBoundaryValue = document.querySelector('#lern-sat-taxa-boundary-value');
+const numberOfSitesAtLernSatTaxaBoundaryValue = document.querySelector('#number-of-sites-at-lern-sat-taxa-boundary-value');
+const highlightModeInputs = document.querySelectorAll('input[name="highlight-mode"]');
 let benchmarkTable;
 let benchmarkTableRequest = 0;
 let loadedBenchmarkDataset = '';
 let loadingBenchmarkDataset = '';
 let activeSortField = '';
+let loadedTableStatus = '';
+let satThresholds;
+let satThresholdsPromise;
+let highlightingHelpPromise;
 
 function parseBenchmarkTableCsv(csvText) {
 	const { headers, rows } = parseCsv(csvText);
@@ -1942,18 +1964,255 @@ function parseBenchmarkTableCsv(csvText) {
 	return { headers, data };
 }
 
+function getSelectedBenchmarkDataset() {
+	const selectedDataset = document.querySelector('input[name="benchmark-dataset"]:checked');
+	if (!selectedDataset) throw new Error('No benchmarking dataset is selected.');
+	return selectedDataset;
+}
+
+function loadHighlightingHelp() {
+	if (!highlightingHelpPromise) {
+		const helpUrl = new URL('./data/benchmarking/highlighting-help.json', import.meta.url);
+		highlightingHelpPromise = fetch(helpUrl)
+			.then(response => {
+				if (!response.ok) throw new Error(`Request failed with status ${response.status}.`);
+				return response.json();
+			})
+			.catch(error => {
+				highlightingHelpPromise = undefined;
+				throw error;
+			});
+	}
+	return highlightingHelpPromise;
+}
+
+async function showHighlightingHelp(key) {
+	try {
+		const help = await loadHighlightingHelp();
+		const content = help[key];
+		if (!content || typeof content.title !== 'string' || typeof content.text !== 'string') {
+			throw new Error(`No highlighting help is defined for "${key}".`);
+		}
+		highlightingHelpTitle.textContent = content.title;
+		highlightingHelpText.textContent = content.text;
+		highlightingHelpDialog.showModal();
+	} catch (error) {
+		console.error('Unable to load highlighting help:', error);
+		tableStatus.textContent = `Unable to load highlighting help: ${error.message}`;
+	}
+}
+
+function parseSatThresholds(csvText) {
+	const { headers, rows } = parseCsv(csvText, 'sat');
+	const satField = headers.find(header => header.trim() === 'sat');
+	const thresholdField = headers.find(header => header.trim() === 'natThreshold');
+	if (!satField || !thresholdField) {
+		throw new Error('The SAT threshold file is missing required columns.');
+	}
+
+	const thresholds = new Map();
+	const seenSats = new Set();
+	for (const record of rows) {
+		const sat = record[satField]?.trim();
+		const thresholdValue = record[thresholdField]?.trim();
+		if (!sat) throw new Error('The SAT threshold file contains an empty SAT name.');
+		if (thresholdValue === undefined) throw new Error(`The SAT threshold for "${sat}" is missing.`);
+		if (seenSats.has(sat)) throw new Error(`The SAT threshold file contains duplicate entries for "${sat}".`);
+		seenSats.add(sat);
+
+		let natThreshold = null;
+		if (thresholdValue !== '') {
+			natThreshold = Number(thresholdValue);
+			if (!Number.isFinite(natThreshold)) {
+				throw new Error(`The SAT threshold for "${sat}" is not a number.`);
+			}
+		}
+		thresholds.set(sat, { natThreshold });
+	}
+	if (![...thresholds.values()].some(threshold => threshold.natThreshold !== null)) {
+		throw new Error('The SAT threshold file contains no usable thresholds.');
+	}
+	return thresholds;
+}
+
+function loadSatThresholds() {
+	if (!satThresholdsPromise) {
+		satThresholdsPromise = (async () => {
+			const thresholdsUrl = new URL('./data/benchmarking/sat-thresholds.csv', import.meta.url);
+			const response = await fetch(thresholdsUrl);
+			if (!response.ok) throw new Error(`Request failed with status ${response.status}.`);
+			satThresholds = parseSatThresholds(await response.text());
+			return satThresholds;
+		})().catch(error => {
+			satThresholdsPromise = undefined;
+			throw error;
+		});
+	}
+	return satThresholdsPromise;
+}
+
+function formatThresholdValue(value) {
+	return value.toLocaleString(undefined, { maximumFractionDigits: 2 });
+}
+
+function updateTopSitesPercentLabel() {
+	topSitesPercentLabel.textContent = highlightTopPercentInput.value;
+}
+
+function clearThresholdModeReadouts() {
+	pantheonThresholdValue.textContent = '—';
+	calculatedThresholdValue.textContent = '—';
+	calculatedThresholdLabelValue.textContent = '—';
+	numberOfSitesHighlightedValue.textContent = '—';
+}
+
+function clearTopPercentReadouts() {
+	topPantheonThresholdValue.textContent = '—';
+	lernSatTaxaAtNPercentValue.textContent = '—';
+	lernSatTaxaBoundaryValue.textContent = '—';
+	numberOfSitesAtLernSatTaxaBoundaryValue.textContent = '—';
+}
+
+function clearHighlightReadouts() {
+	clearThresholdModeReadouts();
+	clearTopPercentReadouts();
+}
+
+async function updateThresholdReadouts() {
+	const selectedMode = document.querySelector('input[name="highlight-mode"]:checked')?.value;
+	if (!['top-percent', 'national-threshold'].includes(selectedMode)
+		|| !activeSortField
+		|| activeSortField === 'site') {
+		clearHighlightReadouts();
+		return;
+	}
+	if (selectedMode === 'top-percent') clearThresholdModeReadouts();
+	else clearTopPercentReadouts();
+
+	try {
+		const thresholds = satThresholds ?? await loadSatThresholds();
+		if (document.querySelector('input[name="highlight-mode"]:checked')?.value !== selectedMode) {
+			void updateThresholdReadouts();
+			return;
+		}
+		const thresholdData = thresholds.get(activeSortField);
+		if (selectedMode === 'top-percent') {
+			topPantheonThresholdValue.textContent = thresholdData && thresholdData.natThreshold !== null
+				? formatThresholdValue(thresholdData.natThreshold)
+				: '—';
+			if (!thresholdData || !highlightTopPercentInput.checkValidity() || !benchmarkTable) {
+				lernSatTaxaAtNPercentValue.textContent = '—';
+				lernSatTaxaBoundaryValue.textContent = '—';
+				numberOfSitesAtLernSatTaxaBoundaryValue.textContent = '—';
+				return;
+			}
+
+			const rows = benchmarkTable.getRows('active');
+			const highlightCount = Math.ceil(rows.length * highlightTopPercentInput.valueAsNumber / 100);
+			const lastHighlightedRow = rows[highlightCount - 1];
+			const value = lastHighlightedRow?.getData()[activeSortField];
+			lernSatTaxaAtNPercentValue.textContent = typeof value === 'number'
+				? formatThresholdValue(value)
+				: '—';
+			if (typeof value !== 'number') {
+				lernSatTaxaBoundaryValue.textContent = '—';
+				numberOfSitesAtLernSatTaxaBoundaryValue.textContent = '—';
+				return;
+			}
+
+			lernSatTaxaBoundaryValue.textContent = formatThresholdValue(value);
+			const sitesAtOrAbove = rows.reduce((count, row) => {
+				const rowValue = row.getData()[activeSortField];
+				return typeof rowValue === 'number' && rowValue >= value ? count + 1 : count;
+			}, 0);
+			numberOfSitesAtLernSatTaxaBoundaryValue.textContent = sitesAtOrAbove.toLocaleString();
+			return;
+		}
+
+		const hasNationalThreshold = thresholdData && thresholdData.natThreshold !== null;
+		pantheonThresholdValue.textContent = hasNationalThreshold
+			? formatThresholdValue(thresholdData.natThreshold)
+			: '—';
+		if (!hasNationalThreshold) {
+			calculatedThresholdValue.textContent = '—';
+			calculatedThresholdLabelValue.textContent = '—';
+			numberOfSitesHighlightedValue.textContent = '0';
+			return;
+		}
+		if (!highlightNationalThresholdPercentInput.checkValidity()) {
+			calculatedThresholdValue.textContent = '—';
+			calculatedThresholdLabelValue.textContent = '—';
+			numberOfSitesHighlightedValue.textContent = '—';
+			return;
+		}
+
+		const calculatedThreshold = Math.ceil(
+			thresholdData.natThreshold * highlightNationalThresholdPercentInput.valueAsNumber / 100,
+		);
+		const formattedThreshold = formatThresholdValue(calculatedThreshold);
+		calculatedThresholdValue.textContent = formattedThreshold;
+		calculatedThresholdLabelValue.textContent = formattedThreshold;
+		let highlightedSites = 0;
+		for (const row of benchmarkTable.getRows('active')) {
+			const value = row.getData()[activeSortField];
+			if (typeof value === 'number' && value >= calculatedThreshold) highlightedSites += 1;
+		}
+		numberOfSitesHighlightedValue.textContent = highlightedSites.toLocaleString();
+	} catch (error) {
+		console.error('Unable to load SAT threshold data:', error);
+		if (document.querySelector('input[name="highlight-mode"]:checked')?.value !== selectedMode) {
+			void updateThresholdReadouts();
+			return;
+		}
+		if (selectedMode === 'top-percent') {
+			topPantheonThresholdValue.textContent = '—';
+			lernSatTaxaAtNPercentValue.textContent = '—';
+		} else {
+			clearThresholdModeReadouts();
+		}
+		if (loadedTableStatus) tableStatus.textContent = `Unable to load SAT threshold data: ${error.message}`;
+	}
+}
+
 function updateTopSortedColumnHighlights() {
+	void updateThresholdReadouts();
 	if (!benchmarkTable) return;
 
 	benchmarkTableElement.querySelectorAll('.top-sort-highlight').forEach(cell => {
 		cell.classList.remove('top-sort-highlight');
 	});
-	if (!activeSortField || activeSortField === 'site' || !highlightTopPercentInput.checkValidity()) return;
+	if (!activeSortField || activeSortField === 'site') return;
 
-	const percentage = highlightTopPercentInput.valueAsNumber;
 	const rows = benchmarkTable.getRows('active');
-	const highlightCount = Math.ceil(rows.length * percentage / 100);
-	for (const row of rows.slice(0, highlightCount)) {
+	const selectedMode = document.querySelector('input[name="highlight-mode"]:checked')?.value;
+	if (selectedMode === 'top-percent') {
+		if (!highlightTopPercentInput.checkValidity()) {
+			return;
+		}
+		const highlightCount = Math.ceil(rows.length * highlightTopPercentInput.valueAsNumber / 100);
+		const boundaryRow = rows[highlightCount - 1];
+		const boundaryValue = boundaryRow?.getData()[activeSortField];
+		if (typeof boundaryValue !== 'number') return;
+		for (const row of rows) {
+			const value = row.getData()[activeSortField];
+			if (typeof value !== 'number' || value < boundaryValue) continue;
+			const sortedCell = row.getCell(activeSortField);
+			const siteNameCell = row.getCell('site');
+			if (sortedCell) sortedCell.getElement().classList.add('top-sort-highlight');
+			if (siteNameCell) siteNameCell.getElement().classList.add('top-sort-highlight');
+		}
+		return;
+	}
+
+	if (selectedMode !== 'national-threshold'
+		|| !highlightNationalThresholdPercentInput.checkValidity()
+		|| !satThresholds) return;
+	const nationalThreshold = satThresholds.get(activeSortField)?.natThreshold;
+	if (nationalThreshold === undefined || nationalThreshold === null) return;
+	const minimumValue = nationalThreshold * highlightNationalThresholdPercentInput.valueAsNumber / 100;
+	for (const row of rows) {
+		const value = row.getData()[activeSortField];
+		if (typeof value !== 'number' || value < minimumValue) continue;
 		const sortedCell = row.getCell(activeSortField);
 		const siteNameCell = row.getCell('site');
 		if (sortedCell) sortedCell.getElement().classList.add('top-sort-highlight');
@@ -1962,11 +2221,17 @@ function updateTopSortedColumnHighlights() {
 }
 
 async function loadBenchmarkDataset() {
-	const fileName = benchmarkCsvSelect.value;
-	const label = benchmarkCsvSelect.options[benchmarkCsvSelect.selectedIndex]?.textContent ?? fileName;
+	const selectedDataset = getSelectedBenchmarkDataset();
+	const fileName = selectedDataset.value;
+	const label = selectedDataset.parentElement.textContent.trim();
 	const request = ++benchmarkTableRequest;
 	activeSortField = '';
-	highlightTopPercentInput.disabled = fileName.endsWith('.txt');
+	void updateThresholdReadouts();
+	loadedTableStatus = '';
+	const isTotalsReport = fileName.endsWith('.txt');
+	for (const input of highlightModeInputs) input.disabled = isTotalsReport;
+	highlightTopPercentInput.disabled = isTotalsReport;
+	highlightNationalThresholdPercentInput.disabled = isTotalsReport;
 	loadingBenchmarkDataset = fileName;
 	loadedBenchmarkDataset = '';
 	if (benchmarkTable) {
@@ -1990,7 +2255,8 @@ async function loadBenchmarkDataset() {
 			satTotalsReport.textContent = responseText;
 			satTotalsReport.hidden = false;
 			loadedBenchmarkDataset = fileName;
-			tableStatus.textContent = 'SAT totals report loaded.';
+			loadedTableStatus = 'SAT totals report loaded.';
+			tableStatus.textContent = loadedTableStatus;
 			return;
 		}
 
@@ -2032,7 +2298,8 @@ async function loadBenchmarkDataset() {
 		benchmarkTable.on('dataFiltered', updateTopSortedColumnHighlights);
 		benchmarkTable.on('renderComplete', updateTopSortedColumnHighlights);
 		loadedBenchmarkDataset = fileName;
-		tableStatus.textContent = `${data.length.toLocaleString()} rows · ${headers.length.toLocaleString()} columns`;
+		loadedTableStatus = `${data.length.toLocaleString()} rows · ${headers.length.toLocaleString()} columns`;
+		tableStatus.textContent = loadedTableStatus;
 	} catch (error) {
 		if (request !== benchmarkTableRequest) return;
 		console.error(`Unable to load benchmarking dataset "${fileName}":`, error);
@@ -2040,6 +2307,43 @@ async function loadBenchmarkDataset() {
 	} finally {
 		if (request === benchmarkTableRequest) loadingBenchmarkDataset = '';
 	}
+}
+
+async function handleHighlightModeChange() {
+	const selectedMode = document.querySelector('input[name="highlight-mode"]:checked')?.value;
+	if (selectedMode === 'national-threshold') {
+		try {
+			await loadSatThresholds();
+		} catch (error) {
+			console.error('Unable to load SAT threshold data:', error);
+			if (document.querySelector('input[name="highlight-mode"]:checked')?.value === 'national-threshold') {
+				tableStatus.textContent = `Unable to load SAT threshold data: ${error.message}`;
+			}
+			return;
+		}
+	} else if (loadedTableStatus) {
+		tableStatus.textContent = loadedTableStatus;
+	}
+	updateTopSortedColumnHighlights();
+}
+
+function setupHighlightPercentInput(input) {
+	input.addEventListener('input', () => {
+		input.setCustomValidity('');
+		if (input === highlightTopPercentInput) updateTopSitesPercentLabel();
+		if (input === highlightNationalThresholdPercentInput) void updateThresholdReadouts();
+		updateTopSortedColumnHighlights();
+	});
+	input.addEventListener('change', () => {
+		const percentage = input.valueAsNumber;
+		if (!input.checkValidity() || !Number.isInteger(percentage)) {
+			input.setCustomValidity('Enter a whole number from 1 to 100.');
+			input.reportValidity();
+			return;
+		}
+		input.setCustomValidity('');
+		updateTopSortedColumnHighlights();
+	});
 }
 
 function setActiveView(view) {
@@ -2050,7 +2354,8 @@ function setActiveView(view) {
 	tableViewButton.setAttribute('aria-pressed', String(isTableView));
 
 	if (isTableView) {
-		if (loadedBenchmarkDataset !== benchmarkCsvSelect.value && loadingBenchmarkDataset !== benchmarkCsvSelect.value) {
+		const selectedDataset = getSelectedBenchmarkDataset().value;
+		if (loadedBenchmarkDataset !== selectedDataset && loadingBenchmarkDataset !== selectedDataset) {
 			void loadBenchmarkDataset();
 		}
 	} else {
@@ -2060,18 +2365,16 @@ function setActiveView(view) {
 
 mapViewButton.addEventListener('click', () => setActiveView('map'));
 tableViewButton.addEventListener('click', () => setActiveView('table'));
-benchmarkCsvSelect.addEventListener('change', () => void loadBenchmarkDataset());
-highlightTopPercentInput.addEventListener('input', () => {
-	highlightTopPercentInput.setCustomValidity('');
-});
-highlightTopPercentInput.addEventListener('change', () => {
-	const percentage = highlightTopPercentInput.valueAsNumber;
-	if (!highlightTopPercentInput.checkValidity() || !Number.isInteger(percentage)) {
-		highlightTopPercentInput.setCustomValidity('Enter a whole number from 1 to 100.');
-		highlightTopPercentInput.reportValidity();
-		return;
-	}
-	highlightTopPercentInput.setCustomValidity('');
-	updateTopSortedColumnHighlights();
-});
+for (const datasetInput of benchmarkDatasetInputs) {
+	datasetInput.addEventListener('change', () => void loadBenchmarkDataset());
+}
+for (const modeInput of highlightModeInputs) {
+	modeInput.addEventListener('change', () => void handleHighlightModeChange());
+}
+for (const helpButton of document.querySelectorAll('[data-highlighting-help]')) {
+	helpButton.addEventListener('click', () => void showHighlightingHelp(helpButton.dataset.highlightingHelp));
+}
+setupHighlightPercentInput(highlightTopPercentInput);
+setupHighlightPercentInput(highlightNationalThresholdPercentInput);
+updateTopSitesPercentLabel();
 setActiveView('table');

@@ -212,36 +212,141 @@
 			<div class="coordinate-readout" id="coordinates">54.05° N&nbsp; · &nbsp;2.80° W</div>
 		</section>
 
-		<section class="table-view" id="table-view" aria-labelledby="table-view-heading">
-			<div class="table-toolbar">
-				<div class="table-view-copy">
-					<h2 id="table-view-heading">Benchmarking data</h2>
-					<p>Browse and sort the site statistics.</p>
+		<section class="table-view" id="table-view" aria-label="Benchmarking data">
+			<div class="table-layout">
+				<div class="table-content">
+					<div id="benchmark-table" aria-label="Selected benchmarking dataset"></div>
+					<pre class="sat-totals-report" id="sat-totals-report" aria-label="SAT totals report" hidden></pre>
+					<p class="table-status" id="table-status" role="status" aria-live="polite">Choose a dataset to load its statistics.</p>
 				</div>
-				<div class="table-controls">
-					<label class="table-source-picker" for="benchmark-csv-select">
-						<span>Dataset</span>
-						<select id="benchmark-csv-select">
-							<option value="sat-sites-bhs.csv">BHS sites</option>
-							<option value="sat-sites-sssi-in-lern.csv">SSSI sites in LERN</option>
-							<option value="sat-sites-tetrads.csv">Tetrads</option>
-							<option value="sat-sites-monads.csv">Monads</option>
-							<option value="sat-totals.txt">SAT totals report</option>
-						</select>
-					</label>
-					<label class="table-highlight-picker" for="highlight-top-percent">
-						<span>Highlight top N% on sort</span>
-						<span class="table-percent-input">
-							<input id="highlight-top-percent" type="number" min="1" max="100" step="1" value="10" required aria-label="Top percentage to highlight">
-							<span aria-hidden="true">%</span>
-						</span>
-					</label>
-				</div>
+				<aside class="table-controls" aria-label="Table controls">
+					<section class="control-section layer-section" aria-labelledby="table-dataset-heading">
+						<button id="table-dataset-toggle" class="section-heading layer-section-toggle" type="button"
+							aria-expanded="false" aria-controls="table-dataset-panel">
+							<span class="layer-section-heading-copy">
+								<span class="layer-section-title" id="table-dataset-heading" role="heading" aria-level="3">Dataset</span>
+							</span>
+							<span class="accordion-chevron" aria-hidden="true"></span>
+						</button>
+						<div id="table-dataset-panel" hidden>
+							<div class="choice-list table-dataset-options" role="radiogroup" aria-labelledby="table-dataset-heading">
+								<label class="choice-row">
+									<input type="radio" name="benchmark-dataset" value="sat-sites-bhs.csv" checked>
+									<span>BHS sites</span>
+								</label>
+								<label class="choice-row">
+									<input type="radio" name="benchmark-dataset" value="sat-sites-sssi-in-lern.csv">
+									<span>SSSI sites in LERN</span>
+								</label>
+								<label class="choice-row">
+									<input type="radio" name="benchmark-dataset" value="sat-sites-tetrads.csv">
+									<span>Tetrads</span>
+								</label>
+								<label class="choice-row">
+									<input type="radio" name="benchmark-dataset" value="sat-sites-monads.csv">
+									<span>Monads</span>
+								</label>
+								<label class="choice-row">
+									<input type="radio" name="benchmark-dataset" value="sat-totals.txt">
+									<span>SAT totals report</span>
+								</label>
+							</div>
+						</div>
+					</section>
+					<section class="control-section layer-section" aria-labelledby="table-highlighting-heading">
+						<button id="table-highlighting-toggle" class="section-heading layer-section-toggle" type="button"
+							aria-expanded="false" aria-controls="table-highlighting-panel">
+							<span class="layer-section-heading-copy">
+								<span class="layer-section-title" id="table-highlighting-heading" role="heading" aria-level="3">Highlight on sort</span>
+							</span>
+							<span class="accordion-chevron" aria-hidden="true"></span>
+						</button>
+						<div id="table-highlighting-panel" hidden>
+							<div class="table-highlight-options">
+								<div class="table-highlight-option">
+									<div class="table-highlight-mode-row">
+										<label class="table-highlight-mode" for="highlight-top-mode">
+											<input id="highlight-top-mode" type="radio" name="highlight-mode" value="top-percent" checked>
+											<span>Highlight top sites</span>
+										</label>
+										<button class="table-highlight-info" type="button" data-highlighting-help="top-percent" aria-label="Help for highlight top sites">
+											<svg viewBox="0 0 16 16" aria-hidden="true">
+												<circle cx="8" cy="8" r="6.5"></circle>
+												<path d="M8 7v4M8 4.5h.01"></path>
+											</svg>
+										</button>
+									</div>
+									<label class="table-highlight-picker" for="highlight-top-percent">
+										<span class="table-percent-input">
+											<input id="highlight-top-percent" type="number" min="1" max="100" step="1" value="10" required aria-label="Top percentage to highlight">
+											<span aria-hidden="true">%</span>
+											<span class="table-percent-input-label">Top percentage of sites</span>
+										</span>
+									</label>
+									<dl class="table-threshold-readouts" aria-live="polite">
+										<div>
+											<dt>Pantheon SAT taxa threshold</dt>
+											<dd id="top-pantheon-threshold-value">—</dd>
+										</div>
+										<div>
+											<dt>Lowest SAT taxa of top <span id="top-sites-percent-label">10</span>% sites</dt>
+											<dd id="lern-sat-taxa-at-n-percent-value">—</dd>
+										</div>
+										<div>
+											<dt>Sites &gt;= <span id="lern-sat-taxa-boundary-value">—</span> SAT taxa (highlighted)</dt>
+											<dd id="number-of-sites-at-lern-sat-taxa-boundary-value">—</dd>
+										</div>
+									</dl>
+								</div>
+								<div class="table-highlight-option">
+									<div class="table-highlight-mode-row">
+										<label class="table-highlight-mode" for="highlight-national-threshold-mode">
+											<input id="highlight-national-threshold-mode" type="radio" name="highlight-mode" value="national-threshold">
+											<span>Highlight sites over calculated threshold</span>
+										</label>
+										<button class="table-highlight-info" type="button" data-highlighting-help="national-threshold" aria-label="Help for calculated threshold highlighting">
+											<svg viewBox="0 0 16 16" aria-hidden="true">
+												<circle cx="8" cy="8" r="6.5"></circle>
+												<path d="M8 7v4M8 4.5h.01"></path>
+											</svg>
+										</button>
+									</div>
+									<label class="table-highlight-picker" for="highlight-national-threshold-percent">
+										<span class="table-percent-input">
+											<input id="highlight-national-threshold-percent" type="number" min="1" max="100" step="1" value="100" required aria-label="Percentage of national threshold to highlight">
+											<span aria-hidden="true">%</span>
+											<span class="table-percent-input-label">Pantheon SAT threshold percentage</span>
+										</span>
+									</label>
+									<dl class="table-threshold-readouts" aria-live="polite">
+										<div>
+											<dt>Pantheon SAT taxa threshold</dt>
+											<dd id="pantheon-threshold-value">—</dd>
+										</div>
+										<div>
+											<dt>Calculated SAT taxa threshold</dt>
+											<dd id="calculated-threshold-value">—</dd>
+										</div>
+										<div>
+											<dt>Sites &gt;= <span id="calculated-threshold-label-value">—</span> SAT taxa (highlighted)</dt>
+											<dd id="number-of-sites-highlighted-value">—</dd>
+										</div>
+									</dl>
+								</div>
+							</div>
+						</div>
+					</section>
+				</aside>
 			</div>
-			<div id="benchmark-table" aria-label="Selected benchmarking dataset"></div>
-			<pre class="sat-totals-report" id="sat-totals-report" aria-label="SAT totals report" hidden></pre>
-			<p class="table-status" id="table-status" role="status" aria-live="polite">Choose a dataset to load its statistics.</p>
 		</section>
+		<dialog id="highlighting-help-dialog" class="highlighting-help-dialog"
+			aria-labelledby="highlighting-help-title" aria-describedby="highlighting-help-text">
+			<h2 id="highlighting-help-title"></h2>
+			<p id="highlighting-help-text"></p>
+			<form method="dialog">
+				<button class="recentre-button" type="submit">Close</button>
+			</form>
+		</dialog>
 	</main>
 
 	<script type="module" src="./app.js"></script>
