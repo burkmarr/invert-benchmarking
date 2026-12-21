@@ -1,4 +1,28 @@
 {
+	"species-quality-thresholds": {
+		"title": "Site Quality thresholds",
+		"text": "Each taxon has a score that indicates the percentage of tetrads in Lancs that it is recorded in ('t-percent'). The values set here indicate the t-percent cutoffs to define locally rare and locally scarce taxa. After nationally rare and nationally scarce taxa are classified, a remaining taxon at or below the Lancs rare threshold is classified as locally rare; otherwise, one at or below the Lancs scarce threshold is classified as locally scarce."
+	},
+	"species-quality-scoring": {
+		"title": "Site Quality scoring",
+		"text": "These values set the points assigned to each nationally or locally rare/scarce taxon. A site's Site Quality score is the weighted total: nationally rare taxa multiplied by the nationally rare score, nationally scarce taxa by the nationally scarce score, locally rare taxa by the Lancs rare score, and locally scarce taxa by the Lancs scarce score. Choose Recalculate to update the scores after changing these values."
+	},
+	"species-quality-recalculate": {
+		"title": "Recalculate Site Quality",
+		"text": "Recalculates Site Quality counts and scores using the current thresholds and scoring values. When an uploaded status files is being used, the uploaded LR/LS classifications are used instead of calculating them from thresholds. Recalculate is available after a relevant setting changes."
+	},
+	"species-quality-download": {
+		"title": "Download LR/LS classification",
+		"text": "Downloads a CSV with all recorded taxa with lr-threshold, ls-threshold and lancstatus columns; uploaded classifications are not used in this download."
+	},
+	"species-quality-upload": {
+		"title": "Upload LR/LS classification",
+		"text": "Select a CSV with tvk and lancstatus columns; other columns are ignored. lancstatus accepts lr or ls in either case, or a blank value. Unsupported nonblank values are warned about and treated as blank. A valid upload replaces the previous file and enables the override checkbox. Uncheck it to return to calculated thresholds. The upload is kept in memory only, so you need to upload it again after reloading the page."
+	},
+	"top-site-quality": {
+		"title": "Highlight top Site Quality sites",
+		"text": "Sort a Site Quality column in descending order. The selected percentage of active sites determines the boundary value from the last row in that portion. All active sites at or above the boundary are highlighted; ties may result in more than the chosen percentage. This option only works when sorting a Site Quality column, and filters limit the active sites considered."
+	},
 	"top-percent": {
 		"title": "Highlight top sites",
 		"text": "After sorting a numeric column, the chosen percentage of active rows determines a boundary: the value in the last row of that percentage. Every active site with a numeric value greater than or equal to that boundary is highlighted. Ties are included, so more than the chosen percentage may be highlighted. Filters limit the active sites considered. For sites with the highest values, sort the column in descending order."

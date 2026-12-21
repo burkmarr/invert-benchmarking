@@ -51,9 +51,29 @@ const speciesQualityMetricLabels = new Map([
 	['lr', 'locally rare taxa'],
 	['ls', 'locally scarce taxa'],
 ]);
+const speciesQualityHighlightMetricLabels = new Map([
+	['score', 'site quality score'],
+	['nr', 'NR taxa'],
+	['ns', 'NS taxa'],
+	['lr', 'LR taxa'],
+	['ls', 'LS taxa'],
+]);
 
 function getBenchmarkColumnLabel(column) {
 	return speciesQualityMetricLabels.get(column) ?? column;
+}
+
+function isSpeciesAssemblageTypeColumn(column) {
+	return Boolean(column)
+		&& column !== 'site'
+		&& !speciesQualityMetricColumns.includes(column)
+		&& !siteSummaryColumns.includes(column);
+}
+
+function isHighlightableSortColumn(mode, column) {
+	if (mode === 'top-site-quality') return speciesQualityMetricColumns.includes(column);
+	return ['top-percent', 'national-threshold'].includes(mode)
+		&& isSpeciesAssemblageTypeColumn(column);
 }
 
 const otherLayers = [
@@ -2006,6 +2026,15 @@ const satTotalsReport = document.querySelector('#sat-totals-report');
 const tableStatus = document.querySelector('#table-status');
 const dataTableOptionsStorageKey = 'site-explorer.data-table-options.v1';
 const speciesQualityRecalculateButton = document.querySelector('.species-quality-recalculate');
+const speciesQualityDownloadButton = document.querySelector('#species-quality-download');
+const speciesQualityUploadButton = document.querySelector('#species-quality-upload-button');
+const speciesQualityUploadInput = document.querySelector('#species-quality-upload-input');
+const speciesQualityUploadStatus = document.querySelector('#species-quality-upload-status');
+const speciesQualityUseUploadedStatusInput = document.querySelector('#species-quality-use-uploaded-status');
+const speciesQualityLancsRareCount = document.querySelector('#species-quality-lr-count');
+const speciesQualityLancsScarceCount = document.querySelector('#species-quality-ls-count');
+const speciesQualityLancsRareTotalCount = document.querySelector('#species-quality-total-count-lr');
+const speciesQualityLancsScarceTotalCount = document.querySelector('#species-quality-total-count-ls');
 const speciesQualityCalculationDialog = document.querySelector('#species-quality-calculation-dialog');
 const speciesQualityProgress = document.querySelector('#species-quality-progress');
 const speciesQualityProgressStatus = document.querySelector('#species-quality-progress-status');
@@ -2022,18 +2051,32 @@ const highlightingHelpDialog = document.querySelector('#highlighting-help-dialog
 const highlightingHelpTitle = document.querySelector('#highlighting-help-title');
 const highlightingHelpText = document.querySelector('#highlighting-help-text');
 const highlightTopPercentInput = document.querySelector('#highlight-top-percent');
+const highlightTopSiteQualityPercentInput = document.querySelector('#highlight-top-site-quality-percent');
 const highlightNationalThresholdPercentInput = document.querySelector('#highlight-national-threshold-percent');
 const useLernRatioInput = document.querySelector('#use-lern-ratio-for-threshold-percent');
 const topSitesPercentLabel = document.querySelector('#top-sites-percent-label');
+const topSiteQualityPercentLabel = document.querySelector('#top-site-quality-percent-label');
+const topSatPercentReadouts = {
+	metricLabel: document.querySelector('#top-sites-metric-label'),
+	boundaryMetricLabel: document.querySelector('#top-sites-boundary-metric-label'),
+	cutoffValue: document.querySelector('#lern-sat-taxa-at-n-percent-value'),
+	boundaryOperator: document.querySelector('#lern-sat-taxa-boundary-operator'),
+	boundaryValue: document.querySelector('#lern-sat-taxa-boundary-value'),
+	highlightedCount: document.querySelector('#number-of-sites-at-lern-sat-taxa-boundary-value'),
+};
+const topSiteQualityPercentReadouts = {
+	metricLabel: document.querySelector('#top-site-quality-metric-label'),
+	boundaryMetricLabel: document.querySelector('#top-site-quality-boundary-metric-label'),
+	cutoffValue: document.querySelector('#top-site-quality-at-n-percent-value'),
+	boundaryOperator: document.querySelector('#top-site-quality-boundary-operator'),
+	boundaryValue: document.querySelector('#top-site-quality-boundary-value'),
+	highlightedCount: document.querySelector('#number-of-sites-at-top-site-quality-boundary-value'),
+};
 const pantheonThresholdValue = document.querySelector('#pantheon-threshold-value');
 const calculatedThresholdValue = document.querySelector('#calculated-threshold-value');
 const calculatedThresholdLabelValue = document.querySelector('#calculated-threshold-label-value');
 const numberOfSitesHighlightedValue = document.querySelector('#number-of-sites-highlighted-value');
 const topPantheonThresholdValue = document.querySelector('#top-pantheon-threshold-value');
-const lernSatTaxaAtNPercentValue = document.querySelector('#lern-sat-taxa-at-n-percent-value');
-const lernSatTaxaBoundaryOperator = document.querySelector('#lern-sat-taxa-boundary-operator');
-const lernSatTaxaBoundaryValue = document.querySelector('#lern-sat-taxa-boundary-value');
-const numberOfSitesAtLernSatTaxaBoundaryValue = document.querySelector('#number-of-sites-at-lern-sat-taxa-boundary-value');
 const ratioPantheonSatTaxaValue = document.querySelector('#ratio-pantheon-sat-taxa-value');
 const ratioLernSatTaxaValue = document.querySelector('#ratio-lern-sat-taxa-value');
 const ratioLernToPantheonValue = document.querySelector('#ratio-lern-to-pantheon-value');
@@ -2048,6 +2091,14 @@ let satThresholds;
 let satThresholdsPromise;
 let highlightingHelpPromise;
 let speciesQualityScoresByDataset = new Map();
+let uploadedLancashireStatuses = new Map();
+let savedLancsThresholdValues;
+let thresholdSpeciesQualityScoresByDataset;
+let thresholdSpeciesQualityParameterSnapshot;
+let thresholdSpeciesQualityClassificationCounts;
+let lastCalculatedSpeciesQualityParameterSnapshot;
+let uploadedStatusRevision = 0;
+let speciesQualityCalculationInProgress = false;
 
 function parseBenchmarkTableCsv(csvText) {
 	const { headers, rows } = parseCsv(csvText);
@@ -2077,9 +2128,14 @@ function saveDataTableOptions() {
 			dataset: getSelectedBenchmarkDataset().value,
 			highlightMode: document.querySelector('input[name="highlight-mode"]:checked')?.value,
 			topPercent: highlightTopPercentInput.value,
+			topSiteQualityPercent: highlightTopSiteQualityPercentInput.value,
 			nationalThresholdPercent: highlightNationalThresholdPercentInput.value,
 			useLernRatio: useLernRatioInput.checked,
-			speciesQualityValues: speciesQualityInputs.map(input => input.value),
+			speciesQualityValues: speciesQualityInputs.map((input, index) => (
+				index < 2 && speciesQualityUseUploadedStatusInput.checked && savedLancsThresholdValues
+					? savedLancsThresholdValues[index]
+					: input.value
+			)),
 		}));
 	} catch (error) {
 		console.error('Unable to save data table options:', error);
@@ -2102,6 +2158,7 @@ function restoreDataTableOptions() {
 			|| !datasetValues.has(options.dataset)
 			|| !highlightModes.has(options.highlightMode)
 			|| typeof options.topPercent !== 'string'
+			|| (options.topSiteQualityPercent !== undefined && typeof options.topSiteQualityPercent !== 'string')
 			|| typeof options.nationalThresholdPercent !== 'string'
 			|| typeof options.useLernRatio !== 'boolean'
 			|| !Array.isArray(options.speciesQualityValues)
@@ -2114,6 +2171,9 @@ function restoreDataTableOptions() {
 		for (const input of benchmarkDatasetInputs) input.checked = input.value === options.dataset;
 		for (const input of highlightModeInputs) input.checked = input.value === options.highlightMode;
 		highlightTopPercentInput.value = options.topPercent;
+		if (typeof options.topSiteQualityPercent === 'string') {
+			highlightTopSiteQualityPercentInput.value = options.topSiteQualityPercent;
+		}
 		highlightNationalThresholdPercentInput.value = options.nationalThresholdPercent;
 		useLernRatioInput.checked = options.useLernRatio;
 		speciesQualityInputs.forEach((input, index) => {
@@ -2137,33 +2197,121 @@ function updateSpeciesQualityProgress(message, value, state = '') {
 	}
 }
 
+function updateSpeciesQualityClassificationCounts(counts) {
+	speciesQualityLancsRareCount.textContent = counts.lr.toLocaleString();
+	speciesQualityLancsScarceCount.textContent = counts.ls.toLocaleString();
+	speciesQualityLancsRareTotalCount.textContent = counts.total.toLocaleString();
+	speciesQualityLancsScarceTotalCount.textContent = counts.total.toLocaleString();
+}
+
+function getSpeciesQualityThresholdParameterSnapshot() {
+	return JSON.stringify({
+		thresholds: speciesQualityInputs.slice(0, 2).map(input => input.value),
+		scores: speciesQualityInputs.slice(2).map(input => input.value),
+	});
+}
+
+function getSpeciesQualityParameterSnapshot() {
+	const usesUploadedStatuses = speciesQualityUseUploadedStatusInput.checked;
+	return JSON.stringify({
+		usesUploadedStatuses,
+		thresholds: usesUploadedStatuses ? null : speciesQualityInputs.slice(0, 2).map(input => input.value),
+		scores: speciesQualityInputs.slice(2).map(input => input.value),
+		uploadedStatusRevision: usesUploadedStatuses ? uploadedStatusRevision : null,
+	});
+}
+
+function updateSpeciesQualityRecalculateButtonState() {
+	speciesQualityRecalculateButton.disabled = speciesQualityCalculationInProgress
+		|| getSpeciesQualityParameterSnapshot() === lastCalculatedSpeciesQualityParameterSnapshot;
+}
+
+function setSpeciesQualityParameterControlsDisabled(disabled) {
+	speciesQualityInputs.forEach((input, index) => {
+		input.disabled = disabled || (index < 2 && speciesQualityUseUploadedStatusInput.checked);
+	});
+}
+
+function setSpeciesQualityUploadedOverride(enabled) {
+	const thresholdInputs = speciesQualityInputs.slice(0, 2);
+	if (enabled) {
+		if (!savedLancsThresholdValues) {
+			savedLancsThresholdValues = thresholdInputs.map(input => input.value);
+		}
+		speciesQualityUseUploadedStatusInput.checked = true;
+		thresholdInputs.forEach(input => {
+			input.value = '';
+			input.disabled = true;
+		});
+	} else {
+		speciesQualityUseUploadedStatusInput.checked = false;
+		if (savedLancsThresholdValues) {
+			thresholdInputs.forEach((input, index) => {
+				input.value = savedLancsThresholdValues[index];
+			});
+			savedLancsThresholdValues = undefined;
+		}
+		thresholdInputs.forEach(input => {
+			input.disabled = speciesQualityCalculationInProgress;
+		});
+	}
+	updateSpeciesQualityRecalculateButtonState();
+}
+
+function readSpeciesQualityInputValues(inputs) {
+	const values = {};
+	for (const [label, input, value] of inputs) {
+		const validationInput = value === undefined ? input : input.cloneNode();
+		if (value !== undefined) {
+			validationInput.disabled = false;
+			validationInput.value = value;
+		}
+		if (!validationInput.checkValidity() || !Number.isFinite(validationInput.valueAsNumber)) {
+			if (value === undefined) input.reportValidity();
+			throw new Error(`Enter a valid value for ${label}.`);
+		}
+		values[label] = validationInput.valueAsNumber;
+	}
+	return values;
+}
+
+function readLancsThresholds() {
+	const [lancsRareThresholdInput, lancsScarceThresholdInput] = speciesQualityInputs;
+	const useSavedValues = speciesQualityUseUploadedStatusInput.checked && savedLancsThresholdValues;
+	const values = readSpeciesQualityInputValues([
+		['Lancs rare threshold', lancsRareThresholdInput, useSavedValues ? savedLancsThresholdValues[0] : undefined],
+		['Lancs scarce threshold', lancsScarceThresholdInput, useSavedValues ? savedLancsThresholdValues[1] : undefined],
+	]);
+	return {
+		lancsRareThreshold: values['Lancs rare threshold'],
+		lancsScarceThreshold: values['Lancs scarce threshold'],
+	};
+}
+
 function readSpeciesQualityParameters() {
-	const [lancsRareThresholdInput, lancsScarceThresholdInput, lancsScarceScoreInput,
-		lancsRareScoreInput, nationallyScarceScoreInput, nationallyRareScoreInput] = speciesQualityInputs;
-	const inputs = [
-		['Lancs rare threshold', lancsRareThresholdInput],
-		['Lancs scarce threshold', lancsScarceThresholdInput],
+	const [, , lancsScarceScoreInput, lancsRareScoreInput,
+		nationallyScarceScoreInput, nationallyRareScoreInput] = speciesQualityInputs;
+	const thresholds = speciesQualityUseUploadedStatusInput.checked ? {} : readLancsThresholds();
+	const values = readSpeciesQualityInputValues([
 		['Lancs scarce', lancsScarceScoreInput],
 		['Lancs rare', lancsRareScoreInput],
 		['Nationally scarce', nationallyScarceScoreInput],
 		['Nationally rare', nationallyRareScoreInput],
-	];
-	const values = {};
-	for (const [label, input] of inputs) {
-		if (!input.checkValidity() || !Number.isFinite(input.valueAsNumber)) {
-			input.reportValidity();
-			throw new Error(`Enter a valid value for ${label}.`);
-		}
-		values[label] = input.valueAsNumber;
-	}
+	]);
 	return {
-		lancsRareThreshold: values['Lancs rare threshold'],
-		lancsScarceThreshold: values['Lancs scarce threshold'],
+		...thresholds,
 		lancsScarceScore: values['Lancs scarce'],
 		lancsRareScore: values['Lancs rare'],
 		nationallyScarceScore: values['Nationally scarce'],
 		nationallyRareScore: values['Nationally rare'],
 	};
+}
+
+function classifyLancashireStatus(gbstatus, tpercent, thresholds) {
+	if (gbstatus === 'nr' || gbstatus === 'ns' || tpercent === null) return '';
+	if (tpercent <= thresholds.lancsRareThreshold) return 'lr';
+	if (tpercent <= thresholds.lancsScarceThreshold) return 'ls';
+	return '';
 }
 
 async function loadSpeciesQualityCsv(fileName, requiredColumn) {
@@ -2173,11 +2321,174 @@ async function loadSpeciesQualityCsv(fileName, requiredColumn) {
 	return parseCsv(await response.text(), requiredColumn);
 }
 
+function escapeCsvField(value) {
+	const text = String(value);
+	return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+async function downloadLancsClassification() {
+	let thresholds;
+	try {
+		thresholds = readLancsThresholds();
+	} catch (error) {
+		speciesQualityError.textContent = `Unable to download LR/LS classification: ${error.message}`;
+		speciesQualityError.hidden = false;
+		return;
+	}
+
+	speciesQualityError.hidden = true;
+	speciesQualityError.textContent = '';
+	speciesQualityDownloadButton.disabled = true;
+	try {
+		const fileName = 'lern-taxa-status.csv';
+		const { headers, rows } = await loadSpeciesQualityCsv(fileName, 'tvk');
+		requireCsvColumns(headers, ['gbstatus', 'tpercent'], fileName);
+		const addedHeaders = ['lr-threshold', 'ls-threshold', 'lancstatus'];
+		const duplicateHeaders = headers.filter(header => addedHeaders.includes(header));
+		if (duplicateHeaders.length > 0) {
+			throw new Error(`${fileName} already contains derived columns: ${duplicateHeaders.join(', ')}.`);
+		}
+		const headersWithoutGbstatus = headers.filter(header => header !== 'gbstatus');
+
+		const seenTvks = new Set();
+		const outputRows = rows.map(row => {
+			const tvk = row.tvk.trim();
+			if (!tvk) throw new Error(`${fileName} contains an empty TVK.`);
+			if (seenTvks.has(tvk)) throw new Error(`${fileName} contains duplicate TVK "${tvk}".`);
+			seenTvks.add(tvk);
+
+			const tpercentValue = row.tpercent.trim();
+			const tpercent = tpercentValue === '' ? null : Number(tpercentValue);
+			if (tpercent !== null && !Number.isFinite(tpercent)) {
+				throw new Error(`The tpercent value for "${tvk}" is not a number.`);
+			}
+			return [
+				...headersWithoutGbstatus.map(header => row[header] ?? ''),
+				String(thresholds.lancsRareThreshold),
+				String(thresholds.lancsScarceThreshold),
+				classifyLancashireStatus(row.gbstatus.trim().toLowerCase(), tpercent, thresholds),
+				row.gbstatus,
+			];
+		});
+		const csvContent = [
+			[...headersWithoutGbstatus, ...addedHeaders, 'gbstatus'],
+			...outputRows,
+		].map(row => row.map(escapeCsvField).join(',')).join('\r\n') + '\r\n';
+		const downloadUrl = URL.createObjectURL(new Blob([csvContent], { type: 'text/csv;charset=utf-8' }));
+		const downloadLink = document.createElement('a');
+		downloadLink.href = downloadUrl;
+		downloadLink.download = 'lern-taxa-status-lr-ls-classification.csv';
+		document.body.append(downloadLink);
+		downloadLink.click();
+		window.setTimeout(() => {
+			downloadLink.remove();
+			URL.revokeObjectURL(downloadUrl);
+		}, 1000);
+		tableStatus.textContent = 'LR/LS classification CSV downloaded.';
+	} catch (error) {
+		console.error('Unable to download LR/LS classification:', error);
+		speciesQualityError.textContent = `Unable to download LR/LS classification: ${error.message}`;
+		speciesQualityError.hidden = false;
+	} finally {
+		speciesQualityDownloadButton.disabled = false;
+	}
+}
+
+function updateSpeciesQualityUploadStatus(message, state) {
+	speciesQualityUploadStatus.textContent = message;
+	speciesQualityUploadStatus.dataset.state = state;
+	speciesQualityUploadStatus.hidden = false;
+}
+
+async function importLancsClassification(file) {
+	speciesQualityUploadButton.disabled = true;
+	try {
+		const { headers, rows } = parseCsv(await file.text(), '');
+		if (new Set(headers).size !== headers.length) {
+			throw new Error('The uploaded CSV contains duplicate column names.');
+		}
+		requireCsvColumns(headers, ['tvk', 'lancstatus'], file.name || 'uploaded CSV');
+
+		const importedStatuses = new Map();
+		let invalidStatusCount = 0;
+		let missingTvkCount = 0;
+		let duplicateTvkCount = 0;
+		for (const row of rows) {
+			const tvk = row.tvk.trim();
+			if (!tvk) {
+				missingTvkCount += 1;
+				continue;
+			}
+			const status = row.lancstatus.trim().toLowerCase();
+			if (status !== '' && status !== 'lr' && status !== 'ls') invalidStatusCount += 1;
+			if (importedStatuses.has(tvk)) duplicateTvkCount += 1;
+			importedStatuses.set(tvk, status === 'lr' || status === 'ls' ? status : '');
+		}
+
+		uploadedLancashireStatuses = importedStatuses;
+		uploadedStatusRevision += 1;
+		speciesQualityUseUploadedStatusInput.disabled = false;
+		setSpeciesQualityUploadedOverride(true);
+		speciesQualityError.hidden = true;
+		speciesQualityError.textContent = '';
+		const warnings = [];
+		if (invalidStatusCount > 0) {
+			warnings.push(`${invalidStatusCount.toLocaleString()} nonblank lancstatus values were not LR or LS and were ignored.`);
+		}
+		if (missingTvkCount > 0) {
+			warnings.push(`${missingTvkCount.toLocaleString()} rows with no TVK were ignored.`);
+		}
+		if (duplicateTvkCount > 0) {
+			warnings.push(`${duplicateTvkCount.toLocaleString()} duplicate TVK rows were found; the last value was used.`);
+		}
+		updateSpeciesQualityUploadStatus(
+			`Loaded ${importedStatuses.size.toLocaleString()} TVK statuses. Uploaded classifications are enabled.${warnings.length > 0 ? ` ${warnings.join(' ')}` : ''}`,
+			warnings.length > 0 ? 'warning' : 'success',
+		);
+		void recalculateSpeciesQuality();
+	} catch (error) {
+		console.error('Unable to upload LR/LS classification:', error);
+		updateSpeciesQualityUploadStatus(`Unable to upload LR/LS classification: ${error.message}`, 'error');
+	} finally {
+		speciesQualityUploadButton.disabled = false;
+		speciesQualityUploadInput.value = '';
+	}
+}
+
 function requireCsvColumns(headers, requiredColumns, fileName) {
 	const missingColumns = requiredColumns.filter(column => !headers.includes(column));
 	if (missingColumns.length > 0) {
 		throw new Error(`${fileName} is missing required columns: ${missingColumns.join(', ')}.`);
 	}
+}
+
+async function applySpeciesQualityScoresToViews(scoresByDataset) {
+	const benchmarkHeaders = await addSpeciesQualityMetricsToBenchmarkCsvs(scoresByDataset);
+	const columns = benchmarkHeaders.filter(column => column !== 'site' && column !== 'siteId');
+	const previousSelectedColumn = selectedBenchmarkColumn;
+	const pendingColumn = pendingBenchmarkColumn;
+	const savedSelectedColumn = loadBenchmarkOptions().column;
+	setBenchmarkColumnOptions(columns);
+	selectedBenchmarkColumn = columns.includes(previousSelectedColumn)
+		? previousSelectedColumn
+		: columns.includes(pendingColumn)
+			? pendingColumn
+			: columns.includes(savedSelectedColumn)
+				? savedSelectedColumn
+				: '';
+	benchmarkColumnSelect.value = selectedBenchmarkColumn;
+	if (pendingColumn && selectedBenchmarkColumn === pendingColumn) {
+		pendingBenchmarkColumn = '';
+		saveBenchmarkOptions();
+	}
+	if (speciesQualityMetricColumns.includes(selectedBenchmarkColumn)) {
+		benchmarkColorExpressions.clear();
+		benchmarkLayerRequest += 1;
+		void syncSelectedBenchmarkLayer(benchmarkLayerRequest);
+	}
+	speciesQualityScoresByDataset = scoresByDataset;
+	const selectedFile = getSelectedBenchmarkDataset().value;
+	if (speciesQualityScoresByDataset.has(selectedFile)) await loadBenchmarkDataset();
 }
 
 async function recalculateSpeciesQuality() {
@@ -2187,14 +2498,16 @@ async function recalculateSpeciesQuality() {
 	} catch (error) {
 		speciesQualityError.textContent = `Unable to calculate species quality scores: ${error.message}`;
 		speciesQualityError.hidden = false;
+		updateSpeciesQualityRecalculateButtonState();
 		return;
 	}
 
 	speciesQualityError.hidden = true;
 	speciesQualityError.textContent = '';
+	speciesQualityCalculationInProgress = true;
+	updateSpeciesQualityRecalculateButtonState();
 	if (!speciesQualityCalculationDialog.open) speciesQualityCalculationDialog.showModal();
-	speciesQualityRecalculateButton.disabled = true;
-	for (const input of speciesQualityInputs) input.disabled = true;
+	setSpeciesQualityParameterControlsDisabled(true);
 	speciesQualityProgress.max = benchmarkingLayers.length;
 	updateSpeciesQualityProgress('Loading taxon status and site links...', 0);
 
@@ -2219,6 +2532,18 @@ async function recalculateSpeciesQuality() {
 				throw new Error(`The tpercent value for "${tvk}" is not a number.`);
 			}
 			statusByTvk.set(tvk, { gbstatus: row.gbstatus.trim().toLowerCase(), tpercent });
+		}
+
+		const lancashireStatusByTvk = new Map();
+		const classificationCounts = { lr: 0, ls: 0, total: statusRows.length };
+		for (const [tvk, status] of statusByTvk) {
+			const lancstatus = speciesQualityUseUploadedStatusInput.checked
+				? uploadedLancashireStatuses.get(tvk) ?? ''
+				: classifyLancashireStatus(status.gbstatus, status.tpercent, parameters);
+			lancashireStatusByTvk.set(tvk, lancstatus);
+			if (status.gbstatus === 'nr' || status.gbstatus === 'ns') continue;
+			if (lancstatus === 'lr') classificationCounts.lr += 1;
+			if (lancstatus === 'ls') classificationCounts.ls += 1;
 		}
 
 		const taxaBySite = new Map();
@@ -2256,13 +2581,14 @@ async function recalculateSpeciesQuality() {
 						taxaWithoutStatusCount += 1;
 						continue;
 					}
+					const lancstatus = lancashireStatusByTvk.get(tvk) ?? '';
 					if (status.gbstatus === 'nr') {
 						nr += 1;
 					} else if (status.gbstatus === 'ns') {
 						ns += 1;
-					} else if (status.tpercent !== null && status.tpercent <= parameters.lancsRareThreshold) {
+					} else if (lancstatus === 'lr') {
 						lr += 1;
-					} else if (status.tpercent !== null && status.tpercent <= parameters.lancsScarceThreshold) {
+					} else if (lancstatus === 'ls') {
 						ls += 1;
 					}
 				}
@@ -2291,38 +2617,20 @@ async function recalculateSpeciesQuality() {
 			}
 		}
 
-		const benchmarkHeaders = await addSpeciesQualityMetricsToBenchmarkCsvs(scoresByDataset);
-		const columns = benchmarkHeaders.filter(column => column !== 'site' && column !== 'siteId');
-		const previousSelectedColumn = selectedBenchmarkColumn;
-		const pendingColumn = pendingBenchmarkColumn;
-		const savedSelectedColumn = loadBenchmarkOptions().column;
-		setBenchmarkColumnOptions(columns);
-		selectedBenchmarkColumn = columns.includes(previousSelectedColumn)
-			? previousSelectedColumn
-			: columns.includes(pendingColumn)
-				? pendingColumn
-				: columns.includes(savedSelectedColumn)
-					? savedSelectedColumn
-					: '';
-		benchmarkColumnSelect.value = selectedBenchmarkColumn;
-		if (pendingColumn && selectedBenchmarkColumn === pendingColumn) {
-			pendingBenchmarkColumn = '';
-			saveBenchmarkOptions();
+		await applySpeciesQualityScoresToViews(scoresByDataset);
+		updateSpeciesQualityClassificationCounts(classificationCounts);
+		if (!speciesQualityUseUploadedStatusInput.checked) {
+			thresholdSpeciesQualityScoresByDataset = scoresByDataset;
+			thresholdSpeciesQualityParameterSnapshot = getSpeciesQualityThresholdParameterSnapshot();
+			thresholdSpeciesQualityClassificationCounts = classificationCounts;
 		}
-		if (speciesQualityMetricColumns.includes(selectedBenchmarkColumn)) {
-			benchmarkColorExpressions.clear();
-			benchmarkLayerRequest += 1;
-			void syncSelectedBenchmarkLayer(benchmarkLayerRequest);
-		}
-		speciesQualityScoresByDataset = scoresByDataset;
+		lastCalculatedSpeciesQualityParameterSnapshot = getSpeciesQualityParameterSnapshot();
 		updateSpeciesQualityProgress(
 			taxaWithoutStatusCount === 0
 				? 'Species quality scores calculated for all SAT-site datasets.'
 				: `Species quality scores calculated for all SAT-site datasets. ${taxaWithoutStatusCount.toLocaleString()} site/taxon links had no matching status record and were not scored.`,
 			benchmarkingLayers.length,
 		);
-		const selectedFile = getSelectedBenchmarkDataset().value;
-		if (speciesQualityScoresByDataset.has(selectedFile)) await loadBenchmarkDataset();
 	} catch (error) {
 		console.error('Unable to recalculate species quality scores:', error);
 		const message = `Unable to calculate species quality scores: ${error.message}`;
@@ -2332,8 +2640,48 @@ async function recalculateSpeciesQuality() {
 		tableStatus.textContent = message;
 	} finally {
 		if (speciesQualityCalculationDialog.open) speciesQualityCalculationDialog.close();
-		speciesQualityRecalculateButton.disabled = false;
-		for (const input of speciesQualityInputs) input.disabled = false;
+		speciesQualityCalculationInProgress = false;
+		setSpeciesQualityParameterControlsDisabled(false);
+		updateSpeciesQualityRecalculateButtonState();
+	}
+}
+
+async function restoreThresholdSpeciesQuality() {
+	if (
+		!thresholdSpeciesQualityScoresByDataset
+		|| thresholdSpeciesQualityParameterSnapshot !== getSpeciesQualityThresholdParameterSnapshot()
+	) {
+		void recalculateSpeciesQuality();
+		return;
+	}
+
+	const wasOverrideControlDisabled = speciesQualityUseUploadedStatusInput.disabled;
+	speciesQualityCalculationInProgress = true;
+	setSpeciesQualityParameterControlsDisabled(true);
+	speciesQualityUseUploadedStatusInput.disabled = true;
+	updateSpeciesQualityRecalculateButtonState();
+	try {
+		await applySpeciesQualityScoresToViews(thresholdSpeciesQualityScoresByDataset);
+		updateSpeciesQualityClassificationCounts(thresholdSpeciesQualityClassificationCounts);
+		lastCalculatedSpeciesQualityParameterSnapshot = getSpeciesQualityParameterSnapshot();
+		speciesQualityError.hidden = true;
+		speciesQualityError.textContent = '';
+		updateSpeciesQualityProgress(
+			'Restored the previously calculated threshold-based Site Quality scores.',
+			benchmarkingLayers.length,
+		);
+	} catch (error) {
+		console.error('Unable to restore threshold-based species quality scores:', error);
+		const message = `Unable to restore threshold-based species quality scores: ${error.message}`;
+		speciesQualityError.textContent = message;
+		speciesQualityError.hidden = false;
+		tableStatus.textContent = message;
+		updateSpeciesQualityProgress(message, speciesQualityProgress.value, 'error');
+	} finally {
+		speciesQualityCalculationInProgress = false;
+		setSpeciesQualityParameterControlsDisabled(false);
+		speciesQualityUseUploadedStatusInput.disabled = wasOverrideControlDisabled;
+		updateSpeciesQualityRecalculateButtonState();
 	}
 }
 
@@ -2443,6 +2791,7 @@ function updateThresholdPercentControlState() {
 	const selectedMode = document.querySelector('input[name="highlight-mode"]:checked')?.value;
 	const isNationalThresholdSelected = selectedMode === 'national-threshold';
 	highlightTopPercentInput.disabled = isTotalsReport || selectedMode !== 'top-percent';
+	highlightTopSiteQualityPercentInput.disabled = isTotalsReport || selectedMode !== 'top-site-quality';
 	useLernRatioInput.disabled = isTotalsReport || !isNationalThresholdSelected;
 	highlightNationalThresholdPercentInput.disabled = isTotalsReport
 		|| !isNationalThresholdSelected
@@ -2461,8 +2810,8 @@ function getTopPercentSortValue(row) {
 		: value;
 }
 
-function updateTopSitesPercentLabel() {
-	topSitesPercentLabel.textContent = highlightTopPercentInput.value;
+function updateTopPercentLabel(input, label) {
+	label.textContent = input.value;
 }
 
 function clearThresholdModeReadouts() {
@@ -2474,10 +2823,57 @@ function clearThresholdModeReadouts() {
 
 function clearTopPercentReadouts() {
 	topPantheonThresholdValue.textContent = '—';
-	lernSatTaxaAtNPercentValue.textContent = '—';
-	lernSatTaxaBoundaryOperator.textContent = '>=';
-	lernSatTaxaBoundaryValue.textContent = '—';
-	numberOfSitesAtLernSatTaxaBoundaryValue.textContent = '—';
+	clearTopPercentBoundaryReadouts(topSatPercentReadouts, 'SAT taxa');
+	clearTopPercentBoundaryReadouts(topSiteQualityPercentReadouts, 'site quality score');
+}
+
+function clearTopPercentBoundaryReadouts(readouts, metricLabel) {
+	readouts.metricLabel.textContent = metricLabel;
+	readouts.boundaryMetricLabel.textContent = metricLabel;
+	readouts.cutoffValue.textContent = '—';
+	readouts.boundaryOperator.textContent = '>=';
+	readouts.boundaryValue.textContent = '—';
+	readouts.highlightedCount.textContent = '—';
+}
+
+function updateTopPercentBoundaryReadouts(input, metricLabel, readouts) {
+	readouts.metricLabel.textContent = metricLabel;
+	readouts.boundaryMetricLabel.textContent = metricLabel;
+	if (!input.checkValidity() || !benchmarkTable) {
+		readouts.cutoffValue.textContent = '—';
+		readouts.boundaryOperator.textContent = '>=';
+		readouts.boundaryValue.textContent = '—';
+		readouts.highlightedCount.textContent = '—';
+		return;
+	}
+
+	const rows = benchmarkTable.getRows('active');
+	const highlightCount = Math.ceil(rows.length * input.valueAsNumber / 100);
+	const lastHighlightedRow = rows[highlightCount - 1];
+	const value = lastHighlightedRow
+		? getTopPercentSortValue(lastHighlightedRow)
+		: undefined;
+	readouts.cutoffValue.textContent = typeof value === 'number'
+		? formatThresholdValue(value)
+		: '—';
+	if (typeof value !== 'number') {
+		readouts.boundaryOperator.textContent = '>=';
+		readouts.boundaryValue.textContent = '—';
+		readouts.highlightedCount.textContent = '—';
+		return;
+	}
+
+	const hasZeroCutoff = value === 0;
+	readouts.boundaryOperator.textContent = hasZeroCutoff ? '>' : '>=';
+	readouts.boundaryValue.textContent = formatThresholdValue(value);
+	const sitesAtOrAbove = rows.reduce((count, row) => {
+		const rowValue = getTopPercentSortValue(row);
+		return typeof rowValue === 'number'
+			&& (hasZeroCutoff ? rowValue > 0 : rowValue >= value)
+			? count + 1
+			: count;
+	}, 0);
+	readouts.highlightedCount.textContent = sitesAtOrAbove.toLocaleString();
 }
 
 function clearRatioReadouts() {
@@ -2494,18 +2890,27 @@ function clearHighlightReadouts() {
 
 async function updateThresholdReadouts() {
 	const selectedMode = document.querySelector('input[name="highlight-mode"]:checked')?.value;
-	if (!['top-percent', 'national-threshold'].includes(selectedMode)
+	if (!['top-percent', 'top-site-quality', 'national-threshold'].includes(selectedMode)
 		|| !activeSortField
-		|| activeSortField === 'site') {
+		|| !isHighlightableSortColumn(selectedMode, activeSortField)) {
 		clearHighlightReadouts();
 		return;
 	}
-	if (selectedMode === 'top-percent') {
+	if (selectedMode === 'top-percent' || selectedMode === 'top-site-quality') {
 		clearThresholdModeReadouts();
 		clearRatioReadouts();
-	} else {
-		clearTopPercentReadouts();
 	}
+
+	if (selectedMode === 'top-site-quality') {
+		clearTopPercentReadouts();
+		updateTopPercentBoundaryReadouts(
+			highlightTopSiteQualityPercentInput,
+			speciesQualityHighlightMetricLabels.get(activeSortField),
+			topSiteQualityPercentReadouts,
+		);
+		return;
+	}
+	clearTopPercentReadouts();
 
 	try {
 		const thresholds = satThresholds ?? await loadSatThresholds();
@@ -2521,41 +2926,14 @@ async function updateThresholdReadouts() {
 			topPantheonThresholdValue.textContent = thresholdData && thresholdData.natThreshold !== null
 				? formatThresholdValue(thresholdData.natThreshold)
 				: '—';
-			if (!thresholdData || !highlightTopPercentInput.checkValidity() || !benchmarkTable) {
-				lernSatTaxaAtNPercentValue.textContent = '—';
-				lernSatTaxaBoundaryOperator.textContent = '>=';
-				lernSatTaxaBoundaryValue.textContent = '—';
-				numberOfSitesAtLernSatTaxaBoundaryValue.textContent = '—';
+			if (!thresholdData) {
 				return;
 			}
-
-			const rows = benchmarkTable.getRows('active');
-			const highlightCount = Math.ceil(rows.length * highlightTopPercentInput.valueAsNumber / 100);
-			const lastHighlightedRow = rows[highlightCount - 1];
-			const value = lastHighlightedRow
-				? getTopPercentSortValue(lastHighlightedRow)
-				: undefined;
-			lernSatTaxaAtNPercentValue.textContent = typeof value === 'number'
-				? formatThresholdValue(value)
-				: '—';
-			if (typeof value !== 'number') {
-				lernSatTaxaBoundaryOperator.textContent = '>=';
-				lernSatTaxaBoundaryValue.textContent = '—';
-				numberOfSitesAtLernSatTaxaBoundaryValue.textContent = '—';
-				return;
-			}
-
-			const hasZeroCutoff = value === 0;
-			lernSatTaxaBoundaryOperator.textContent = hasZeroCutoff ? '>' : '>=';
-			lernSatTaxaBoundaryValue.textContent = formatThresholdValue(value);
-			const sitesAtOrAbove = rows.reduce((count, row) => {
-				const rowValue = getTopPercentSortValue(row);
-				return typeof rowValue === 'number'
-					&& (hasZeroCutoff ? rowValue > 0 : rowValue >= value)
-					? count + 1
-					: count;
-			}, 0);
-			numberOfSitesAtLernSatTaxaBoundaryValue.textContent = sitesAtOrAbove.toLocaleString();
+			updateTopPercentBoundaryReadouts(
+				highlightTopPercentInput,
+				'SAT taxa',
+				topSatPercentReadouts,
+			);
 			return;
 		}
 
@@ -2604,8 +2982,7 @@ async function updateThresholdReadouts() {
 			return;
 		}
 		if (selectedMode === 'top-percent') {
-			topPantheonThresholdValue.textContent = '—';
-			lernSatTaxaAtNPercentValue.textContent = '—';
+			clearTopPercentReadouts();
 		} else {
 			clearThresholdModeReadouts();
 			clearRatioReadouts();
@@ -2621,15 +2998,18 @@ function updateTopSortedColumnHighlights() {
 	benchmarkTableElement.querySelectorAll('.top-sort-highlight').forEach(cell => {
 		cell.classList.remove('top-sort-highlight');
 	});
-	if (!activeSortField || activeSortField === 'site') return;
+	const selectedMode = document.querySelector('input[name="highlight-mode"]:checked')?.value;
+	if (!isHighlightableSortColumn(selectedMode, activeSortField)) return;
 
 	const rows = benchmarkTable.getRows('active');
-	const selectedMode = document.querySelector('input[name="highlight-mode"]:checked')?.value;
-	if (selectedMode === 'top-percent') {
-		if (!highlightTopPercentInput.checkValidity()) {
+	if (selectedMode === 'top-percent' || selectedMode === 'top-site-quality') {
+		const topPercentInput = selectedMode === 'top-site-quality'
+			? highlightTopSiteQualityPercentInput
+			: highlightTopPercentInput;
+		if (!topPercentInput.checkValidity()) {
 			return;
 		}
-		const highlightCount = Math.ceil(rows.length * highlightTopPercentInput.valueAsNumber / 100);
+		const highlightCount = Math.ceil(rows.length * topPercentInput.valueAsNumber / 100);
 		const boundaryRow = rows[highlightCount - 1];
 		if (!boundaryRow) return;
 		const boundaryValue = getTopPercentSortValue(boundaryRow);
@@ -2824,7 +3204,10 @@ function setupHighlightPercentInput(input) {
 	input.addEventListener('input', () => {
 		input.setCustomValidity('');
 		saveDataTableOptions();
-		if (input === highlightTopPercentInput) updateTopSitesPercentLabel();
+		if (input === highlightTopPercentInput) updateTopPercentLabel(input, topSitesPercentLabel);
+		if (input === highlightTopSiteQualityPercentInput) {
+			updateTopPercentLabel(input, topSiteQualityPercentLabel);
+		}
 		if (input === highlightNationalThresholdPercentInput) void updateThresholdReadouts();
 		updateTopSortedColumnHighlights();
 	});
@@ -2881,15 +3264,47 @@ for (const helpButton of document.querySelectorAll('[data-highlighting-help]')) 
 	helpButton.addEventListener('click', () => void showHighlightingHelp(helpButton.dataset.highlightingHelp));
 }
 setupHighlightPercentInput(highlightTopPercentInput);
+setupHighlightPercentInput(highlightTopSiteQualityPercentInput);
 setupHighlightPercentInput(highlightNationalThresholdPercentInput);
 for (const input of speciesQualityInputs) {
-	input.addEventListener('input', saveDataTableOptions);
-	input.addEventListener('change', saveDataTableOptions);
+	input.addEventListener('input', () => {
+		saveDataTableOptions();
+		updateSpeciesQualityRecalculateButtonState();
+	});
+	input.addEventListener('change', () => {
+		saveDataTableOptions();
+		updateSpeciesQualityRecalculateButtonState();
+	});
 }
 speciesQualityCalculationDialog.addEventListener('cancel', event => event.preventDefault());
 speciesQualityRecalculateButton.addEventListener('click', () => void recalculateSpeciesQuality());
+speciesQualityDownloadButton.addEventListener('click', () => void downloadLancsClassification());
+speciesQualityUploadButton.addEventListener('click', () => speciesQualityUploadInput.click());
+speciesQualityUploadInput.addEventListener('change', () => {
+	const file = speciesQualityUploadInput.files?.[0];
+	if (file) void importLancsClassification(file);
+});
+speciesQualityUseUploadedStatusInput.addEventListener('change', () => {
+	if (speciesQualityUseUploadedStatusInput.checked) {
+		setSpeciesQualityUploadedOverride(true);
+	} else {
+		setSpeciesQualityUploadedOverride(false);
+	}
+	updateSpeciesQualityUploadStatus(
+		speciesQualityUseUploadedStatusInput.checked
+			? 'Using uploaded classifications; threshold values are ignored for LR/LS.'
+			: 'Using calculated thresholds. The uploaded file is retained for later use.',
+		'success',
+	);
+	if (speciesQualityUseUploadedStatusInput.checked) {
+		void recalculateSpeciesQuality();
+	} else {
+		void restoreThresholdSpeciesQuality();
+	}
+});
 restoreDataTableOptions();
-updateTopSitesPercentLabel();
+updateTopPercentLabel(highlightTopPercentInput, topSitesPercentLabel);
+updateTopPercentLabel(highlightTopSiteQualityPercentInput, topSiteQualityPercentLabel);
 setActiveView('table');
 void handleHighlightModeChange();
 void recalculateSpeciesQuality();

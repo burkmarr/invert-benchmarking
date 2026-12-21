@@ -265,9 +265,40 @@
 							<div class="table-highlight-options">
 								<div class="table-highlight-option">
 									<div class="table-highlight-mode-row">
+										<label class="table-highlight-mode" for="highlight-top-site-quality-mode">
+											<input id="highlight-top-site-quality-mode" type="radio" name="highlight-mode" value="top-site-quality">
+											<span>Highlight top Site Quality sites</span>
+										</label>
+										<button class="table-highlight-info" type="button" data-highlighting-help="top-site-quality" aria-label="Help for highlighting top Site Quality sites">
+											<svg viewBox="0 0 16 16" aria-hidden="true">
+												<circle cx="8" cy="8" r="6.5"></circle>
+												<path d="M8 7v4M8 4.5h.01"></path>
+											</svg>
+										</button>
+									</div>
+									<label class="table-highlight-picker" for="highlight-top-site-quality-percent">
+										<span class="table-percent-input">
+											<input id="highlight-top-site-quality-percent" type="number" min="1" max="100" step="1" value="10" required aria-label="Top percentage of Site Quality sites">
+											<span aria-hidden="true">%</span>
+											<span class="table-percent-input-label">Top percentage of sites</span>
+										</span>
+									</label>
+									<dl class="table-threshold-readouts" aria-live="polite">
+										<div>
+											<dt>Lowest <span id="top-site-quality-metric-label">site quality score</span> of top <span id="top-site-quality-percent-label">10</span>% sites</dt>
+											<dd id="top-site-quality-at-n-percent-value">—</dd>
+										</div>
+										<div>
+											<dt>Sites <span id="top-site-quality-boundary-operator">&gt;=</span> <span id="top-site-quality-boundary-value">—</span> <span id="top-site-quality-boundary-metric-label">site quality score</span> (highlighted)</dt>
+											<dd id="number-of-sites-at-top-site-quality-boundary-value">—</dd>
+										</div>
+									</dl>
+								</div>
+								<div class="table-highlight-option">
+									<div class="table-highlight-mode-row">
 										<label class="table-highlight-mode" for="highlight-top-mode">
 											<input id="highlight-top-mode" type="radio" name="highlight-mode" value="top-percent" checked>
-											<span>Highlight top sites</span>
+											<span>Highlight top SAT sites</span>
 										</label>
 										<button class="table-highlight-info" type="button" data-highlighting-help="top-percent" aria-label="Help for highlight top sites">
 											<svg viewBox="0 0 16 16" aria-hidden="true">
@@ -289,11 +320,11 @@
 											<dd id="top-pantheon-threshold-value">—</dd>
 										</div>
 										<div>
-											<dt>Lowest SAT taxa of top <span id="top-sites-percent-label">10</span>% sites</dt>
+											<dt>Lowest <span id="top-sites-metric-label">SAT taxa</span> of top <span id="top-sites-percent-label">10</span>% sites</dt>
 											<dd id="lern-sat-taxa-at-n-percent-value">—</dd>
 										</div>
 										<div>
-											<dt>Sites <span id="lern-sat-taxa-boundary-operator">&gt;=</span> <span id="lern-sat-taxa-boundary-value">—</span> SAT taxa (highlighted)</dt>
+											<dt>Sites <span id="lern-sat-taxa-boundary-operator">&gt;=</span> <span id="lern-sat-taxa-boundary-value">—</span> <span id="top-sites-boundary-metric-label">SAT taxa</span> (highlighted)</dt>
 											<dd id="number-of-sites-at-lern-sat-taxa-boundary-value">—</dd>
 										</div>
 									</dl>
@@ -302,7 +333,7 @@
 									<div class="table-highlight-mode-row">
 										<label class="table-highlight-mode" for="highlight-national-threshold-mode">
 											<input id="highlight-national-threshold-mode" type="radio" name="highlight-mode" value="national-threshold">
-											<span>Highlight sites over calculated threshold</span>
+											<span>Highlight SAT sites over calculated threshold</span>
 										</label>
 										<button class="table-highlight-info" type="button" data-highlighting-help="national-threshold" aria-label="Help for calculated threshold highlighting">
 											<svg viewBox="0 0 16 16" aria-hidden="true">
@@ -358,37 +389,97 @@
 						<button id="table-species-quality-toggle" class="section-heading layer-section-toggle" type="button"
 							aria-expanded="false" aria-controls="table-species-quality-panel">
 							<span class="layer-section-heading-copy">
-								<span class="layer-section-title" id="table-species-quality-heading" role="heading" aria-level="3">Species quality</span>
+								<span class="layer-section-title" id="table-species-quality-heading" role="heading" aria-level="3">Site Quality</span>
 							</span>
 							<span class="accordion-chevron" aria-hidden="true"></span>
 						</button>
 						<div id="table-species-quality-panel" hidden>
 							<div class="species-quality-options">
-								<label class="species-quality-field" for="lancs-rare-threshold">
-									<span>Lancs rare threshold</span>
-									<input id="lancs-rare-threshold" type="number" min="0" max="10" step="0.1" value="0.6" required>
-								</label>
-								<label class="species-quality-field" for="lancs-scarce-threshold">
-									<span>Lancs scarce threshold</span>
-									<input id="lancs-scarce-threshold" type="number" min="0" max="10" step="0.1" value="4" required>
-								</label>
-								<label class="species-quality-field" for="lancs-scarce-score">
-									<span>Lancs scarce</span>
-									<input id="lancs-scarce-score" type="number" step="any" value="1" required>
-								</label>
-								<label class="species-quality-field" for="lancs-rare-score">
-									<span>Lancs rare</span>
-									<input id="lancs-rare-score" type="number" step="any" value="2" required>
-								</label>
-								<label class="species-quality-field" for="nationally-scarce-score">
-									<span>Nationally scarce</span>
-									<input id="nationally-scarce-score" type="number" step="any" value="4" required>
-								</label>
-								<label class="species-quality-field" for="nationally-rare-score">
-									<span>Nationally rare</span>
-									<input id="nationally-rare-score" type="number" step="any" value="8" required>
-								</label>
-								<button class="species-quality-recalculate" type="button">Recalculate</button>
+								<div class="species-quality-group" role="group" aria-labelledby="species-quality-thresholds-label">
+									<div class="species-quality-group-heading">
+										<span class="species-quality-group-title" id="species-quality-thresholds-label">Thresholds</span>
+										<button class="table-highlight-info" type="button" data-highlighting-help="species-quality-thresholds" aria-label="Help for Site Quality thresholds">
+											<svg viewBox="0 0 16 16" aria-hidden="true">
+												<circle cx="8" cy="8" r="6.5"></circle>
+												<path d="M8 7v4M8 4.5h.01"></path>
+											</svg>
+										</button>
+									</div>
+									<label class="species-quality-field species-quality-threshold-field" for="lancs-rare-threshold">
+										<span>Lancs rare threshold</span>
+										<input id="lancs-rare-threshold" type="number" min="0" max="10" step="0.1" value="0.6" required>
+										<span class="species-quality-threshold-unit" aria-hidden="true">% of Lancs tetrads where taxon recorded</span>
+									</label>
+									<label class="species-quality-field species-quality-threshold-field" for="lancs-scarce-threshold">
+										<span>Lancs scarce threshold</span>
+										<input id="lancs-scarce-threshold" type="number" min="0" max="10" step="0.1" value="4" required>
+										<span class="species-quality-threshold-unit" aria-hidden="true">% of Lancs tetrads where taxon recorded</span>
+									</label>
+									<div class="species-quality-classification-counts" role="status" aria-live="polite" aria-atomic="true">
+										<p><strong id="species-quality-lr-count">—</strong> taxa classified as <strong>LR</strong> (from <span id="species-quality-total-count-lr">—</span> taxa)</p>
+										<p><strong id="species-quality-ls-count">—</strong> taxa classified as <strong>LS</strong> (from <span id="species-quality-total-count-ls">—</span> taxa)</p>
+									</div>
+									<label class="species-quality-override-control" for="species-quality-use-uploaded-status">
+										<input id="species-quality-use-uploaded-status" type="checkbox" disabled>
+										<span>Override calculated status with those in uploaded file</span>
+									</label>
+								</div>
+								<div class="species-quality-group" role="group" aria-labelledby="species-quality-scoring-label">
+									<div class="species-quality-group-heading">
+										<span class="species-quality-group-title" id="species-quality-scoring-label">Scoring</span>
+										<button class="table-highlight-info" type="button" data-highlighting-help="species-quality-scoring" aria-label="Help for Site Quality scoring">
+											<svg viewBox="0 0 16 16" aria-hidden="true">
+												<circle cx="8" cy="8" r="6.5"></circle>
+												<path d="M8 7v4M8 4.5h.01"></path>
+											</svg>
+										</button>
+									</div>
+									<label class="species-quality-field" for="lancs-scarce-score">
+										<span>Lancs scarce</span>
+										<input id="lancs-scarce-score" type="number" step="any" value="1" required>
+									</label>
+									<label class="species-quality-field" for="lancs-rare-score">
+										<span>Lancs rare</span>
+										<input id="lancs-rare-score" type="number" step="any" value="2" required>
+									</label>
+									<label class="species-quality-field" for="nationally-scarce-score">
+										<span>Nationally scarce</span>
+										<input id="nationally-scarce-score" type="number" step="any" value="4" required>
+									</label>
+									<label class="species-quality-field" for="nationally-rare-score">
+										<span>Nationally rare</span>
+										<input id="nationally-rare-score" type="number" step="any" value="8" required>
+									</label>
+								</div>
+								<div class="species-quality-action">
+									<button class="species-quality-recalculate" type="button" disabled>Recalculate</button>
+									<button class="table-highlight-info" type="button" data-highlighting-help="species-quality-recalculate" aria-label="Help for Recalculate">
+										<svg viewBox="0 0 16 16" aria-hidden="true">
+											<circle cx="8" cy="8" r="6.5"></circle>
+											<path d="M8 7v4M8 4.5h.01"></path>
+										</svg>
+									</button>
+								</div>
+								<div class="species-quality-action">
+									<button id="species-quality-download" class="species-quality-recalculate species-quality-download" type="button">Download LR/LS classification</button>
+									<button class="table-highlight-info" type="button" data-highlighting-help="species-quality-download" aria-label="Help for downloading LR/LS classification">
+										<svg viewBox="0 0 16 16" aria-hidden="true">
+											<circle cx="8" cy="8" r="6.5"></circle>
+											<path d="M8 7v4M8 4.5h.01"></path>
+										</svg>
+									</button>
+								</div>
+								<div class="species-quality-action">
+									<button id="species-quality-upload-button" class="species-quality-recalculate" type="button">Upload LR/LS classification</button>
+									<button class="table-highlight-info" type="button" data-highlighting-help="species-quality-upload" aria-label="Help for uploading LR/LS classification">
+										<svg viewBox="0 0 16 16" aria-hidden="true">
+											<circle cx="8" cy="8" r="6.5"></circle>
+											<path d="M8 7v4M8 4.5h.01"></path>
+										</svg>
+									</button>
+								</div>
+								<input id="species-quality-upload-input" type="file" accept=".csv,text/csv" aria-label="Select LR/LS classification CSV" hidden>
+								<p id="species-quality-upload-status" class="species-quality-upload-status" role="status" aria-live="polite" hidden></p>
 								<p id="species-quality-error" class="species-quality-error" role="status" aria-live="polite" hidden></p>
 							</div>
 						</div>
