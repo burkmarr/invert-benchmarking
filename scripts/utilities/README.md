@@ -17,7 +17,7 @@ Docker, and some also use the GDAL or Tippecanoe container images.
   the matching features and attributes to GeoJSON.
 - **`bap2.mjs`** — Reads `mainhabs` values from `work/bap.geojson`, reports
   feature counts by habitat, separates the features by habitat, and creates a
-  PMTiles file for each habitat in `map/data/bap/`.
+  PMTiles file for each habitat in `app/data/bap/`.
 - **`bap2-extract.py`** — Helper used by `bap2.mjs`. It creates habitat-specific
   GeoJSON files from the `mainhabs` field before they are tiled.
 - **`gjson2webgl.mjs`** — Converts eligible GeoJSON files in its configured map

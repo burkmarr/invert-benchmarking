@@ -9,13 +9,13 @@ from TanHub.
 
 The script writes:
 
-- `map/data/benchmarking/sat-totals.txt` — record-processing totals and unique
+- `app/data/benchmarking/sat-totals.txt` — record-processing totals and unique
   taxa counts per SAT for the preprocessed records.
-- `map/data/benchmarking/sat-sites-bhs.csv`
-- `map/data/benchmarking/sat-sites-sssi-in-lern.csv`
-- `map/data/benchmarking/sat-sites-tetrads.csv`
-- `map/data/benchmarking/sat-sites-monads.csv`
-- `map/data/benchmarking/site-taxa.csv` — unique site/taxon pairs with columns
+- `app/data/benchmarking/sat-sites-bhs.csv`
+- `app/data/benchmarking/sat-sites-sssi-in-lern.csv`
+- `app/data/benchmarking/sat-sites-tetrads.csv`
+- `app/data/benchmarking/sat-sites-monads.csv`
+- `app/data/benchmarking/site-taxa.csv` — unique site/taxon pairs with columns
   `site` and `tvk`. The `site` value is the `siteId` from the site reports.
 
 The site reports count records within each configured boundary. Grid references
@@ -43,7 +43,7 @@ absolute Windows paths, so update them before running on another machine.
 ## `preprocess-records.mjs`
 
 Combines the configured TanHub and moth occurrence files into
-`data/preprocessed/records.csv` and `map/data/records/records.pmtiles`. It keeps
+`data/preprocessed/records.csv` and `app/data/records/records.pmtiles`. It keeps
 records from the most recent 50 years, resolves each record's TVK through its
 taxa file when required, and outputs unique taxon/grid-reference pairs with the
 CSV columns `tvk`, `name`, and `gridref`. References coarser than an OS
@@ -68,11 +68,11 @@ node scripts\preprocess-records.mjs
 ## `generate-status.mjs`
 
 Generates a combined Lancaster rarity-status CSV at
-`map/data/benchmarking/lern-taxa-status.csv` from TanHub and moth occurrence
+`app/data/benchmarking/lern-taxa-status.csv` from TanHub and moth occurrence
 records. Results are combined by TVK, with tetrads deduplicated across both
 sources. The script ignores records with unparseable dates, records older than
 50 years, and grid references too coarse to identify a tetrad. Eligible grid
-references are mapped to tetrad polygons in `map/data/bm-layers/tetrads.geojson`;
+references are mapped to tetrad polygons in `app/data/bm-layers/tetrads.geojson`;
 references outside that tetrad coverage are excluded.
 
 The output has the columns `tvk`, `taxon`, `gbstatus`, `tetrads`, and

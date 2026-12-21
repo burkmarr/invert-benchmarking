@@ -66,7 +66,7 @@ so do not open `index.html` directly as a `file://` URL. Start the included
 development server from the repository root:
 
 ```powershell
-node map\server.mjs
+node app\server.mjs
 ```
 
 Then open <http://localhost:8080>. The server only binds to localhost and

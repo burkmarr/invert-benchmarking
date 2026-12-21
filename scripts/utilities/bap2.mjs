@@ -4,7 +4,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const bap = 'E:\\Tanyptera\\benchmarking\\work\\bap.geojson';
-const outputDirectory = 'E:\\Tanyptera\\benchmarking\\map\\data\\bap';
+const outputDirectory = 'E:\\Tanyptera\\benchmarking\\app\\data\\bap';
 const gdalImage = 'ghcr.io/osgeo/gdal:ubuntu-small-latest';
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = resolve(scriptDirectory, '..');

@@ -33,9 +33,9 @@ const siteDefs = {
     }
 }
 
-const reportTxt = "E:\\Tanyptera\\benchmarking\\map\\data\\benchmarking\\sat-totals.txt";
-const sitesReportCsv = "E:\\Tanyptera\\benchmarking\\map\\data\\benchmarking\\sat-sites-<suffix>.csv";
-const siteTaxaCsv = "E:\\Tanyptera\\benchmarking\\map\\data\\benchmarking\\site-taxa.csv";
+const reportTxt = "E:\\Tanyptera\\benchmarking\\app\\data\\benchmarking\\sat-totals.txt";
+const sitesReportCsv = "E:\\Tanyptera\\benchmarking\\app\\data\\benchmarking\\sat-sites-<suffix>.csv";
+const siteTaxaCsv = "E:\\Tanyptera\\benchmarking\\app\\data\\benchmarking\\site-taxa.csv";
 
 function createCsvParser(filePath, requiredColumns) {
     return createReadStream(filePath).pipe(parse({

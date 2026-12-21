@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = resolve(scriptDirectory, '..');
-const dataFolder = resolve(repositoryRoot, 'map', 'data');
+const dataFolder = resolve(repositoryRoot, 'app', 'data');
 const dockerfile = join(scriptDirectory, 'Dockerfile.gjson2webgl');
 const tippecanoeImage = 'benchmarking-tippecanoe:2.79.0';
 

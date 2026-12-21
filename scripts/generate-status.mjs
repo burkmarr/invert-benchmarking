@@ -8,8 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { gridRefToWgs84 } from './utilities/gridref-to-wgs84.mjs';
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
-const tetrads = resolve(scriptDirectory, '..', 'map', 'data', 'bm-layers', 'tetrads.geojson');
-const outputDirectory = resolve(scriptDirectory, '..', 'map', 'data', 'benchmarking');
+const tetrads = resolve(scriptDirectory, '..', 'app', 'data', 'bm-layers', 'tetrads.geojson');
+const outputDirectory = resolve(scriptDirectory, '..', 'app', 'data', 'benchmarking');
 const output = resolve(outputDirectory, 'lern-taxa-status.csv');
 const lastNYears = 50;
 const currentYear = new Date().getFullYear();

@@ -4,7 +4,7 @@ import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const inFolder = 'F:\\GIS\\QGIS Data\\UK\\Lancs LNRS';
-const outFolder = 'E:\\Tanyptera\\benchmarking\\map\\data\\lnrs';
+const outFolder = 'E:\\Tanyptera\\benchmarking\\app\\data\\lnrs';
 const gdalImage = 'ghcr.io/osgeo/gdal:ubuntu-small-latest';
 const tippecanoeImage = 'benchmarking-tippecanoe:2.79.0';
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
