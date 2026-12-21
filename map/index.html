@@ -389,16 +389,20 @@
 									<input id="nationally-rare-score" type="number" step="any" value="8" required>
 								</label>
 								<button class="species-quality-recalculate" type="button">Recalculate</button>
-								<progress id="species-quality-progress" class="species-quality-progress" max="4" value="0" hidden
-									aria-label="Species quality calculation progress"></progress>
-								<p id="species-quality-progress-status" class="species-quality-progress-status" role="status"
-									aria-live="polite" hidden></p>
+								<p id="species-quality-error" class="species-quality-error" role="status" aria-live="polite" hidden></p>
 							</div>
 						</div>
 					</section>
 				</aside>
 			</div>
 		</section>
+		<dialog id="species-quality-calculation-dialog" class="species-quality-calculation-dialog"
+			aria-labelledby="species-quality-calculation-title" aria-describedby="species-quality-progress-status">
+			<h2 id="species-quality-calculation-title">Calculating site quality</h2>
+			<p id="species-quality-progress-status" class="species-quality-progress-status" role="status" aria-live="polite"></p>
+			<progress id="species-quality-progress" class="species-quality-progress" max="4" value="0"
+				aria-label="Species quality calculation progress"></progress>
+		</dialog>
 		<dialog id="highlighting-help-dialog" class="highlighting-help-dialog"
 			aria-labelledby="highlighting-help-title" aria-describedby="highlighting-help-text">
 			<h2 id="highlighting-help-title"></h2>

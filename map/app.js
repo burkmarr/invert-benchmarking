@@ -42,6 +42,20 @@ const benchmarkingLayers = [
 		color: '#bd5260',
 	},
 ];
+const speciesQualityMetricColumns = ['score', 'nr', 'ns', 'lr', 'ls'];
+const siteSummaryColumns = ['satN', 'satTaxaN', 'recsN', 'recsSatN'];
+const speciesQualityMetricLabels = new Map([
+	['score', 'site quality score'],
+	['nr', 'nationally rare taxa'],
+	['ns', 'nationally scarce taxa'],
+	['lr', 'locally rare taxa'],
+	['ls', 'locally scarce taxa'],
+]);
+
+function getBenchmarkColumnLabel(column) {
+	return speciesQualityMetricLabels.get(column) ?? column;
+}
+
 const otherLayers = [
 	{ id: 'lern', name: 'LERN', file: 'other/lern.pmtiles', color: '#d07a34' },
 	{ id: 'sssi', name: 'SSSI', file: 'other/sssi.pmtiles', color: '#9b4f7c' },
@@ -360,6 +374,7 @@ const benchmarkMetricSites = new Map();
 const benchmarkHideNullValuesControl = document.querySelector('#benchmark-hide-null-values');
 let activeBenchmarkLayerId = null;
 let selectedBenchmarkColumn = '';
+let pendingBenchmarkColumn = '';
 let selectedBenchmarkTransform = benchmarkTransformSelect.value;
 let selectedBenchmarkRamp = benchmarkRampSelect.value;
 let benchmarkLayerRequest = 0;
@@ -913,7 +928,7 @@ async function handleVectorFeatureClick(event) {
 	content.className = 'map-feature-popup';
 	appendFeaturePopupRow(content, 'Layer', layer.name);
 	appendFeaturePopupRow(content, 'Site', siteName);
-	if (metricColumn) appendFeaturePopupRow(content, metricColumn, metricValue);
+	if (metricColumn) appendFeaturePopupRow(content, getBenchmarkColumnLabel(metricColumn), metricValue);
 
 	L.popup()
 		.setLatLng(event.latlng)
@@ -1318,9 +1333,13 @@ function restoreBenchmarkOptions(columns) {
 	benchmarkRampSelect.value = options.ramp;
 	benchmarkHideNullValuesControl.checked = options.hideNullValues;
 
+	pendingBenchmarkColumn = !columns.includes(options.column)
+		&& speciesQualityMetricColumns.includes(options.column)
+		? options.column
+		: '';
 	selectedBenchmarkColumn = columns.includes(options.column) ? options.column : '';
 	benchmarkColumnSelect.value = selectedBenchmarkColumn;
-	if (options.column && !selectedBenchmarkColumn) {
+	if (options.column && !selectedBenchmarkColumn && !speciesQualityMetricColumns.includes(options.column)) {
 		console.warn(`Saved benchmarking column "${options.column}" is unavailable.`);
 		mapStatus.textContent = 'Saved benchmarking column is unavailable. Using no selected column.';
 	}
@@ -1337,6 +1356,37 @@ function restoreBenchmarkOptions(columns) {
 	selectBenchmarkLayer(layerId);
 }
 
+function setBenchmarkColumnOptions(columns) {
+	if (columns.length === 0) throw new Error('The CSV contains no statistic columns.');
+	benchmarkColumnSelect.replaceChildren(new Option('None selected', ''));
+	const groups = [
+		{
+			label: 'Site Quality',
+			columns: speciesQualityMetricColumns.filter(column => columns.includes(column)),
+		},
+		{
+			label: 'Species Assemblage Types',
+			columns: columns.filter(
+				column => !speciesQualityMetricColumns.includes(column) && !siteSummaryColumns.includes(column),
+			),
+		},
+		{
+			label: 'Site SAT and record summaries',
+			columns: siteSummaryColumns.filter(column => columns.includes(column)),
+		},
+	];
+	for (const { label, columns: groupColumns } of groups) {
+		if (groupColumns.length === 0) continue;
+		const group = document.createElement('optgroup');
+		group.label = label;
+		for (const column of groupColumns) {
+			group.append(new Option(getBenchmarkColumnLabel(column), column));
+		}
+		benchmarkColumnSelect.add(group);
+	}
+	benchmarkColumnSelect.disabled = false;
+}
+
 async function populateBenchmarkColumns() {
 	try {
 		const tetradsLayer = benchmarkingLayers.find(layer => layer.id === 'tetrads');
@@ -1344,11 +1394,7 @@ async function populateBenchmarkColumns() {
 
 		const { headers } = await loadBenchmarkCsv(tetradsLayer);
 		const columns = headers.filter(column => column !== 'site' && column !== 'siteId');
-		if (columns.length === 0) throw new Error('The CSV contains no statistic columns.');
-
-		benchmarkColumnSelect.replaceChildren(new Option('None selected', ''));
-		for (const column of columns) benchmarkColumnSelect.add(new Option(column, column));
-		benchmarkColumnSelect.disabled = false;
+		setBenchmarkColumnOptions(columns);
 		restoreBenchmarkOptions(columns);
 	} catch (error) {
 		console.error('Unable to load shared benchmarking columns:', error);
@@ -1356,6 +1402,39 @@ async function populateBenchmarkColumns() {
 		benchmarkColumnSelect.replaceChildren(new Option('Unable to load columns', ''));
 		benchmarkColumnSelect.disabled = true;
 	}
+}
+
+async function addSpeciesQualityMetricsToBenchmarkCsvs(scoresByDataset) {
+	const updates = [];
+	for (const layer of benchmarkingLayers) {
+		const { headers, rows } = await loadBenchmarkCsv(layer);
+		const siteScores = scoresByDataset.get(layer.statisticsCsv);
+		if (!siteScores) throw new Error(`No calculated species quality metrics were found for ${layer.name}.`);
+		const scoresBySiteId = new Map(siteScores.map(site => [site.siteId, site]));
+		const metrics = rows.map(row => {
+			const site = scoresBySiteId.get(row.siteId.trim());
+			if (!site) {
+				throw new Error(`No calculated species quality metrics were found for siteId "${row.siteId}".`);
+			}
+			return site;
+		});
+		updates.push({ layer, headers, rows, metrics });
+	}
+
+	for (const { layer, headers, rows, metrics } of updates) {
+		for (let index = 0; index < rows.length; index += 1) {
+			for (const column of speciesQualityMetricColumns) {
+				rows[index][column] = String(metrics[index][column]);
+			}
+		}
+		for (const column of speciesQualityMetricColumns) {
+			if (!headers.includes(column)) headers.push(column);
+		}
+	}
+
+	const tetradsUpdate = updates.find(({ layer }) => layer.id === 'tetrads');
+	if (!tetradsUpdate) throw new Error('The Tetrads benchmarking layer is not configured.');
+	return tetradsUpdate.headers;
 }
 
 function colorRamp(value, minimum, maximum, rampName) {
@@ -1509,7 +1588,7 @@ function hideBenchmarkLegend() {
 
 function updateBenchmarkLegend(layer, column, minimum, maximum) {
 	benchmarkLegend.hidden = false;
-	benchmarkLegendTitle.textContent = `${layer.name} · ${column}`;
+	benchmarkLegendTitle.textContent = `${layer.name} · ${getBenchmarkColumnLabel(column)}`;
 	benchmarkLegendGradient.style.backgroundImage = `linear-gradient(to right, ${colorRamps[selectedBenchmarkRamp].join(', ')})`;
 	benchmarkLegendTicks.replaceChildren();
 
@@ -1661,6 +1740,7 @@ function selectBenchmarkLayer(layerId) {
 
 function selectBenchmarkColumn() {
 	invalidateFeaturePopup();
+	pendingBenchmarkColumn = '';
 	selectedBenchmarkColumn = benchmarkColumnSelect.value;
 	hideBenchmarkLegend();
 	benchmarkColorExpressions.clear();
@@ -1924,9 +2004,12 @@ const benchmarkDatasetInputs = document.querySelectorAll('input[name="benchmark-
 const benchmarkTableElement = document.querySelector('#benchmark-table');
 const satTotalsReport = document.querySelector('#sat-totals-report');
 const tableStatus = document.querySelector('#table-status');
+const dataTableOptionsStorageKey = 'site-explorer.data-table-options.v1';
 const speciesQualityRecalculateButton = document.querySelector('.species-quality-recalculate');
+const speciesQualityCalculationDialog = document.querySelector('#species-quality-calculation-dialog');
 const speciesQualityProgress = document.querySelector('#species-quality-progress');
 const speciesQualityProgressStatus = document.querySelector('#species-quality-progress-status');
+const speciesQualityError = document.querySelector('#species-quality-error');
 const speciesQualityInputs = [
 	document.querySelector('#lancs-rare-threshold'),
 	document.querySelector('#lancs-scarce-threshold'),
@@ -1986,6 +2069,60 @@ function getSelectedBenchmarkDataset() {
 	const selectedDataset = document.querySelector('input[name="benchmark-dataset"]:checked');
 	if (!selectedDataset) throw new Error('No benchmarking dataset is selected.');
 	return selectedDataset;
+}
+
+function saveDataTableOptions() {
+	try {
+		localStorage.setItem(dataTableOptionsStorageKey, JSON.stringify({
+			dataset: getSelectedBenchmarkDataset().value,
+			highlightMode: document.querySelector('input[name="highlight-mode"]:checked')?.value,
+			topPercent: highlightTopPercentInput.value,
+			nationalThresholdPercent: highlightNationalThresholdPercentInput.value,
+			useLernRatio: useLernRatioInput.checked,
+			speciesQualityValues: speciesQualityInputs.map(input => input.value),
+		}));
+	} catch (error) {
+		console.error('Unable to save data table options:', error);
+		tableStatus.textContent = 'Unable to save data table options in this browser.';
+	}
+}
+
+function restoreDataTableOptions() {
+	try {
+		const storedValue = localStorage.getItem(dataTableOptionsStorageKey);
+		if (storedValue === null) return;
+
+		const options = JSON.parse(storedValue);
+		const datasetValues = new Set([...benchmarkDatasetInputs].map(input => input.value));
+		const highlightModes = new Set([...highlightModeInputs].map(input => input.value));
+		if (
+			!options
+			|| typeof options !== 'object'
+			|| Array.isArray(options)
+			|| !datasetValues.has(options.dataset)
+			|| !highlightModes.has(options.highlightMode)
+			|| typeof options.topPercent !== 'string'
+			|| typeof options.nationalThresholdPercent !== 'string'
+			|| typeof options.useLernRatio !== 'boolean'
+			|| !Array.isArray(options.speciesQualityValues)
+			|| options.speciesQualityValues.length !== speciesQualityInputs.length
+			|| options.speciesQualityValues.some(value => typeof value !== 'string')
+		) {
+			throw new Error('Saved data table options are invalid.');
+		}
+
+		for (const input of benchmarkDatasetInputs) input.checked = input.value === options.dataset;
+		for (const input of highlightModeInputs) input.checked = input.value === options.highlightMode;
+		highlightTopPercentInput.value = options.topPercent;
+		highlightNationalThresholdPercentInput.value = options.nationalThresholdPercent;
+		useLernRatioInput.checked = options.useLernRatio;
+		speciesQualityInputs.forEach((input, index) => {
+			input.value = options.speciesQualityValues[index];
+		});
+	} catch (error) {
+		console.error('Unable to load saved data table options:', error);
+		tableStatus.textContent = 'Unable to load saved data table options. Using defaults.';
+	}
 }
 
 function updateSpeciesQualityProgress(message, value, state = '') {
@@ -2048,10 +2185,14 @@ async function recalculateSpeciesQuality() {
 	try {
 		parameters = readSpeciesQualityParameters();
 	} catch (error) {
-		updateSpeciesQualityProgress(error.message, speciesQualityProgress.value, 'error');
+		speciesQualityError.textContent = `Unable to calculate species quality scores: ${error.message}`;
+		speciesQualityError.hidden = false;
 		return;
 	}
 
+	speciesQualityError.hidden = true;
+	speciesQualityError.textContent = '';
+	if (!speciesQualityCalculationDialog.open) speciesQualityCalculationDialog.showModal();
 	speciesQualityRecalculateButton.disabled = true;
 	for (const input of speciesQualityInputs) input.disabled = true;
 	speciesQualityProgress.max = benchmarkingLayers.length;
@@ -2150,6 +2291,29 @@ async function recalculateSpeciesQuality() {
 			}
 		}
 
+		const benchmarkHeaders = await addSpeciesQualityMetricsToBenchmarkCsvs(scoresByDataset);
+		const columns = benchmarkHeaders.filter(column => column !== 'site' && column !== 'siteId');
+		const previousSelectedColumn = selectedBenchmarkColumn;
+		const pendingColumn = pendingBenchmarkColumn;
+		const savedSelectedColumn = loadBenchmarkOptions().column;
+		setBenchmarkColumnOptions(columns);
+		selectedBenchmarkColumn = columns.includes(previousSelectedColumn)
+			? previousSelectedColumn
+			: columns.includes(pendingColumn)
+				? pendingColumn
+				: columns.includes(savedSelectedColumn)
+					? savedSelectedColumn
+					: '';
+		benchmarkColumnSelect.value = selectedBenchmarkColumn;
+		if (pendingColumn && selectedBenchmarkColumn === pendingColumn) {
+			pendingBenchmarkColumn = '';
+			saveBenchmarkOptions();
+		}
+		if (speciesQualityMetricColumns.includes(selectedBenchmarkColumn)) {
+			benchmarkColorExpressions.clear();
+			benchmarkLayerRequest += 1;
+			void syncSelectedBenchmarkLayer(benchmarkLayerRequest);
+		}
 		speciesQualityScoresByDataset = scoresByDataset;
 		updateSpeciesQualityProgress(
 			taxaWithoutStatusCount === 0
@@ -2161,8 +2325,13 @@ async function recalculateSpeciesQuality() {
 		if (speciesQualityScoresByDataset.has(selectedFile)) await loadBenchmarkDataset();
 	} catch (error) {
 		console.error('Unable to recalculate species quality scores:', error);
-		updateSpeciesQualityProgress(`Unable to calculate species quality scores: ${error.message}`, speciesQualityProgress.value, 'error');
+		const message = `Unable to calculate species quality scores: ${error.message}`;
+		updateSpeciesQualityProgress(message, speciesQualityProgress.value, 'error');
+		speciesQualityError.textContent = message;
+		speciesQualityError.hidden = false;
+		tableStatus.textContent = message;
 	} finally {
+		if (speciesQualityCalculationDialog.open) speciesQualityCalculationDialog.close();
 		speciesQualityRecalculateButton.disabled = false;
 		for (const input of speciesQualityInputs) input.disabled = false;
 	}
@@ -2265,6 +2434,7 @@ function updateNationalThresholdPercentFromRatio(thresholdData) {
 	const value = String(percentage);
 	if (highlightNationalThresholdPercentInput.value === value) return false;
 	highlightNationalThresholdPercentInput.value = value;
+	saveDataTableOptions();
 	return true;
 }
 
@@ -2536,21 +2706,28 @@ async function loadBenchmarkDataset() {
 
 		const datasetScores = speciesQualityScoresByDataset.get(fileName);
 		if (datasetScores) {
-			const scoreBySiteId = new Map(datasetScores.map(site => [site.siteId, site.score]));
+			const scoreBySiteId = new Map(datasetScores.map(site => [site.siteId, site]));
 			for (const row of data) {
-				const score = scoreBySiteId.get(String(row.siteId));
-				if (score === undefined) {
-					throw new Error(`No calculated species quality score was found for siteId "${row.siteId}".`);
+				const siteScore = scoreBySiteId.get(String(row.siteId));
+				if (!siteScore) {
+					throw new Error(`No calculated species quality metrics were found for siteId "${row.siteId}".`);
 				}
-				row.score = score;
+				row.score = siteScore.score;
+				row.nr = siteScore.nr;
+				row.ns = siteScore.ns;
+				row.lr = siteScore.lr;
+				row.ls = siteScore.ls;
 			}
 		}
 
-		const displayHeaders = headers.filter(field => field !== 'siteId');
-		if (datasetScores) displayHeaders.splice(displayHeaders.indexOf('site') + 1, 0, 'score');
-		const columns = displayHeaders.map(field => ({
-			title: field,
+		const displayHeaders = headers.filter(
+			field => field !== 'siteId' && !speciesQualityMetricColumns.includes(field),
+		);
+		displayHeaders.splice(displayHeaders.indexOf('site') + 1, 0, ...speciesQualityMetricColumns);
+		const columnDefinitions = displayHeaders.map(field => ({
+			title: getBenchmarkColumnLabel(field),
 			field,
+			width: field === 'site' ? 210 : 120,
 			minWidth: field === 'site' ? 210 : 120,
 			...(field === 'site'
 				? {
@@ -2562,7 +2739,36 @@ async function loadBenchmarkDataset() {
 					sorter: 'number',
 					headerSortStartingDir: 'desc',
 				}),
+			...(speciesQualityMetricColumns.includes(field)
+				? {
+					formatter: cell => {
+						const value = cell.getValue();
+						return value === 0 ? '' : value;
+					},
+				}
+				: {}),
 		}));
+		const siteColumn = columnDefinitions.find(column => column.field === 'site');
+		if (!siteColumn) throw new Error('The CSV does not contain a site column.');
+		const columns = [
+			siteColumn,
+			{
+				title: 'Site Quality',
+				columns: columnDefinitions.filter(column => speciesQualityMetricColumns.includes(column.field)),
+			},
+			{
+				title: 'Species Assemblage Types',
+				columns: columnDefinitions.filter(
+					column => column.field !== 'site'
+						&& !speciesQualityMetricColumns.includes(column.field)
+						&& !siteSummaryColumns.includes(column.field),
+				),
+			},
+			{
+				title: 'Site SAT and record summaries',
+				columns: columnDefinitions.filter(column => siteSummaryColumns.includes(column.field)),
+			},
+		];
 
 		benchmarkTableElement.hidden = false;
 		benchmarkTable = new Tabulator(benchmarkTableElement, {
@@ -2617,11 +2823,13 @@ async function handleHighlightModeChange() {
 function setupHighlightPercentInput(input) {
 	input.addEventListener('input', () => {
 		input.setCustomValidity('');
+		saveDataTableOptions();
 		if (input === highlightTopPercentInput) updateTopSitesPercentLabel();
 		if (input === highlightNationalThresholdPercentInput) void updateThresholdReadouts();
 		updateTopSortedColumnHighlights();
 	});
 	input.addEventListener('change', () => {
+		saveDataTableOptions();
 		const percentage = input.valueAsNumber;
 		if (!input.checkValidity() || !Number.isInteger(percentage)) {
 			input.setCustomValidity(`Enter a whole number from ${input.min} to ${input.max}.`);
@@ -2653,12 +2861,19 @@ function setActiveView(view) {
 mapViewButton.addEventListener('click', () => setActiveView('map'));
 tableViewButton.addEventListener('click', () => setActiveView('table'));
 for (const datasetInput of benchmarkDatasetInputs) {
-	datasetInput.addEventListener('change', () => void loadBenchmarkDataset());
+	datasetInput.addEventListener('change', () => {
+		saveDataTableOptions();
+		void loadBenchmarkDataset();
+	});
 }
 for (const modeInput of highlightModeInputs) {
-	modeInput.addEventListener('change', () => void handleHighlightModeChange());
+	modeInput.addEventListener('change', () => {
+		saveDataTableOptions();
+		void handleHighlightModeChange();
+	});
 }
 useLernRatioInput.addEventListener('change', () => {
+	saveDataTableOptions();
 	updateThresholdPercentControlState();
 	updateTopSortedColumnHighlights();
 });
@@ -2667,6 +2882,14 @@ for (const helpButton of document.querySelectorAll('[data-highlighting-help]')) 
 }
 setupHighlightPercentInput(highlightTopPercentInput);
 setupHighlightPercentInput(highlightNationalThresholdPercentInput);
+for (const input of speciesQualityInputs) {
+	input.addEventListener('input', saveDataTableOptions);
+	input.addEventListener('change', saveDataTableOptions);
+}
+speciesQualityCalculationDialog.addEventListener('cancel', event => event.preventDefault());
 speciesQualityRecalculateButton.addEventListener('click', () => void recalculateSpeciesQuality());
+restoreDataTableOptions();
 updateTopSitesPercentLabel();
 setActiveView('table');
+void handleHighlightModeChange();
+void recalculateSpeciesQuality();

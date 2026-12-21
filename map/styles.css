@@ -750,17 +750,47 @@ body {
 }
 
 .species-quality-progress {
+	display: block;
 	width: 100%;
-	height: 7px;
-	margin: 2px 0 0;
+	height: 10px;
+	margin: 18px 0 0;
 	accent-color: #378268;
 }
 
 .species-quality-progress-status {
-	margin: 0;
+	margin: 12px 0 0;
 	color: #52636c;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.species-quality-error {
+	margin: 0;
+	color: #a33b37;
 	font-size: 10px;
 	line-height: 1.4;
+}
+
+.species-quality-calculation-dialog {
+	width: min(440px, calc(100vw - 32px));
+	max-width: 440px;
+	padding: 26px;
+	color: #203342;
+	background: #fff;
+	border: 1px solid #d5e0dc;
+	border-radius: 10px;
+	box-shadow: 0 12px 36px rgb(22 42 57 / 24%);
+}
+
+.species-quality-calculation-dialog::backdrop {
+	background: rgb(22 42 57 / 48%);
+	backdrop-filter: blur(2px);
+}
+
+.species-quality-calculation-dialog h2 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 680;
 }
 
 .species-quality-progress-status[data-state="error"] {
@@ -971,6 +1001,14 @@ body {
 #benchmark-table .tabulator .tabulator-header .tabulator-col {
 	background: #f3f7f5;
 	color: #344b57;
+}
+
+#benchmark-table .tabulator-header .tabulator-col-title {
+	white-space: normal;
+	overflow-wrap: normal;
+	word-break: normal;
+	text-overflow: clip;
+	line-height: 1.2;
 }
 
 #benchmark-table .tabulator .tabulator-row.tabulator-row-even {
