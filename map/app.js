@@ -150,9 +150,21 @@ const lnrsLayers = [
 		color: '#75864a',
 	},
 ];
-const allLayers = [...benchmarkingLayers, ...otherLayers, ...bapLayers, ...lnrsLayers];
+const recordLayers = [
+	{ id: 'records-nr', name: 'NR records', controlLabel: 'Show NR records', recordStatus: 'nr', color: '#c44e52' },
+	{ id: 'records-ns', name: 'NS records', controlLabel: 'Show NS records', recordStatus: 'ns', color: '#dd8452' },
+	{ id: 'records-lr', name: 'LR records', controlLabel: 'Show LR records', recordStatus: 'lr', color: '#4c72b0' },
+	{ id: 'records-ls', name: 'LS records', controlLabel: 'Show LS records', recordStatus: 'ls', color: '#8172b2' },
+].map(layer => ({
+	...layer,
+	file: 'records/records.pmtiles',
+	sourceLayer: 'records',
+	siteProperty: 'name',
+	geometry: 'point',
+}));
+const allLayers = [...benchmarkingLayers, ...otherLayers, ...bapLayers, ...lnrsLayers, ...recordLayers];
 const benchmarkingLayerIds = new Set(benchmarkingLayers.map(layer => layer.id));
-const attributePopupLayerIds = new Set([...bapLayers, ...lnrsLayers].map(layer => layer.id));
+const attributePopupLayerIds = new Set([...bapLayers, ...lnrsLayers, ...recordLayers].map(layer => layer.id));
 
 const basemaps = {
 	'OpenStreetMap': L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -361,7 +373,8 @@ const benchmarkingLayerOptions = document.querySelector('#layer-options');
 const otherLayerOptions = document.querySelector('#other-layer-options');
 const bapLayerOptions = document.querySelector('#bap-layer-options');
 const lnrsLayerOptions = document.querySelector('#lnrs-layer-options');
-const layerLists = [benchmarkingLayerOptions, otherLayerOptions, bapLayerOptions, lnrsLayerOptions];
+const recordsLayerOptions = document.querySelector('#records-layer-options');
+const layerLists = [benchmarkingLayerOptions, otherLayerOptions, bapLayerOptions, lnrsLayerOptions, recordsLayerOptions];
 const selectedCount = document.querySelector('#selected-count');
 const otherSelectedCount = document.querySelector('#other-selected-count');
 const bapSelectedCount = document.querySelector('#bap-selected-count');
@@ -452,6 +465,7 @@ setupLayerAccordion('#basemap-toggle', '#basemap-panel');
 setupLayerAccordion('#other-layers-toggle', '#other-layer-options');
 setupLayerAccordion('#bap-layers-toggle', '#bap-layer-options');
 setupLayerAccordion('#lnrs-layers-toggle', '#lnrs-layer-options');
+setupLayerAccordion('#records-toggle', '#records-layer-options');
 setupLayerAccordion('#table-dataset-toggle', '#table-dataset-panel');
 setupLayerAccordion('#table-highlighting-toggle', '#table-highlighting-panel');
 setupLayerAccordion('#table-species-quality-toggle', '#table-species-quality-panel');
@@ -467,7 +481,7 @@ benchmarkBorderWidthValue.textContent = `${benchmarkSharedStyle.borderWidth} px`
 function defaultLayerStyles() {
 	return Object.fromEntries(allLayers.map(layer => [
 		layer.id,
-		{ color: layer.color, fillOpacity: defaultFillOpacity },
+		{ color: layer.color, fillOpacity: layer.geometry === 'point' ? 100 : defaultFillOpacity },
 	]));
 }
 
@@ -499,7 +513,7 @@ function loadLayerStyles() {
 
 			styles[layer.id] = {
 				color: storedStyle.color,
-				fillOpacity: storedStyle.fillOpacity,
+				fillOpacity: layer.geometry === 'point' ? 100 : storedStyle.fillOpacity,
 			};
 		}
 	} catch (error) {
@@ -673,7 +687,7 @@ function removeMapLayer(layer) {
 	const sourceId = `${layer.id}-source`;
 	if (highlightedFeatureSourceId === sourceId) clearFeatureHighlight();
 
-	for (const suffix of ['fill', 'outline']) {
+	for (const suffix of getMapLayerSuffixes(layer)) {
 		const layerId = `${layer.id}-${suffix}`;
 		if (vectorMap.getLayer(layerId)) vectorMap.removeLayer(layerId);
 	}
@@ -836,16 +850,18 @@ function appendFeatureAttributes(content, layer, feature) {
 	heading.textContent = layer.name;
 	section.append(heading);
 
-	const highlightButton = document.createElement('button');
-	highlightButton.className = 'map-feature-highlight-button';
-	highlightButton.type = 'button';
-	highlightButton.textContent = 'Highlight boundary';
-	highlightButton.setAttribute('aria-pressed', 'false');
-	highlightButton.addEventListener('click', event => {
-		event.stopPropagation();
-		highlightFeatureBoundary(layer, feature, highlightButton);
-	});
-	section.append(highlightButton);
+	if (layer.geometry !== 'point') {
+		const highlightButton = document.createElement('button');
+		highlightButton.className = 'map-feature-highlight-button';
+		highlightButton.type = 'button';
+		highlightButton.textContent = 'Highlight boundary';
+		highlightButton.setAttribute('aria-pressed', 'false');
+		highlightButton.addEventListener('click', event => {
+			event.stopPropagation();
+			highlightFeatureBoundary(layer, feature, highlightButton);
+		});
+		section.append(highlightButton);
+	}
 
 	const properties = feature.properties ?? {};
 	const entries = Object.entries(properties);
@@ -862,12 +878,64 @@ function appendFeatureAttributes(content, layer, feature) {
 	content.append(section);
 }
 
+function appendRecordSpeciesAtLocation(content, layer, feature) {
+	const gridref = feature.properties?.gridref;
+	const sourceFeatures = vectorMap.getSource(`${layer.id}-source`)
+		? vectorMap.querySourceFeatures(`${layer.id}-source`, {
+			sourceLayer: layer.sourceLayer,
+		})
+		: [];
+	const speciesByTvk = new Map();
+	for (const candidate of [
+		feature,
+		...sourceFeatures.filter(item => gridref && item.properties?.gridref === gridref),
+	]) {
+		const name = String(candidate.properties?.name ?? '').trim();
+		if (!name) continue;
+		const tvk = String(candidate.properties?.tvk ?? '').trim();
+		const status = getRecordStatusForTvk(tvk);
+		if (!status) continue;
+		const key = tvk || name;
+		if (!speciesByTvk.has(key)) {
+			speciesByTvk.set(key, {
+				name,
+				status,
+			});
+		}
+	}
+	const section = document.createElement('section');
+	section.className = 'map-feature-popup-section';
+	const list = document.createElement('ul');
+	list.className = 'record-species-list';
+	const sortedSpecies = [...speciesByTvk.values()]
+		.sort((first, second) => first.name.localeCompare(second.name, undefined, { sensitivity: 'base' }));
+	for (const { name, status } of sortedSpecies) {
+		const item = document.createElement('li');
+		item.className = 'record-species-entry';
+		const nameElement = document.createElement('span');
+		nameElement.className = 'record-species-name';
+		nameElement.textContent = name;
+		item.append(nameElement);
+		if (status) {
+			const statusTag = document.createElement('span');
+			statusTag.className = 'record-status-tag';
+			statusTag.textContent = status.toUpperCase();
+			const statusLayer = recordLayers.find(layerItem => layerItem.recordStatus === status);
+			statusTag.style.setProperty('--record-status-color', getLayerStyle(statusLayer).color);
+			item.append(statusTag);
+		}
+		list.append(item);
+	}
+	section.append(list);
+	content.append(section);
+}
+
 async function handleVectorFeatureClick(event) {
 	clearFeatureHighlight();
 	const queryableLayerIds = allLayers.flatMap(layer => {
-		const suffixes = attributePopupLayerIds.has(layer.id)
+		const suffixes = attributePopupLayerIds.has(layer.id) && layer.geometry !== 'point'
 			? ['fill']
-			: ['fill', 'outline'];
+			: getMapLayerSuffixes(layer);
 		return suffixes
 			.map(suffix => `${layer.id}-${suffix}`)
 			.filter(layerId => vectorMap.getLayer(layerId));
@@ -887,8 +955,7 @@ async function handleVectorFeatureClick(event) {
 	}
 
 	const layer = allLayers.find(candidate => (
-		feature.layer.id === `${candidate.id}-fill`
-		|| feature.layer.id === `${candidate.id}-outline`
+		getMapLayerSuffixes(candidate).some(suffix => feature.layer.id === `${candidate.id}-${suffix}`)
 	));
 	if (!layer) return;
 
@@ -898,16 +965,21 @@ async function handleVectorFeatureClick(event) {
 		content.className = 'map-feature-popup';
 		const dragHandle = document.createElement('div');
 		dragHandle.className = 'map-feature-popup-drag-handle';
-		dragHandle.textContent = 'Feature information · drag to move';
+		dragHandle.textContent = layer.geometry === 'point'
+			? 'Species at this location · drag to move'
+			: 'Feature information · drag to move';
 		dragHandle.title = 'Drag to move this information box';
 		content.append(dragHandle);
-		for (const candidate of features) {
-			const candidateLayer = allLayers.find(item => (
-				candidate.layer.id === `${item.id}-fill`
-				|| candidate.layer.id === `${item.id}-outline`
-			));
-			if (!candidateLayer || !attributePopupLayerIds.has(candidateLayer.id)) continue;
-			appendFeatureAttributes(content, candidateLayer, candidate);
+		if (layer.geometry === 'point') {
+			appendRecordSpeciesAtLocation(content, layer, feature);
+		} else {
+			for (const candidate of features) {
+				const candidateLayer = allLayers.find(item => (
+					getMapLayerSuffixes(item).some(suffix => candidate.layer.id === `${item.id}-${suffix}`)
+				));
+				if (!candidateLayer || !attributePopupLayerIds.has(candidateLayer.id)) continue;
+				appendFeatureAttributes(content, candidateLayer, candidate);
+			}
 		}
 
 		if (request !== featurePopupRequest) return;
@@ -960,6 +1032,44 @@ function getLayerStyle(layer) {
 	return benchmarkingLayerIds.has(layer.id) ? benchmarkSharedStyle : layerStyles[layer.id];
 }
 
+function getRecordStatusFilter(layer) {
+	const tvks = recordsTvksByStatus.get(layer.recordStatus) ?? new Set();
+	return ['in', ['get', 'tvk'], ['literal', [...tvks]]];
+}
+
+function getRecordStatusForTvk(tvk) {
+	for (const [status, tvks] of recordsTvksByStatus) {
+		if (tvks.has(tvk)) return status;
+	}
+	return '';
+}
+
+function updateRecordStatusFilters(thresholds) {
+	if (recordStatusByTvk.size === 0) return;
+
+	const localThresholds = speciesQualityUseUploadedStatusInput.checked
+		? null
+		: thresholds ?? readLancsThresholds();
+	const tvksByStatus = new Map(['nr', 'ns', 'lr', 'ls'].map(status => [status, new Set()]));
+	for (const [tvk, status] of recordStatusByTvk) {
+		const classification = status.gbstatus === 'nr' || status.gbstatus === 'ns'
+			? status.gbstatus
+			: speciesQualityUseUploadedStatusInput.checked
+				? uploadedLancashireStatuses.get(tvk) ?? ''
+				: classifyLancashireStatus(status.gbstatus, status.tpercent, localThresholds);
+		tvksByStatus.get(classification)?.add(tvk);
+	}
+
+	recordsTvksByStatus = tvksByStatus;
+	if (!vectorMap) return;
+	for (const layer of recordLayers) {
+		const layerId = `${layer.id}-circle`;
+		if (vectorMap.getLayer(layerId)) {
+			vectorMap.setFilter(layerId, getRecordStatusFilter(layer));
+		}
+	}
+}
+
 function getBenchmarkSiteFilter(layer) {
 	const sites = benchmarkMetricSites.get(layer.id);
 	if (!benchmarkHideNullValuesControl.checked || !selectedBenchmarkColumn || !sites) return null;
@@ -995,6 +1105,11 @@ function updateMapLayerStyle(layer) {
 			vectorMap.setPaintProperty(outlineId, 'line-opacity', 1);
 		}
 	}
+	const circleId = `${layer.id}-circle`;
+	if (vectorMap.getLayer(circleId)) {
+		vectorMap.setPaintProperty(circleId, 'circle-color', style.color);
+		vectorMap.setPaintProperty(circleId, 'circle-opacity', 1);
+	}
 }
 
 async function reorderMapLayers() {
@@ -1002,6 +1117,7 @@ async function reorderMapLayers() {
 	await vectorMapReady;
 
 	const orderedIds = [
+		...recordsLayerOptions.querySelectorAll('.layer-entry'),
 		...benchmarkingLayerOptions.querySelectorAll('.layer-entry'),
 		...otherLayerOptions.querySelectorAll('.layer-entry'),
 		...bapLayerOptions.querySelectorAll('.layer-entry'),
@@ -1009,7 +1125,7 @@ async function reorderMapLayers() {
 	]
 		.map(entry => entry.dataset.layerId);
 	for (const layerId of orderedIds.reverse()) {
-		for (const suffix of ['fill', 'outline']) {
+		for (const suffix of ['fill', 'outline', 'circle']) {
 			const mapLayerId = `${layerId}-${suffix}`;
 			if (vectorMap.getLayer(mapLayerId)) vectorMap.moveLayer(mapLayerId);
 		}
@@ -1223,6 +1339,34 @@ function makeLayerStyle(layer) {
 	const sourceId = `${layer.id}-source`;
 	const sourceUrl = new URL(`./data/${layer.file}`, window.location.href).href;
 	const style = getLayerStyle(layer);
+	if (layer.geometry === 'point') {
+		return {
+			version: 8,
+			sources: {
+				[sourceId]: {
+					type: 'vector',
+					url: `pmtiles://${sourceUrl}`,
+				},
+			},
+			layers: [
+				{
+					id: `${layer.id}-circle`,
+					type: 'circle',
+					source: sourceId,
+					'source-layer': layer.sourceLayer ?? layer.id,
+					filter: getRecordStatusFilter(layer),
+					paint: {
+						'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 1.5, 8, 2.5, 12, 4],
+						'circle-color': style.color,
+						'circle-opacity': 1,
+						'circle-stroke-color': '#ffffff',
+						'circle-stroke-width': 0.35,
+					},
+				},
+			],
+		};
+	}
+
 	const fillColor = benchmarkColorExpressions.get(layer.id) ?? style.color;
 	const outlineColor = benchmarkingLayerIds.has(layer.id) ? benchmarkBorderColor : style.color;
 	const siteFilter = getBenchmarkSiteFilter(layer);
@@ -1260,6 +1404,10 @@ function makeLayerStyle(layer) {
 			},
 		],
 	};
+}
+
+function getMapLayerSuffixes(layer) {
+	return layer.geometry === 'point' ? ['circle'] : ['fill', 'outline'];
 }
 
 function updateSelectedCounts() {
@@ -1865,20 +2013,26 @@ function createLayerControl(layer, layerList) {
 		+ `aria-controls="layer-settings-${layer.id}" aria-expanded="false">`
 		+ `<span class="layer-swatch" style="--swatch-color:${style.color};--swatch-background:${style.color}20"></span>`
 		+ '</button>'
-		+ `<label class="layer-label" for="layer-${layer.id}">${layer.name}</label>`;
+		+ `<label class="layer-label" for="layer-${layer.id}">${layer.controlLabel ?? layer.name}</label>`;
 
 	const settingsPanel = document.createElement('div');
 	settingsPanel.id = `layer-settings-${layer.id}`;
 	settingsPanel.className = 'layer-settings';
 	settingsPanel.hidden = true;
+	const opacityLabel = layer.geometry === 'point' ? 'Point opacity' : 'Fill opacity';
 	settingsPanel.innerHTML = '<label class="layer-style-control">'
 		+ '<span>Colour</span>'
 		+ `<input class="layer-colour-input" type="color" value="${style.color}">`
-		+ '</label>'
-		+ '<label class="layer-style-control">'
-		+ `<span>Fill opacity <output class="layer-opacity-value">${style.fillOpacity}%</output></span>`
-		+ `<input class="layer-opacity-input" type="range" min="0" max="100" step="1" value="${style.fillOpacity}">`
 		+ '</label>';
+	if (layer.geometry !== 'point') {
+		settingsPanel.insertAdjacentHTML(
+			'beforeend',
+			'<label class="layer-style-control">'
+				+ `<span>${opacityLabel} <output class="layer-opacity-value">${style.fillOpacity}%</output></span>`
+				+ `<input class="layer-opacity-input" type="range" min="0" max="100" step="1" value="${style.fillOpacity}">`
+				+ '</label>',
+		);
+	}
 
 	entry.append(row, settingsPanel);
 
@@ -1955,15 +2109,17 @@ function createLayerControl(layer, layerList) {
 	colorInput.addEventListener('change', saveLayerStyles);
 
 	const opacityInput = settingsPanel.querySelector('.layer-opacity-input');
-	const opacityValue = settingsPanel.querySelector('.layer-opacity-value');
-	opacityInput.addEventListener('input', () => {
-		const fillOpacity = Number(opacityInput.value);
-		layerStyles[layer.id].fillOpacity = fillOpacity;
-		opacityValue.value = `${fillOpacity}%`;
-		opacityValue.textContent = `${fillOpacity}%`;
-		updateMapLayerStyle(layer);
-	});
-	opacityInput.addEventListener('change', saveLayerStyles);
+	if (opacityInput) {
+		const opacityValue = settingsPanel.querySelector('.layer-opacity-value');
+		opacityInput.addEventListener('input', () => {
+			const fillOpacity = Number(opacityInput.value);
+			layerStyles[layer.id].fillOpacity = fillOpacity;
+			opacityValue.value = `${fillOpacity}%`;
+			opacityValue.textContent = `${fillOpacity}%`;
+			updateMapLayerStyle(layer);
+		});
+		opacityInput.addEventListener('change', saveLayerStyles);
+	}
 
 	const checkbox = row.querySelector('input[type="checkbox"]');
 	checkbox.addEventListener('change', () => {
@@ -1991,6 +2147,9 @@ for (const layer of bapLayers) {
 }
 for (const layer of lnrsLayers) {
 	createLayerControl(layer, lnrsLayerOptions);
+}
+for (const layer of recordLayers) {
+	createLayerControl(layer, recordsLayerOptions);
 }
 
 document.addEventListener('pointerdown', event => {
@@ -2092,6 +2251,8 @@ let satThresholdsPromise;
 let highlightingHelpPromise;
 let speciesQualityScoresByDataset = new Map();
 let uploadedLancashireStatuses = new Map();
+let recordStatusByTvk = new Map();
+let recordsTvksByStatus = new Map(['nr', 'ns', 'lr', 'ls'].map(status => [status, new Set()]));
 let savedLancsThresholdValues;
 let thresholdSpeciesQualityScoresByDataset;
 let thresholdSpeciesQualityParameterSnapshot;
@@ -2546,6 +2707,9 @@ async function recalculateSpeciesQuality() {
 			if (lancstatus === 'ls') classificationCounts.ls += 1;
 		}
 
+		recordStatusByTvk = statusByTvk;
+		updateRecordStatusFilters(parameters);
+
 		const taxaBySite = new Map();
 		for (const row of siteTaxaRows) {
 			const siteId = row.site.trim();
@@ -2663,6 +2827,7 @@ async function restoreThresholdSpeciesQuality() {
 	try {
 		await applySpeciesQualityScoresToViews(thresholdSpeciesQualityScoresByDataset);
 		updateSpeciesQualityClassificationCounts(thresholdSpeciesQualityClassificationCounts);
+		updateRecordStatusFilters(readLancsThresholds());
 		lastCalculatedSpeciesQualityParameterSnapshot = getSpeciesQualityParameterSnapshot();
 		speciesQualityError.hidden = true;
 		speciesQualityError.textContent = '';

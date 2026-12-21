@@ -38,6 +38,9 @@ Docker, and some also use the GDAL or Tippecanoe container images.
 - **`pre-process-pantheon.mjs`** — Converts Pantheon habitat-trait rows into a
   processed CSV keyed by taxon version key (`tvk`), with each taxon's SAT names
   stored as a JSON array.
+- **`moth-recs.mjs`** — Extracts valid GB OS `GridRef` values from the configured
+  moth-records CSV, writes them to `work/moth-recs.csv`, and reports the number
+  of invalid references.
 
 ## Exploration and diagnostics
 

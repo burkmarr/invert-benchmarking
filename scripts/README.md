@@ -43,12 +43,21 @@ absolute Windows paths, so update them before running on another machine.
 ## `preprocess-records.mjs`
 
 Combines the configured TanHub and moth occurrence files into
-`data/preprocessed/records.csv`. It keeps records from the most recent 50 years,
-resolves each record's TVK through its taxa file when required, and outputs
-unique taxon/grid-reference pairs with the columns `tvk`, `name`, and `gridref`.
-References coarser than an OS six-figure (100 m) reference are excluded; finer
-references are reduced to six figures. Repeated records for the same TVK and
-100 m grid square are emitted once.
+`data/preprocessed/records.csv` and `map/data/records/records.pmtiles`. It keeps
+records from the most recent 50 years, resolves each record's TVK through its
+taxa file when required, and outputs unique taxon/grid-reference pairs with the
+CSV columns `tvk`, `name`, and `gridref`. References coarser than an OS
+six-figure (100 m) reference and references outside the GB OS grid are excluded;
+finer references are reduced to six figures by keeping the first three digits
+of each easting and northing component. Repeated records for the same TVK and
+100 m grid square are emitted once. The centre of each grid square must fall
+within `data/sites/lern.geojson` to be included in either output.
+
+The PMTiles archive is generated from the resulting CSV and contains one WGS 84
+point per CSV row, located at the centre of its 100 m grid square, with `tvk`,
+`name`, and `gridref` properties. Docker must be running; on first use, the
+script builds the shared Tippecanoe image from
+`scripts/utilities/Dockerfile.gjson2webgl`.
 
 Run it from the repository root:
 

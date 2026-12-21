@@ -3,8 +3,8 @@ import booleanPointInPolygon from '@turf/boolean-point-in-polygon';
 import { parse } from 'csv-parse';
 import { createReadStream } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
-import proj4 from 'proj4';
 import RBush from 'rbush';
+import { gridRefToWgs84 } from './utilities/gridref-to-wgs84.mjs';
 
 const recordsInput = "E:\\Tanyptera\\benchmarking\\data\\preprocessed\\records.csv";
 const pantheon = "E:\\Tanyptera\\benchmarking\\data\\Pantheon\\pantheon-traits-processed.csv";
@@ -36,7 +36,6 @@ const siteDefs = {
 const reportTxt = "E:\\Tanyptera\\benchmarking\\map\\data\\benchmarking\\sat-totals.txt";
 const sitesReportCsv = "E:\\Tanyptera\\benchmarking\\map\\data\\benchmarking\\sat-sites-<suffix>.csv";
 const siteTaxaCsv = "E:\\Tanyptera\\benchmarking\\map\\data\\benchmarking\\site-taxa.csv";
-const osgb36Crs = '+proj=tmerc +lat_0=49 +lon_0=-2 +k=0.9996012717 +x_0=400000 +y_0=-100000 +ellps=airy +datum=OSGB36 +units=m +no_defs';
 
 function createCsvParser(filePath, requiredColumns) {
     return createReadStream(filePath).pipe(parse({
@@ -63,43 +62,6 @@ function parseSats(value, filePath, taxonKey) {
     }
 
     return [...new Set(sats.map(sat => sat.trim()).filter(Boolean))];
-}
-
-function gridRefToWgs84(value) {
-    const gridRef = value?.trim().toUpperCase().replace(/\s+/g, '');
-    const match = gridRef && /^([A-HJ-Z]{2})(\d{0,10})$/.exec(gridRef);
-    if (!match || match[2].length % 2 !== 0) return null;
-
-    const firstLetter = match[1].charCodeAt(0) - 65;
-    const secondLetter = match[1].charCodeAt(1) - 65;
-    const firstIndex = firstLetter > 7 ? firstLetter - 1 : firstLetter;
-    const secondIndex = secondLetter > 7 ? secondLetter - 1 : secondLetter;
-    const easting100km = ((firstIndex - 2) % 5) * 5 + (secondIndex % 5);
-    const northing100km = 19 - Math.floor(firstIndex / 5) * 5 - Math.floor(secondIndex / 5);
-    const digitsPerAxis = match[2].length / 2;
-    const scale = 10 ** (5 - digitsPerAxis);
-    const easting = easting100km * 100000
-        + (Number(match[2].slice(0, digitsPerAxis)) || 0) * scale
-        + scale / 2;
-    const northing = northing100km * 100000
-        + (Number(match[2].slice(digitsPerAxis)) || 0) * scale
-        + scale / 2;
-
-    if (easting < 0 || northing < 0) return null;
-
-    const [longitude, latitude] = proj4(osgb36Crs, 'EPSG:4326', [easting, northing]);
-    if (
-        !Number.isFinite(longitude)
-        || !Number.isFinite(latitude)
-        || longitude < -180
-        || longitude > 180
-        || latitude < -90
-        || latitude > 90
-    ) {
-        return null;
-    }
-
-    return [longitude, latitude];
 }
 
 function getBounds(coordinates) {
@@ -169,10 +131,12 @@ function countRecordAtSites(gridRef, sats, tvk) {
     const satValues = sats ?? noSats;
     for (const sat of satValues) siteReportSats.add(sat);
 
-    const point = gridRefToWgs84(gridRef);
-    if (!point) return;
+    const gridPoint = gridRefToWgs84(gridRef);
+    if (!gridPoint) return;
 
-    const [longitude, latitude] = point;
+    const longitude = gridPoint.longitude;
+    const latitude = gridPoint.latitude;
+    const point = [longitude, latitude];
     for (const siteAnalysis of siteAnalyses.values()) {
         const candidates = siteAnalysis.index.search({
             minX: longitude,

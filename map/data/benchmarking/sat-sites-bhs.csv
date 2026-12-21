@@ -1,642 +1,658 @@
 siteId,site,bare sand & chalk,bark & sapwood decay,epiphyte fauna,exposed sea-cliff,fast flowing streams & waterfalls,fungal fruiting bodies,heartwood decay,montane & upland,moss & tussock fen,northern lakes & lochs,open short sward,open water in acid mire,open water on disturbed mineral sediments,reed-fen & pools,rich flower resource,riparian sand,saltmarsh & transitional brackish marsh,scrub edge,scrub-heath & moorland,seepage,shingle banks,slow-flowing rivers,Sphagnum bog,stream & river margin,undisturbed fluctuating marsh,satN,satTaxaN,recsN,recsSatN
 1,"A59 Road Cutting, Worston to Chatburn",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
-2,Abbey Lane Brick Pits,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
-3,"Abbey Village (Red Lee) Reservoir, Abbey Village Wood and Red Lee Wood",,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,6,1
-4,Abbeystead Reservoir,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,24,0
-5,Abyssinia,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
-6,"Ackhurst, Great, Judeland, Damhead and Dog Trap Woods",,,,,,,,,,,,,,,1,,,,1,,,,,,,2,2,117,2
-7,Alder Bottom Field,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-8,Alder Clough Flushes,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-9,Alston Reservoirs and Wetland,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,17,0
-10,Alston Wood,,1,,,,,1,,,,,,,,,,,,,,,,,,,2,2,16,2
-11,Altcar Withins,1,,1,,,,1,,,,,,6,1,8,,,1,2,,,,,,,8,21,380,31
-12,Alum House Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-13,"Anglezarke Moor, Horden and Bromiley Pastures",,,,,,,,,,,,,,,2,,,,2,,,,2,,,3,6,122,20
-14,Anglezarke Quarries and Woodlands,,,,,,,,,,,,,,,2,,,1,1,,,,,,,3,4,28,4
-15,Anglezarke Reservoir,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,31,0
-16,"Applehouse Wood, Walks Wood, Cole Wood and Sidebank Wood",,1,,,,,,,,,,,,,,,,1,,1,,,,,,3,3,162,3
-17,Arley Reservoir and Woodlands,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,7,0
-18,Armridding Wood and Little Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-19,"Artle Dale West of SSSI (Including Crymes Wood, Millwood and Sink Shaft Wood)",1,8,,,1,,4,,,,,,,,5,,,2,1,,1,,,,,8,23,439,27
-20,Ashworth Valley and Deeply Vale,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,32,3
-21,"Azers Wood (Including Wilson Wood, Melling Wood and Mallow Gill)",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,18,0
-22,Back Wood,,,,,,,,,,,,,,,4,,,,,,,,,,,1,4,24,4
-23,"Back Wood (Including Middle Wood, Gill Wood and Horse Wood)",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-24,"Backsbottom Quarry, Middlewood Centre",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
-25,Bailey Hall Wood and Merrick's Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-26,Baines Cragg,,,1,,,,,,,,,,,,4,,,2,2,,,,,,,4,9,77,9
-27,Bainsbeck Marsh,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,7,0
-28,Bank Lane Woods and Chapel Brook,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-29,Bank Wood and Hunt's Gill Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
-30,Banks Marsh Embankments,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,49,0
-31,Barkin Bridge Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,47,0
-32,Barley Road Pasture,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-33,Barrow Scout,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-34,Beacon Fell,,3,1,,,,,,,,,,,,1,,,,4,,,,1,,,5,10,204,14
-35,Beckerthwaite Swamp,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
-36,Beeston Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-37,Bellman Farm Marsh,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,15,0
-38,Bellman Park Quarry,,,,,,,,,,,1,,,,,,,,,,,,,,,1,1,47,1
-39,"Belmont Barn Inbye, Belmont",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,21,0
-40,"Belmont Head Flush East, Belmont",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-41,"Belmont Head Flushes West, Belmont",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-42,Belmont Reservoir,,,,,,,,1,,,,,,,3,,,,,,,,1,,,3,5,67,5
-43,Belmount Farm Grassland and Fen,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-44,Big Wood and Wrightington Ponds,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,22,0
-45,Billinge and Yellow Hills,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,27,0
-46,"Billy Brook Valley, Chapeltown",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,9,0
-47,Birch Clough Mire and Halstead Fell,,,,,,,,,,,,,,,,,,,,,,,3,,,1,3,12,3
-48,Birk Bank Mire,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,10,0
-49,"Birkett Fell, Hodder Bank Fell and Mossthwaite Fell",,1,,,,,,,,,,,,,,,,,,,,,,,,1,1,1,1
-50,Bispham Marsh,,,,,,,1,,,,1,,,,1,,,1,,,,,,,,4,4,80,4
-51,Black Hill,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-52,Black Moss Reservoirs,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-53,Blackburn Road Pasture,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-54,Blackpool South Railway Line - Squires Gate Station to Lytham Road Bridge,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-55,Bladder Stone Beck and Closegill Beck Valley Grasslands,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-56,Blanche Meadows and Woodland,,,1,,,,,,,,,,,,,,,1,,,,,,,,2,2,186,2
-57,Blashaw and Blashaw Dam Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,21,0
-58,Blindhurst Wood,,,,,,,,,1,,,,,,,,,,,,,,,,,1,1,2,1
-59,BNFL Springfields Works Ponds,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,17,0
-60,Boggy Wood and Seed Hill Wood,,,,,1,,,,,,,,,,,,,,,2,,,,,,2,3,39,3
-61,Booth's Plantation,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,6,1
-62,Bottom Laithe,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-63,"Bottom Wood, Barkin Gate Wood and Barkin Wood",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,46,0
-64,Braddup Wood South,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-65,"Bradford Fell, Easington Fell and Harrop Fell",,1,,,,,,,,,,,,,,,,,,,,,4,,,2,5,45,9
-66,Bradley's Farm Fields,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,12,0
-67,Bridge Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,20,0
-68,Broad Meadow Wood and Pit Wood,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,1,1
-69,Broadhead Valley,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,40,1
-70,Brock Mill Wood,,,,,,,,,,,,,,1,,,,1,,,2,,,,,3,4,178,4
-71,"Brock Valley East, Walmsley Bridge to Higher Brock Bridge",,1,,,1,1,1,,,,,,,,,,,,,,1,,,,,5,5,92,5
-72,Brockhall Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-73,Brockholes Quarry,4,8,,,,,,,1,,1,,2,3,35,1,,10,2,,,,1,,,11,68,1267,152
-74,Brockholes Wood,,,,,,,,,,,,,,,5,,,,,,,,,,,1,5,28,5
-75,Brocklehurst Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-76,Broken Brows Pastures and Woodland and Madgell Bank,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-77,Broom Brow Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-78,Buckbanks Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-79,Buckshaw Wood and Grassland,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,9,0
-80,Bull Bank Meadow,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-81,Bull Snape Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-82,Burgh Wood,,,,,,,,,,,,,1,,1,,,1,1,2,,,,,,5,6,87,7
-83,Burglars Alley Field,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-84,Burn Moor,,,,,,,,,,,,,,,,,,,,,,1,,,,1,1,14,1
-85,"Burn Moor (Including Master Close, Loftshaw Moss, Great Anne Moss, Little Anne Moss and Red Mire)",,,,,,,1,,,,,,,,,,,,9,,,,1,,,3,11,384,20
-86,Burrow Beck,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
-87,Burscough North West Curve,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-88,Burton Well Limestone Pavements and Woodlands (Including Burton Well Scar and Hagg Wood),1,9,1,,,,2,,,,,,,,13,,,3,,,,,,,,6,29,812,31
-89,Burton Well Scroggs,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-90,Cadshaw Clough,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
-91,Cadshaw Inbye,,,,,,,,,,,,,,,,,,,,,,1,,1,,2,2,60,2
-92,Camm House Fields,,,,,,,,,,,,,,,1,,,,1,,,,,,,2,2,28,2
-93,Camp Fields,,,,,,,,,1,,,,,,,,,,,,,,,,,1,1,61,1
-94,Carleton Cemetery Pond Cluster,1,,,,,,,,,,1,,2,,,,,1,,,,,,,,4,5,108,5
-95,Carnforth Ironworks,,,,,,,,,,,1,,,,16,,,3,1,,,,,,,4,21,168,23
-96,Carr House Green Common,,1,,,,,1,,,,,,,1,8,,,2,2,,,,1,,,7,16,514,16
-97,Carr Lane Meadows,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,1,1
-98,Carr Wood,,,,,1,,,,,,,,,,,,,,,,,,,,,1,1,54,1
-99,Carr Wood and Carr Wood Rushes,,,,,,,,,,,,,,,2,,,1,,,,,,,,2,3,8,3
-100,Castle Clough,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
-101,Castle Clough South and Childers Green,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,15,0
-102,Catlow Valley,1,,,,,,,,,,,,1,,,,,1,,1,,,,,,4,4,39,4
-103,Caton Moor,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,25,0
-104,Catshaw Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
-105,Challan Hall Allotment Limestone Pavements outside SSSI,,1,,,1,,1,,,,,,,,3,,,,,,,,,,,4,6,192,6
-106,Champion Moor and Roadside Verges,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-107,Chapel Lane Fields and Canal,,,,,,,,,,,,,,,4,,,,,,,,,,,1,4,25,8
-108,Charters Moss North,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
-109,Charters Moss South,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-110,Cheshire Lines and Moss Lane Ditches,1,,,,,,,,,,,,,,1,,,,,,,,,,,2,2,27,2
-111,Chipping Moss,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,13,0
-112,Chisnall Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-113,Church Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-114,Cinderbarrow Picnic Site,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,4,1
-115,Cinderbarrow Tarn,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-116,Clancutt Brook (East),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-117,Clark House Farm Pasture,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-118,Claude's Clough - Admergill Water,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
-119,Claughton Moor,,,,,,,,,,,,,,,2,,,1,5,,,,,,,3,8,110,14
-120,Clay 'Ole,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,11,0
-121,Cleveley Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
-122,Clifton Hospital Site,3,,,,,,,,,,,,,,,,,,1,,,,,,,2,4,264,4
-123,Closegill Beck,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,26,1
-124,Clough Bank Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,7,0
-125,Clough Hole Pasture,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-126,Clough Wood (Holden Clough),,,,,,,1,,,,,,,,,,,,,,,,,,,1,1,19,1
-127,Cock Wood and Wheatcroft Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,20,0
-128,Cock's Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-129,Cocker Clough,2,,,,,,,,,,,,,,2,,,,1,,,,,,,3,5,52,5
-130,Cocker Clough Rough,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-131,Cocker Clough Wood,,,,,1,,,,,,,,,,,,,,,,,,,,,1,1,75,1
-132,Cockerham and Winmarleigh Moss Edge,,7,,,,,2,,,,1,,3,,13,,,6,14,,,,2,,,8,48,847,78
-133,Cockshades Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
-134,Cold Park Wood,,,,,,,,,,,,,,,,,,1,1,,,,,,,2,2,143,2
-135,Coldwell Farm Limestone Pavement and Grassland,,,1,,,,,,,,1,,,,,,,,,,,,,,,2,2,9,2
-136,Coldwell Reservoirs,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
-137,Collyholme Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-138,Colne/Skipton Disused Railway,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,11,0
-139,Conder Green Saltmarsh,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,22,0
-140,Cop Lane Cutting,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,15,0
-141,Coppull Hall Wood,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,35,1
-142,Cottam Hall Brick Works,,4,,,,,,,,,,,1,,6,,,1,1,,,1,1,,,7,15,371,17
-143,Cow Ark Brook Wood and Adjoining Grasslands,,3,,,,,2,,,,,,,,1,,,1,6,2,1,,,,,7,16,376,17
-144,Cow Close Wood,1,,,,,,,,,,,,,,,,,,,,,,,,,1,1,4,1
-145,Cowpe Moss and Brandwood Moor,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-146,Crag Wood and Quarry,1,,,,,,,,,,,,,,,,,,,,,,1,,,2,2,27,2
-147,Cragg Lot Bog,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
-148,Cragg Lott Pastures,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-149,Cranberry Moor,,,,,,,,,,,,1,,,,,,,,,,,1,,,2,2,26,3
-150,Cranberry Moss,,,,,,,,,,,,,1,,,,,,,,,,,,,1,1,10,1
-151,Crane Wood,,,,,,,,,,,,,,,,,,,,1,,,,,,1,1,1,1
-152,Crawshaw Hall Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,11,0
-153,Crawshaw Wood (R. Douglas Valley),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,12,0
-154,Crawstone Wood,,1,,,,,,,,,,,,,,,,,,,,,,,,1,1,11,1
-155,Cribden Moor,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-156,Crook O'Lune Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,18,0
-157,Cross Hill Quarry,,2,1,,,,,,,,1,,,1,1,,,1,1,,,,,,,7,8,220,9
-158,"Cross of Greet, Raven's Castle and Catlow Hill",,,,,,,,,,,,,,,1,,,,,,,,2,,,2,3,13,3
-159,Croston Moss,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
-160,Cuerden Farm Ponds,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,9,1
-161,Cuerden Valley Park and River Lostock,,1,1,,,,,,,,,,,,7,,,1,2,,,,1,,1,7,14,552,17
-162,Darlington Sidings and Clancutt Brook,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,21,0
-163,Darwen Golf Course,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-164,Darwen Moors,3,,,,,,,,,,,,,,14,,,1,5,,,,1,,,5,24,153,86
-165,Darwen Valley Parkway,6,1,,,,,,,,,,,,,46,,,6,1,,,,,,,5,60,152,94
-166,Davies Gate Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-167,Dean Clough Reservoir,,,,,,,,,,,,,,,2,,,,,,,,,,,1,2,17,2
-168,Dean Slack Fields,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,5,2
-169,Dean Wood,,,,,,,,,,,,,,,1,,,1,4,1,,,,,,4,7,126,7
-170,Dearden Clough (Plunge Valley),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,14,0
-171,Deep Clough Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-172,Deepdale Wood,,,,,,,,,,,,,,,10,,,,,,,,,,,1,10,17,10
-173,Deer Pond,,,,,,,,,,,,,1,,,,,,,,,,,,,1,1,11,1
-174,Delph Clough,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-175,Delph Pasture,,,,,,,,,,,,,,,5,,,,1,,,,,,,2,6,8,6
-176,Delph Reservoir,,,,,,,,,,,,,,,,,,,1,,,,1,,,2,2,31,5
-177,Denham Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-178,Dicket's Brook Wood,,,,,,,,,,,,,,,4,,,,,,,,,,,1,4,6,4
-179,Dob Dale,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-180,Dock Acres North,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
-181,Docker Moor,,,2,,,,,,,,,,,1,,,,4,13,,,,2,,,5,22,584,28
-182,Doeford Bridge Grasslands,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
-183,"Doeholme Wood, Hinberry Wood and Bond Clough",,,,,,,,,,,,,,,,,,,1,3,,,,,,2,4,71,4
-184,Dog Kennel and Cockshott Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,11,0
-185,Downholland and Associated Brooks,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,16,0
-186,Downholland Moss,1,,,,,,,,,,,,,,3,,,,,,,,,,,2,4,65,4
-187,Drybones and Burgh Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
-188,Duddel Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
-189,Dunsop Fell and Low Fell,,,,,,,,,,,,,,,2,,,,2,,,,1,,1,4,6,52,8
-190,Duxbury Woods,,1,,,,,,,,,,,,,3,,,2,,,,,,,,3,6,78,6
-191,Earnsdale Reservoir and Embankment,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,3,1
-192,Earton Hill Flush,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-193,Eccleshill Old Iron Works,,,,,,,,,,,2,,,,,,,,3,,1,,,,,3,6,72,7
-194,Edgerton Moss and Boardman Close,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-195,Eller Brook and Hoscar Moss Fields,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-196,Ellerbeck Colliery,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,23,1
-197,Elmer's Green Common and Clough,,,,,,,,,,,,,,,2,,,,,,,,,,,1,2,9,2
-198,Euxton Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,31,0
-199,Eyes Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-200,Fairy Glen and Delf House Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
-201,Faithwaite Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-202,Fenton's Cottage Moss,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-203,Fern Isle and Doctors Wood (Danes Wood),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-204,Fernhurst Wood,,1,,,,,,,,,,,,,10,,,2,,,,,,,,3,13,23,18
-205,Fir Trees Brook Pasture,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-206,Fisher's Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-207,Fishers Farm Ponds,,,,,,,,,1,,,,,,,,,,,,,,,,,1,1,35,2
-208,Fishwick Bottoms,,,,,,,,,,,,,,,7,,,,,,,,,,,1,7,45,8
-209,Flash Brook Fields,,,,,,,,,,,,,,,,,,,2,,,,,,,1,2,23,2
-210,Flashers Wood and Long Dingle,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,9,0
-211,Fleetwood Cemetery,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,3,1
-212,Fleetwood Farm Fields,2,1,,,,,,,,1,,,2,,,,1,,,,,,,,,5,7,108,7
-213,Fleetwood Golf Course,1,,,,,,,,,,,,,,,,,,,,,,,,,1,1,15,1
-214,Fleetwood Marsh Industrial Lands,1,,,,,,,,,,2,,4,,4,,,1,,,,,,,,5,12,275,21
-215,"Fleetwood Promenade - Coastal and Dune Grassland,  (Rossall School to Marine Gardens)",1,,,,,,,,,,3,,,,,,,,,,,,,,,2,4,65,6
-216,"Fleetwood Railway Branch Line, Trunnah to Burn Naze",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-217,Ford Lane Bridge Railway Cutting,,,,,,,,,,,,,,,,,,1,,,,,,,,1,1,105,1
-218,"Foss Bank Wood, Tower Holme Wood and Middleton Wood",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,50,0
-219,Foulridge Reservoirs,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,9,1
-220,Fox's Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-221,Foxhill Bank BHS within Foxhill Bank LNR,,,,,,,,,,,,,2,,3,,,,,,1,1,,,,4,7,73,7
-222,Freckleton Naze,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,29,0
-223,Freeman's Pools and Wood and Aldcliffe Marsh Fields,1,3,,,,,,,,1,,,1,1,2,,1,,4,,,,,,,8,14,383,18
-224,Fullegde Swamp,,,,,,,,,,,,,,,4,,,,,,,,,,,1,4,7,4
-225,"Gait Barrows Limestone Pavement, Grassland and Woodland outside the SSSI/NNR",1,6,,,,,3,,,,1,,2,,20,,,5,1,,,,,,,8,39,289,39
-226,Gamble Hole Farm Pasture,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-227,Garstang Road West Field Pond,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-228,Gilford Clough (Trawden Brook),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-229,Gindles Farm Clough,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
-230,"Goit Mire, White Coppice",,,,,,,,,,,,,,,2,,,,,1,,,,,,2,3,15,3
-231,Goodber Common  (Including Summersgill Fell and White Moss),,1,,,,,,1,1,,,,,,1,,1,,3,,,,1,,,7,9,433,11
-232,Gorton and Mill Brook Woods,,,,,,,,,,,,,,,,,,,1,,,,,,1,2,2,118,2
-233,Gragareth,,,1,,,,,1,,,,,,,2,,,,7,,,,3,,,5,14,330,22
-234,"Grain Bank, Cranberry",,,,,,,,,,,,,,,14,,,,,,,,,,,1,14,21,20
-235,Grassland Adjoining Faithwaite Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-236,Grassland South of Robert Hall Moor SSSI,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-237,"Grassland, Hole House Lane",,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,2,1
-238,Great Close Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-239,Great Wood and Mill Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
-240,Greenhalgh Castle Tarn,,,,,,,,,,,,,,,3,,,,,,,,,,,1,3,30,3
-241,"Greenhill Farm Inbye, Belmont",,,,,,,,,,,,,,,2,,,,,,,,1,,,2,3,29,3
-242,Greens Arms Road Ponds,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
-243,Greta Wood and Windy Bank Wood,1,,,,,,,,,,,,,,,,,,,,,,1,,,2,2,7,2
-244,Grey Heights Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
-245,Grimsargh Reservoirs,2,1,,,,,,,,,,,1,,1,,,1,,,,,,,,5,6,115,6
-246,Grimshaw Brook Valley,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
-247,Grizedale Reservoir,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-248,Hagg Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
-249,Haighton Park and Fulwood Park Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
-250,Hall Hill Farm Pond,,,,,,,,,,,,,1,,,,,,,,,,,,,1,1,11,1
-251,Halsall and Plex Mosses,,1,,,,,,,,,,,,,2,,,,,,,,,,,2,3,119,4
-252,Hampsons Flushes and Scrub,,,,,,,,,,,,,,,,,,,2,,,,,,,1,2,133,2
-253,Hamstone Gill Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-254,Harrock Hill,,1,,,,,,,,,,,,,1,,,,,,,,,,,2,2,8,2
-255,Haskayne Cutting,1,1,1,,,,,,,,,,,,2,,,3,,,,,,,,5,8,161,8
-256,"Haslingden Grane, Valley and Reservoirs",,,,,,,,,,,,,,,2,,,,,,,,1,,,2,3,74,8
-257,Haslingden Moor Escarpment,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-258,Haugh Wood,,,,,,,,,,,1,,,,,,,,,,,,,,,1,1,4,1
-259,Haw Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,18,0
-260,Hawthorns Rocks,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-261,Hazelhurst Clough and Turton Golf Course Roughs,,,,,,,,,,,,,,,,,,,2,,,,,,,1,2,116,4
-262,Hazelwood Farm Grasslands,,,,,,,,,,,1,,,,,,,,,,,,,,,1,1,4,1
-263,Heald Brow (Including Fleagarth Wood and Magstone Wood),5,7,2,,,1,1,,,,7,,,,13,,1,7,5,,,,1,,,11,50,779,61
-264,Heald Moor and Deerplay Moor,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-265,Heald Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,82,0
-266,Healey Dell LNR,,,,,,,1,,,,,,,,,,,,,,,,,,,1,1,99,1
-267,Healey Nab,1,,,,,,2,,,,,1,1,,4,,,2,3,,,,1,,,8,15,83,19
-268,Helks Wood Farm Pasture,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
-269,Hell Clough,,,,,,,,,,,,,,,,,,,,1,,,,,,1,1,40,1
-270,Herons Reach Golf Course/Marton Mere Habitat Complex,,,,,,,,,1,,,,,,1,,,,,,,,,,,2,2,49,2
-271,"Hesketh Bank Brickworks, South",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-272,Hesketh Old and New Marsh Fields,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
-273,Heysham Cliffs and Headland,5,1,,,,,,,,,,,,,17,,,5,,,,,,,,4,28,71,28
-274,Heysham Golf Course Reedbed,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-275,Heysham Moss-land Adjoining SSSI,1,,1,,,,1,,,,,,,1,,,,,3,,,,1,,,6,8,375,8
-276,Heysham Nature Reserve,12,4,,,,,2,,,,5,,,1,43,,,8,7,,,,2,,,9,84,1444,157
-277,Hic-bibi Claypit,,1,,,,,,,1,,,,,,7,,,1,1,,,,1,,,6,12,289,13
-278,High Brows Covert,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-279,High Buckbank and Low Buckbank Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
-280,"High Wood, Breast Wood and Fairy Hole Wood",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
-281,Higher Boarsgreave Lodge,,,,,,,,,,,,,,,,,,,,1,,,,,,1,1,28,1
-282,Higher Heysham Knoll,,,,,,,,,,,,,,,6,,,,,,,,,,,1,6,48,6
-283,Higher Old Laund Pastures,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,32,1
-284,Higher Red Lees Pastures,,,,,,2,,,,,,,,,,,,,,,,,,,,1,2,2,2
-285,"Higher Whittaker Inbye, Belmont",,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,26,4
-286,"Hill Top Clough and Grange Brook, Belmont",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
-287,Hill Top Clough Pasture,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,11,1
-288,Hoddlesden Moss,,1,,,,,,,,,,,,,1,,,,,,,,1,,,3,3,31,4
-289,Holcombe Moor,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,18,6
-290,Hole House and Lower House Grasslands,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,24,0
-291,Hole House Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,45,0
-292,"Holker's Gill Wood, Briggs Gill Wood and Fish Pond Wood",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-293,Holland Fold Field,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,9,0
-294,Holland Moss,,,,,,,,,,,,,,,2,,,,1,,,,,,,2,3,36,3
-295,Holland Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-296,Hollins Wood and Dinckley Fields,,,,,,,,,,,,,,,2,,,,,,,,,,,1,2,11,2
-297,Holmeswood Woodlands,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,47,0
-298,Holt Brow Wood and Foxholes Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-299,Horse Close Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,12,0
-300,Horse Coppy Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-301,Hospital Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-302,Houghton Hag,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,13,0
-303,Howick Hall Ponds,,,,,,,,,1,,,,2,,,,,,,,,,,,,2,3,82,5
-304,Howson's New Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-305,Hunger Hill Farm Fields and Ponds,,,,,,,,,,1,,,1,1,,,,,,,,1,,,,4,4,72,5
-306,Hunter's Hill Delf and Hawett Hill Delf,1,2,,,,,,,,,,,1,,7,,,1,1,,,,,,,6,13,221,13
-307,Huntroyde Demesne,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,10,0
-308,Hurst Grange Park,,,,,,,,,,,,,1,,4,,,,,,,,1,,,3,6,98,7
-309,Hurst Well Valley,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,22,0
-310,Hyles Moor,,,,,,,,,,,,,,,5,,,,,,,,,,,1,5,6,5
-311,Hyning Scout Wood and Adjoining Land,1,1,1,,,,,,,,,,1,1,,,,2,6,,,,,,,7,13,839,21
-312,ICI Hillhouse Estuary Banks,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,17,0
-313,ICI Salt Pools,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,19,0
-314,Ings Beck Valley,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,47,0
-315,Ireby Fell,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,47,0
-316,Jack Kay's (Jacks Key),7,2,,,,,,,,,,,,,26,,,2,2,,,,1,,,6,40,125,83
-317,Jackhouse Reservoir,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,174,1
-318,Jackson's Banks Wood and Ramsholme Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-319,Joan Meadow and Gorsyfield Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,10,0
-320,Jumbles Reservoir,,,,,,,,,,,,,,,2,,,1,1,,,,,,,3,4,86,4
-321,Jumbles Wood (Bradshaw Brook),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,21,0
-322,"Kelbrook Moor, Wood and Grassland",,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,16,1
-323,King Edward VII and Queen Mary School Playing Field Margins,,,,,,,,,,,,,,,,,,,2,,,,,,,1,2,15,2
-324,King Syke Meadow,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,6,1
-325,King Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
-326,Kit Bill Wood,,,,,,1,2,,,,,,,,,,,,1,,,,,,,3,4,18,4
-327,Knipe Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-328,"Knot Clough Mire and Moorland, Hasgill Fell",,,,,,,,,,,,,,,,,,,,,,,3,,,1,3,20,5
-329,Knot Hill,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-330,Lambclose Wood and Gutterflat Wood,,,,,,,1,,,,,,,,,,,,,,,,,,,1,1,6,1
-331,Lambert's Meadow,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-332,Lambing Clough Meadow,,,,,,,,,,,1,,,,,,,,,,,,,,,1,1,1,1
-333,Lancaster Canal Whole Length in Lancashire Including Glasson Branch,1,1,,,,,1,,,,2,,1,,3,,,,4,,,,1,,,8,14,441,15
-334,Lancaster Moor Hospital Grassland,,,,,,,,,,,,,,,2,,,,,,,,,,,1,2,12,2
-335,Land at Outlay,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
-336,Laund Wood,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,6,1
-337,Laund Wood and Ollerton Wood,,,,,,,,,1,,,,,,,,,,,,,,1,,,2,2,40,2
-338,Lead Mines Clough andTwitch-Hills Clough,1,,,,,,,,,,,,,,,,,1,1,,,,,,,3,3,40,3
-339,"Leaper's Wood, Bowman Stout Wood and Slack's Wood",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,13,0
-340,Leathercote Wood,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,15,1
-341,Leathercote Wood and Holme Wood,,,,,,,1,,,,,,,,,,,,,,,,,,,1,1,45,1
-342,Leck Beck Valley (North),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,42,0
-343,Leck Fell Heathland Outside Leck Beck Head Catchment Area SSSI,,,,,,,,,,,,,,,,,,,3,,,,,,,1,3,99,4
-344,Lee Quarry,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,35,2
-345,Leece's Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
-346,Leeds/Liverpool Canal (Walton Summit Branch),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,7,0
-347,"Leeds/Liverpool Canal Section, Barrowford Locks to Foulridge Tunnel",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-348,"Leeds/Liverpool Canal Section, Foulridge Wharf to County Boundary",1,,,,,,,,,,,,,,,,,,,,,1,,,,2,2,66,4
-349,"Leeds/Liverpool Canal, Rufford Branch",,,,,,,,,,,,,,,2,,,1,,,,,,,,2,3,19,3
-350,Lever Park,,2,,,,1,,,,,,,,,4,,,1,3,,,,1,,,6,12,199,12
-351,"Levi Well, Grindleton Forest",,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,19,1
-352,Limes Wood and Adjoining Grasslands,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-353,Little Cockshades Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
-354,Little Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,7,0
-355,Lomeshaye Marsh and Green,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
-356,Long Bank Wood,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,21,1
-357,Long Causeway Mire,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,5,1
-358,"Long Close Wood, Calf Close Wood and Cherry Tree Bank Wood",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-359,Long Dales Lane Fields,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-360,Long Knots,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-361,Longridge Fell,1,,,,,,,,,,,,,,6,,,1,9,,,,1,,,5,18,312,28
-362,Longton Brickcroft,,,,,,,,,,,,,,,1,,,,,,,1,,,,2,2,248,2
-363,Lord's Lot Bog and Adjoining Woodland,,1,1,,,,,,,,,,,,8,,,5,6,,,,2,,,6,23,695,34
-364,Loud Mytham Pasture,,,,,,,,,,1,,,,,,,,,,,,,,,,1,1,1,1
-365,Lower Blacko Water,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,9,0
-366,Lower Dean Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-367,Lower Helks Pastures,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,16,0
-368,Lower House Lodges,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-369,Lower House Plantation,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-370,"Lower Red Lees, Buckden Wood and Ox Hey Wood",,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,11,2
-371,Lower Rivington Reservoir,,,,,,1,,,,,,,,,1,,,,1,,,,,,,3,3,71,3
-372,Lundsfield Quarry Central,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-373,Lundsfield Quarry North,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,34,1
-374,Lundsfield Quarry South,,2,,,,,,,,1,,,,1,,,,,1,,,,,,,4,5,80,5
-375,Lytham Foreshore Dunes and Saltmarsh,13,,,,,,,,1,,2,,,,9,,,2,1,,,,,,,6,28,329,35
-376,Lytham Hall Woods,,,,,,,1,,,,,,1,,2,,,,,,,,,,,3,4,73,4
-377,Lytham Moss,,,,,,,,,,,,,1,,1,,,1,,,,,,,,3,3,76,3
-378,Lytham Moss Copses,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,11,0
-379,Mainstones,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
-380,Mammon Wood and Carter Fold Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-381,Manor House Farm Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-382,Marles Wood,1,,,,,,,,,,,,,,1,,,,,,,,,,,2,2,41,2
-383,Marsh Farm Fields,,,,,,,,,,,,,,,,,,,,,,1,,,,1,1,16,1
-384,Martholme Railway,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-385,Martin Mere Mosslands,1,1,,,,,,,,,,,,,3,,,1,1,,,,,,,5,7,242,8
-386,Mason's Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,11,0
-387,Meadow Head Fields and Moss Brook,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-388,Meldham Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-389,Melling Green,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-390,Melling Moor,,,,,,,,,,,,,,,,,,1,1,,,,,,,2,2,43,2
-391,Melling's Wood and Dark Wood,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,3,1
-392,"Mercyfield Wood, Sandiford Wood and Green Rid Wood",,4,,,,,,,,,,,,,,,,,,,,,,,,1,4,11,4
-393,Mere Brow (Leisure Lakes),,1,,,,,,,,,,,1,,,,,,,,,,,,,2,2,46,2
-394,Mere Sands Wood,6,5,1,,,4,1,1,,,1,,1,3,11,1,,3,8,1,1,,1,,,16,49,2309,72
-395,Middleton Former Refinery Site,2,1,1,,,,1,,1,,2,,,2,17,,,8,5,1,,,1,,,12,42,1502,77
-396,Mill Brook Valley,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
-397,Mill Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
-398,"Mireynook, Lambhill Farm, Slaidburn - Bentham Road; Bowland Forest High",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-399,Mitton Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
-400,Moor Gill Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-401,Moor Isles Clough,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,2,1
-402,Moor Lane Roadside Verges,,1,,,,,,,,,,,,,,,,,,,,,,,,1,1,7,1
-403,Moor Piece,1,,,,,,,,,,,,,,,,,,3,,,,,,,2,4,62,4
-404,"Morecambe Wood, Flat Wood and Storrs Brow",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-405,Moyser Wood and Angerham Wood,,1,,,,,3,,,,,,,,,,,,,,,,,,,2,4,20,4
-406,Much Hoole Moss,,,,,,,,,,,,,,,,,,,3,,,,,,,1,3,20,3
-407,Musbury Valley,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-408,"Nanny's Breast Wood, Bannister Hey Wood and Brock Mill",1,4,,,,,6,,,,,,,,5,,,,,1,,,,,,5,17,330,20
-409,Neddy Park Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-410,New House Flushes,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-411,New Ing Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-412,New Laund Hill,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
-413,New Park Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-414,Newton Beck Valley,,1,,,,,1,,,,,,,,3,,,1,,,,,,,,4,6,159,7
-415,"Nicka Wood/ Wisp Wood, (Including Skelbow Foot Wood and Field Foot Wood)",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
-416,Nicky Nook,4,,,,,,1,,,,,,,,15,,,2,2,,,,,,,5,24,181,35
-417,Nightfield Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-418,Nipe Lane,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
-419,Norcross Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-420,Norden Valley,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,7,0
-421,"Nottage Crag, Belt Wood and Adjoining Woodland and Scrub",1,,,,,,,,,,1,,,,6,,,2,1,,,,,1,,6,12,112,16
-422,Nu Farm Grasslands,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-423,Nuck's Wood,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,32,2
-424,Ogden Valley (Raven Shore and Lower Cockham),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-425,"Old Adam's Hill Troughs, Belmont",,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,2,1
-426,"Old Park Plantation, New Marls Wood and Sager Heys Plantation",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
-427,Old Park Wood,,3,,,,3,2,,1,,,,,,1,,,,,,1,,1,,,7,12,82,12
-428,Old Russia Pastures,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,13,0
-429,Old Wennington Mire,,,,,,,,,,,,,,,3,,,,,,,,,,,1,3,18,3
-430,"Ooze Castle Wood, Rock Haugh Clough and Tinkler's Brook",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
-431,Orchard Field,,,2,,,,,,,,,,,,4,,,3,4,1,,,1,,,6,15,796,23
-432,Ormerod and Gin Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-433,Ortner Wood (Sparrow Gill),,,,,,,,,,,,,,,,,,,,,,1,,,,1,1,34,1
-434,"Oswaldtwistle Moor, Haslingden Moor and Thirteen Stone Hill",,,,,,,1,,,,,,,1,1,,,,,,5,,,1,,5,9,81,10
-435,Outflow from Leighton Moss to Morecambe Bay,,,,,,,,,,,,,,,,,2,,,,,,,,,1,2,26,2
-436,"Over Close Wood, Proctor Wood and Fall Coppice Wood",,,1,,,,,,,,,,,,,,,1,1,,,,,,,3,3,134,3
-437,Over Hacking Wood,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,11,1
-438,Over Houses Great Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-439,Overhead Quarry,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,26,0
-440,Owshaw Clough,,,,,,,,,,,,,,,,,,,3,,,,,,,1,3,52,3
-441,Park Farm Brow,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,5,1
-442,Park Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-443,Park Wood - Bottoms Beck,,1,,,,,,,,,,,,,,,,,1,,,,,,,2,2,43,2
-444,Parsonage Reservoir,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-445,"Pasture Barn Inbye, Belmont",,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,4,1
-446,Pat Moss and Whitegate Farm Meadows,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,7,0
-447,Peel Park Heathland,,,,,,,1,,,,,,,,8,,,1,3,,,,,,,4,13,117,14
-448,Pendle Hill,,,,,,,,,,,,,,,1,,,,1,,,,,,,2,2,107,3
-449,Pickup Bank Height,,3,,,,,2,,,,,,,,24,,,3,1,,,,,,,5,33,200,33
-450,Pike Gill Wood (Including Willock Close Wood and High Grasses Wood),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-451,Pilling Moss - Eagland Hill,,,,,,,,,,,,,,1,3,,,,,1,,,,,,3,5,143,5
-452,Pilling Moss - Head Dyke,,,,,,,,,,,,,,,2,,,1,,,,,,,,2,3,121,3
-453,Planes Wood,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,17,1
-454,Plantation Farm Pastures,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,1,1
-455,Plantation Road,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,103,0
-456,Platts Lane Pits,,,,,,,1,,,1,,,2,,,,,,,,,,1,,,4,5,62,7
-457,"Pleasington Field (North), Witton Woods and Tongue Hill",,,,,,,,,,,,,,,16,,,1,,,,,,,,2,17,88,30
-458,Pleasington Playing Fields (South),,,,,,,,,,,,,,,10,,,1,,,,,,,,2,11,22,18
-459,Plock Wood,,2,,,,,,,,,,,,,1,,,,,,,,,,,2,3,121,3
-460,Poorsland's Pasture,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-461,Pope Lane Ponds,,,,,,,1,,,,,,1,,,,,,,,,,,,,2,2,30,2
-462,Post Office Lots,,,,,,,,,,,2,,,,6,,,,,,,,,,,2,8,18,8
-463,"Potts Wood, Artle Dale",,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,18,1
-464,"Powley Wood (Including Beck Gill Wood, Scroggy Wood, Audland Close Wood, Stubb Wood and Tenter Hill Wood)",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
-465,Preston Junction LNR and Adjacent Habitats,,,,,,,,,,,,,,,10,,,1,,,,,,,,2,11,56,21
-466,Priestly Clough and East Lancashire Railway,,,,,,,,,,,,,,,4,,,1,,,,,,,,2,5,19,5
-467,Priory Meadows,,,,,,,,,,,,,,,,,,,,,,1,1,,,2,2,19,2
-468,"Quarry Wood (Including Hoskin's Wood, Mill Wood and Spout Brow Wood)",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-469,Queen's Promenade Coastal Grassland - Blackpool North Shore Boating Pool to Little Bispham,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
-470,Rabbit Lane Meadow,,,,,,,,,,,,,1,,,,,,,,,,,,,1,1,9,1
-471,Raid Deep Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,24,0
-472,Rakes Head,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,13,0
-473,Ram's Close Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
-474,Ramsbotham Wood and Miller Wood,,,,,,,,,,,,,1,,,,,,,,,,,,,1,1,9,1
-475,Rawcliffe Moss,2,1,,,,,1,,,1,,,1,1,5,,,,,,,,,,,7,12,250,16
-476,Reaps Moss,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,1,1
-477,Red Moss,,,,,,,,,,,,,,,2,,,,,,,,,,,1,2,23,2
-478,Rimington Moor,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
-479,River Conder Valley,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,12,0
-480,River Darwen Field,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,1,1
-481,River Don - Brun Valley,,,,,,,,,,,,,,,10,,,2,4,,,,1,,,4,17,233,19
-482,River Douglas Estuary,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,14,0
-483,River Greta,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-484,River Hindburn,,,,,,,,,,,,,,,,,,2,,,,,,1,,2,3,81,3
-485,River Hodder From Confluence with River Ribble Upstream to Cross of Greet Bridge/ Bowland Fells SSSI Boundary,,,,,,,,,,,,,,,,,,,,,,1,,1,,2,2,70,3
-486,River Lune,4,6,,,1,,2,,,,,,4,2,23,1,1,7,4,2,3,,1,3,,15,64,1098,85
-487,"River Ribble from London Road Bridge Preston, in West, to County Boundary, in East",,2,,,,,1,,,,,,,,6,,,,1,,1,1,,,,6,12,237,14
-488,"River Ribble, Lower Tidal Section",,,,,,,,,,,1,,,,,,,1,,,,,,,,2,2,172,2
-489,"River Ribble, Upper Tidal Section",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,20,0
-490,River Roeburn,,,,,,,,,,,,,,,1,,,,,2,,,,,,2,3,26,3
-491,River Wyre - Upper Tidal Section,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,5,2
-492,Robins Lane Pond Cluster,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-493,Roddlesworth Valley,,1,,,,,,,,,,,,,12,,,2,4,3,,,2,1,,7,25,243,50
-494,Roeburndale Grasslands,1,,,,,,,,,,,,,,,,,1,2,,,,,,,3,4,203,4
-495,Roper Wood and New Plantation,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
-496,Rossall Lane Wood and Pasture,,2,,,,,,,,,,,,,,,1,,,,,,,,,2,3,13,3
-497,Rossall School Fields - Ditches and Bankings,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-498,Rough Park and College Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
-499,"Roundwood Swamp, Meadows and Scrub",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-500,Rowton Brook Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-501,Royal Lytham St. Annes Golf Course,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,65,0
-502,Ruff Wood,,,,,,,,,,,1,,,,,,,,1,,,,,,,2,2,40,2
-503,Rufford Park (New),,1,,,,,,,,,,,,,1,,,,,,,,,,,2,2,9,2
-504,Rufford Railway Hollows,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,16,0
-505,Rushy Hill,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-506,Sagar's Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,36,0
-507,"Salisbury Garden, Woodside Drive",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-508,Salthill Quarry,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,13,0
-509,Sandy Brook,,,,,,,,,,,,,,,,,,1,,,,,,,,1,1,11,1
-510,Savick Bridge,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,15,0
-511,Scarisbrick Hall Woods and Dam Wood,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,47,1
-512,Seed Park,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,28,0
-513,Shaw Brook and Mill Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
-514,"Shaw, Altcar and Ruin Woods",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
-515,Shaw's Clough and Shaw's Wood,,,,,,,,,,,,,,,,,,,,2,,,,,,1,2,30,2
-516,Shay Wood and Lent Bank Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-517,Sheddon Clough,,,,,,,,,,,,,,,6,,,,1,,,,,,,2,7,35,8
-518,"Shoefoot Wood, Park House Wood and Parks Wood",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,20,0
-519,Silverdale Coastal Cliffs and 'The Lots',,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,7,1
-520,Silverdale Golf Course,1,10,1,,,,,,,,1,,1,1,13,,,9,3,,,,,,,9,40,652,43
-521,Silverdale Golf Course East,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-522,Silverdale Moss,,3,3,,,,,,,,1,,,1,1,,,4,1,,,,,,,7,14,676,18
-523,Simms Clough,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,12,0
-524,Skippool Marsh and Thornton Bank,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
-525,Skirden Beck South,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,33,0
-526,Slate Brook Field (Valentine's),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,9,0
-527,Snab Beck Wood and Crow Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-528,Snab Pasture,1,,,,,,,,,,,,,,,,,,,,,,,,,1,1,10,1
-529,Spen Wood,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,5,1
-530,Spring Wood,1,1,1,,,,1,,,,,,,,1,,,1,1,1,,,,,,8,8,285,8
-531,Springs Wood,,,,,,,1,,,,,,,,,,,,1,1,1,,,,,4,4,74,4
-532,"St Saviour's Churchyard, Aughton",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,29,0
-533,St. Anne's Old Links Golf Course and Blackpool South Railway Line,1,,,,,,,,,,,,,,,,,,1,,,,,,,2,2,43,2
-534,St. Peter's Churchyard,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
-535,Stanley's Firs,,,,,,,,,,,,,,,2,,,,,,,,,,,1,2,4,2
-536,Stanworth Valley Wood - West,,1,,,,,,,,,,,,,,,,,,,,,,,,1,1,28,1
-537,"Stanworth Valley Woods - East  (Stockclough, Heald and Hole Bottom Woods)",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-538,Stanworth Woods and Reservoir (Star Paper Mill Woods),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-539,Starrick's Pastures,1,,,,,,,,,,,,,,,,,,,,,,,,,1,1,18,2
-540,Steamtown,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,2,1
-541,"Stephen Park, Gisburn Forest",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
-542,Stewart's Wood Pond,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,20,0
-543,Stocks Reservoir,1,,,,,,,,,,,,,,1,,,,,,,,1,,,3,3,49,3
-544,Stronstrey Bank,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,11,1
-545,"Stubbins Wood (Including Bull Gill Wood, High Holme Wood, Tenter Hill Wood, Far Plain Wood, Bent Close Wood and Long Field Wood",,,,,,,,,,,1,,,,,,,,,,,,,,,1,1,2,1
-546,Sugar Loaf,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-547,Sullom Wood and Curwen Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,15,0
-548,Sunnyhurst Fields,,,,,,,,,,,,,,,4,,,,,,,,1,,,2,5,20,9
-549,Sunnyhurst Wood,,,,,,,,,1,,,,,,5,,,1,,2,,,,,,4,9,85,13
-550,Swaintley Hill Fields,,,,,,,,,1,,,,,,2,,,,,,,,,,,2,3,53,3
-551,Swans Wood (Including Far Close Wood),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
-552,Swanside Beck and Smithies Brook Valley,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,11,0
-553,Swantley,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-554,Swinden Bridge Valley,,,,,,,,,,,,,,,,,,,,3,,,,,,1,3,32,3
-555,Syd Brook Valley,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,10,0
-556,Tan House Valley,,,,,,,,,,,,,,,3,,,,,,,,,,,1,3,34,3
-557,Tawd Valley Park,1,1,,,,,,,,,1,,,,5,,,2,1,,,,,,,6,11,123,13
-558,Tawd Valley Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,23,0
-559,Temmera Wood,1,,,,,,,,,,,,,,,,,,,,,,,,,1,1,25,1
-560,Tennis Court Pond,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,57,0
-561,The Bog Field,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-562,The Goit,,,,,,,,,,,,,,,1,,,,,,,,1,,,2,2,46,2
-563,The Rough,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-564,The Stables Bank,,,,,,,,,,,,,,,,,,1,1,,,,,,,2,2,56,2
-565,Thornybank Clough,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,3,1
-566,Thrang Coppice,,1,,,,,1,,,,1,,,,7,,,1,2,,,,,,,6,13,66,13
-567,Thrang End and Creep-a-Crawl Woods,,,,,,,,,1,,,,,,,,,,,,,,,,,1,1,68,1
-568,Thrang Fields,,,,,,,,,,,,,,,2,,,,,,,,,,,1,2,12,2
-569,Three Nooked Shaw Clough,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-570,Throslock Wood,,,,,,,,,,,,,,,7,,,,,,,,,,,1,7,51,8
-571,Throstle Nest Wood (Caw Brook),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-572,Thrush Gill Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,12,0
-573,Thursden Valley,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,12,0
-574,Tinsley's Lane Moss,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,33,1
-575,Top Hebor and Farther Laithe Grasslands,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-576,Trowbarrow Pasture,,,,,,,,,,,1,,,,,,,,,,,,,,,1,1,6,1
-577,Trowbarrow Quarry and The Trough Plantation,8,5,1,,,,3,,,,5,,,1,27,,,6,4,,,,1,,,10,61,544,90
-578,Troy Quarry,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,17,1
-579,Tunstall Church and Churchyard,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,7,0
-580,"Turnholes Flushes and Grassland, Wycoller",,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,1,1
-581,Turton and Longworth Moors,,,,,,,,,,,,,,,2,,,,,,,,2,,,2,4,35,4
-582,Turton Heights,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,22,1
-583,Twiston Beck Valley,,,,,,,,,,,,,,,,,,,,3,,,,,,1,3,12,3
-584,Ulnes Walton,,,,,,,,,,,,,,,2,,,,,,,,,,,1,2,166,2
-585,Upper Hindburn Valley - Grassland and Woodland Between Stairend Bridge and Botton Bridge,,,,,,,,,,,,,,,,,,1,,,,,1,,,2,2,111,2
-586,Upper Longworth Clough,,,,,,,,,,,,,,,,,,2,,2,,,,,1,3,5,131,5
-587,Upper Rivington Reservoir,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,29,0
-588,Valley of the River Dunsop,1,,,,,,,,,,,,,,1,,,,,,,,1,,,3,3,25,3
-589,Waddington Fell and Browsholme Moor,,,,,,,,,,,,,,,2,,,,,,,,2,,,2,4,42,4
-590,"Walletts Wood, Copper Works Wood and Big Wood",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,54,0
-591,Walmden Clough,,,,,,,,,,,,,,,,,,,,3,,,,,,1,3,24,3
-592,Warton Brows,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
-593,Warton Crag North of Occupation Road (Including Grisedale Wood and Stoney Wood),,,1,,,,2,,,,1,,,,,,,3,,,,,,,,4,7,248,7
-594,Warton Crag Quarry and Cliffs,,2,,,,,1,,,,2,,,,17,,,8,2,,,,,,,6,32,628,45
-595,Warton Crag South of Occupation Road,1,1,1,,,,,,,,,,,1,4,,,4,2,,,,,,,7,14,771,23
-596,Wash Dub Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,10,0
-597,Waterside and Pickup Bank Valley,,,,,,,,,,,,,,,4,,,,,,,,,,,1,4,81,7
-598,Wayoh Reservoir,,,,,,,,,,,,,,,2,,,,,,,,,,,1,2,98,3
-599,Well Beck Wood (Including Helks Home Wood and Middlefield Wood),,,,,,,,,,,,,,,,,,1,2,,,,,,,2,3,443,6
-600,Wesham Marsh,,,,,,,,,,,,,,,4,,,,1,,,,,,,2,5,67,6
-601,West Clough Wood,,,,,,,,,,,,,,,,,,,,2,,,,,,1,2,19,2
-602,West Hall Park (Big Wood),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-603,Westby Clay Pit,,,,,,,,,,,,,,1,,,,,,,,,1,,,2,2,22,2
-604,Westheads Clough,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-605,Whave's Brook Fields,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
-606,Wheelton Plantation,,,1,,,,,,,,,,,,,,,1,2,1,,,1,,,5,6,186,7
-607,Whinney Bank and Feniscowles Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
-608,Whitaker Clough,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-609,White Coppice Cricket Field,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-610,White Moor and Weets Hill,,,,,,,,,,,,,,,1,,,,,,,,1,,,2,2,16,2
-611,White Moss,,5,,,,2,,,,,,,,,2,,,1,1,,,,,,,5,11,205,12
-612,Whittingham Mires and Ponds,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,32,1
-613,Whittlestone Head Clough,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,31,1
-614,Wild Bottom's Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
-615,Wild Carr Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
-616,Winder Wood and Hill Field Pastures,,,,,,,,,,,1,,,,,,,1,2,,,,,,,3,4,97,4
-617,Winderkeer Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,76,0
-618,Windmill Fields,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,20,1
-619,Winsnape Wood and Snape Rake Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,18,0
-620,"Winter Hill, Rivington Moor and Daddy Meadows",,,,,,,,1,,,,,,,7,,,3,4,,,,1,,,5,16,178,22
-621,Withnell and Wheelton Moors and White Coppice,,1,1,,,,,,,,,,,,4,,,2,10,1,,,3,,,7,22,465,43
-622,Withnell Fold LNR,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,29,0
-623,Withray Farm Pastures,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-624,Wood Lane Pasture,,,,,,,,,,,,,,,8,,,,,,,,,,,1,8,13,8
-625,Wood Top Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-626,Woodfold and Jeffery Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,9,0
-627,Woodhouse Farm Swamp and adjacent ponds,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,24,0
-628,Woodsyke Plantation,,,,,,,,,,,,,,,1,,,1,,,,,,,,2,2,3,2
-629,"Woodtop, Dewhurst and Gill Barn Woods",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-630,"Woodwell (Including Bottoms Wood, Scout Wood, Pointer Wood and Long Wood)",,,,,,,,,,,,,,,4,,,,,,,,,,,1,4,154,4
-631,Worden Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-632,"Worsaw Hill, Warren Hill, Crow Hill and The Ridge",,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,82,2
-633,Wray Wood Moor,1,,,,,,,,,,,,,,,,,,1,,,,,,,2,2,48,2
-634,Wycoller Beck,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,10,0
-635,Wycoller Pastures,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
-636,Wyre Valley Gravel Pits,,1,,,,,,,,,,,,,1,,,,,,,,,,,2,2,111,2
-637,"Yarnsdale, Cadshaw",1,1,,,,1,,,,,,,,,3,,,,1,,,,,,,5,7,31,7
-638,Yarrow Bank,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-639,"Yarrow Head Valley, Sam Pasture and Flushes",1,,,,,,,,,,,,,,,,,,1,,,,,,,2,2,18,2
-640,Yarrow Valley (Pincock),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
-641,Yarrow Valley Park,,3,,,,,1,,,,,,,,7,,,1,,,,,,,,4,12,197,13
+2,Abbey Lane Brick Pits,,,,,,,,,,,,,1,,,,,,,,,,,,,1,1,44,1
+3,"Abbey Village (Red Lee) Reservoir, Abbey Village Wood and Red Lee Wood",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
+4,Abbeystead Reservoir,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,25,0
+5,Abyssinia,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
+6,"Ackhurst, Great, Judeland, Damhead and Dog Trap Woods",,,,,,,,,,,,,,,1,,,,1,,,,,,,2,2,128,2
+7,Alcocks Farm Grasslands,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,7,0
+8,Alder Bottom Field,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+9,Alder Clough Flushes,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+10,Alston Reservoirs and Wetland,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,38,1
+11,Alston Wood,,1,,,,,1,,,,,,,,,,,,,,,,,,,2,2,8,2
+12,Altcar Withins,1,,1,,,,2,,,,,,,1,7,,,,2,,,,,,,6,14,239,17
+13,Alum House Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+14,"Anglezarke Moor, Horden and Bromiley Pastures",1,,1,,,,,,,,,,,,7,,,1,5,,,,2,,,6,17,253,73
+15,Anglezarke Quarries and Woodlands,,,,,,,,,,,,,,,2,,,1,1,,,,,,,3,4,30,4
+16,Anglezarke Reservoir,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,16,1
+17,"Applehouse Wood, Walks Wood, Cole Wood and Sidebank Wood",,1,,,,,,,,,,,,,,,,1,,1,,,,,,3,3,162,3
+18,Arley Reservoir and Woodlands,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
+19,"Artle Dale West of SSSI (Including Crymes Wood, Millwood and Sink Shaft Wood)",1,11,,,2,,4,,,,,,,,3,,,2,1,,1,,,,,8,25,447,31
+20,Ashworth Valley and Deeply Vale,,,,,,,,,,,,1,1,,,,,,1,,,,3,,,4,6,178,11
+21,Aushaw Moss,,,,,,,,,,,,,,,1,,,,,,,,1,,,2,2,80,20
+22,"Azers Wood (Including Wilson Wood, Melling Wood and Mallow Gill)",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,21,0
+23,Back Wood,,,,,,,,,,,,,,,4,,,,,,,,,,,1,4,25,4
+24,"Back Wood (Including Middle Wood, Gill Wood and Horse Wood)",,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,3,1
+25,"Backsbottom Quarry, Middlewood Centre",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
+26,Bailey Hall Wood and Merrick's Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+27,Baines Cragg,,,1,,,,,,,,,,,,4,,,2,2,,,,,,,4,9,76,9
+28,Bainsbeck Marsh,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,7,0
+29,Bank Lane Woods and Chapel Brook,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+30,Bank Wood and Hunt's Gill Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
+31,Banks Marsh Embankments,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,50,0
+32,Barkin Bridge Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,47,0
+33,Barley Road Pasture,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+34,Barrow Scout,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+35,Bartle Wetland,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+36,Beacon Fell,,3,1,,,,,,,,,,,,2,,,,4,,,,1,,,5,11,232,15
+37,Beckerthwaite Swamp,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
+38,Beeston Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+39,Bellman Farm Marsh,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,15,0
+40,Bellman Park Quarry,,,,,,,,,,,1,,,,,,,,,,,,,,,1,1,47,1
+41,"Belmont Barn Inbye, Belmont",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,23,0
+42,"Belmont Head Flush East, Belmont",,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,4,1
+43,"Belmont Head Flushes West, Belmont",,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,12,6
+44,Belmont Reservoir,,,,,,,,,,,,,,,3,,,,,,,,1,,,2,4,38,4
+45,Belmount Farm Grassland and Fen,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+46,Bickerstaffe Moss,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+47,Big Wood and Wrightington Ponds,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+48,Billinge and Yellow Hills,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,27,0
+49,"Billy Brook Valley, Chapeltown",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
+50,Birch Clough Mire and Halstead Fell,,,,,,,,,,,,,,,,,,,,,,,3,,,1,3,7,3
+51,Birk Bank Mire,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,10,0
+52,Bispham Marsh,,,,,,,1,,,,1,,,,1,,,1,,,,,,,,4,4,87,4
+53,Black Hill,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+54,Black Moss Reservoirs,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+55,Blackburn Road Pasture,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+56,Blackpool South Railway Line - Squires Gate Station to Lytham Road Bridge,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+57,Bladder Stone Beck and Closegill Beck Valley Grasslands,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+58,Blanche Meadows and Woodland,,,1,,,,,,,,,,,,,,,1,,,,,,,,2,2,186,2
+59,Blashaw and Blashaw Dam Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,28,0
+60,BNFL Springfields Works Ponds,,7,,,,,,,,,,,2,,6,,,4,,,,,,,,4,19,236,19
+61,Boggy Wood and Seed Hill Wood,,,,,1,,,,,,,,,,,,,,,2,,,,,,2,3,40,3
+62,Booth's Plantation,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+63,Bottom Laithe,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+64,"Bottom Wood, Barkin Gate Wood and Barkin Wood",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,46,0
+65,Boy Bank,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+66,Braddup Wood North,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+67,"Bradford Fell, Easington Fell and Harrop Fell",,1,,,,,,,,,,,,,,,,,,,,,5,,,2,6,45,10
+68,Bradley's Farm Fields,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,11,0
+69,Brickcroft Lane Meadow,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+70,Bridge Wood,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,47,1
+71,Brigbank and Horse Holme Woods,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,3,1
+72,Broadhead Valley,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,44,1
+73,Brock Mill Wood,,,,,,,,,,,,,,1,,,,1,,,2,,,,,3,4,180,4
+74,"Brock Valley East, Walmsley Bridge to Higher Brock Bridge",,1,,,1,1,1,,,,,,,,1,,,,,,1,,,,,6,6,94,6
+75,Brockhall Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+76,Brockholes Quarry,6,10,,,,,,,1,,1,,2,3,39,1,,14,3,,,1,1,,,12,82,1841,237
+77,Brockholes Wood,,,,,,,,,,,,,,,5,,,,,,,,,,,1,5,26,5
+78,Brocklehurst Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+79,Broken Brows Pastures and Woodland and Madgell Bank,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+80,Broom Brow Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+81,Buckbanks Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+82,Buckshaw Wood and Grassland,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,10,0
+83,Bull Snape Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+84,Burgh Wood,,,,,,,,,,,,,1,,1,,,1,1,2,,,,,,5,6,88,7
+85,Burglars Alley Field,,,,,,,,,,,,,,,2,,,,,,,,,,,1,2,5,2
+86,"Burn Moor (Including Master Close, Loftshaw Moss, Great Anne Moss, Little Anne Moss and Red Mire)",,,,,,,,1,,,,,,,,,,,9,,,,1,,,3,11,413,20
+87,Burrow Beck,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,7,0
+88,Burscough North West Curve,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+89,Burton Well Limestone Pavements and Woodlands (Including Burton Well Scar and Hagg Wood),1,9,1,,,,2,,,,1,,,1,16,,,4,1,,,,,,,9,36,920,42
+90,Burton Well Scroggs,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+91,Cadshaw Clough,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,17,1
+92,Cadshaw Inbye,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
+93,Camm House Fields,,,,,,,,,,,,,,,,,,,1,,,1,1,,,3,3,152,4
+94,Camp Fields,,,,,,,,,1,,,,2,,,,,,,,,,,,,2,3,136,4
+95,Carleton Cemetery Pond Cluster,1,,,,,,,,,1,1,,3,,,,,1,,,,1,,,,6,8,285,11
+96,Carnforth Ironworks,1,,,,,,,,,,1,,,,16,,,4,1,,,,,,,5,23,186,25
+97,Carr House Green Common,,1,,,,,1,,,,,,,1,7,,,2,1,,,,1,,,7,14,551,14
+98,Carr Lane Meadows,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,2,1
+99,Carr Wood,,,,,1,,,,,,,,,,,,,,,,,,,,,1,1,54,1
+100,Carr Wood and Carr Wood Rushes,,,,,,,,,,,,,,,2,,,,,,,,,,,1,2,5,2
+101,Castle Clough,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
+102,Castle Clough South and Childers Green,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,20,0
+103,Catlow Valley,1,,,,,,,,,,,,1,,1,,,1,,1,,,,,,5,5,40,5
+104,Caton Moor,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,24,0
+105,Catshaw Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+106,Challan Hall Allotment Limestone Pavements outside SSSI,,2,,,1,,1,,,,,,,,3,,,,,,,,,,,4,7,195,7
+107,Champion Moor and Roadside Verges,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+108,Chapel Lane Fields and Canal,,,,,,,,,,,,,,,11,,,,,,,,,,,1,11,47,20
+109,Charters Moss North,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,12,1
+110,Charters Moss South,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+111,Cheshire Lines and Moss Lane Ditches,1,,,,,,,,,,,,,,4,,,,,,,,,,,2,5,33,6
+112,Chew Bank Wood,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,2,1
+113,Chipping Moss,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,12,0
+114,Church Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+115,Cinderbarrow Picnic Site,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,4,1
+116,Cinderbarrow Tarn,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+117,Clancutt Brook (East),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+118,Clark House Farm Pasture,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+119,Claude's Clough - Admergill Water,,,,,,,1,,,,,,,,2,,,,,,,,,,,2,3,36,3
+120,Claughton Moor,,,,,,,,,,,,,,,1,,,1,5,,,,,,,3,7,111,13
+121,Clay 'Ole,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,12,0
+122,Cleveley Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,7,0
+123,Clifton Hospital Site,3,,,,,,,,,,,,,,,,,,1,,,,,,,2,4,267,4
+124,Closegill Beck,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,24,1
+125,Clough Bank Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,7,0
+126,Clough Hole Pasture,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+127,Clough Wood (Holden Clough),,,,,,,1,,,,,,,,,,,,,,,,,,,1,1,19,1
+128,Cock Wood and Wheatcroft Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,20,0
+129,Cock's Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+130,Cocker Clough,2,,,,,,,,,,,,,,6,,,1,1,,,,,,,4,10,64,12
+131,Cocker Clough Rough,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+132,Cocker Clough Wood,,,,,1,,,,,,,,,,,,,,,,,,,,,1,1,75,1
+133,Cockerham and Winmarleigh Moss Edge,1,2,,,,3,2,,,,1,,3,,2,,,5,15,,,,2,,,10,36,776,78
+134,Cockshades Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
+135,Cold Park Wood,,,,,,,,,,,,,,,,,,1,1,,,,,,,2,2,143,2
+136,Coldwell Farm Limestone Pavement and Grassland,,,1,,,,,,,,1,,,,,,,,,,,,,,,2,2,9,2
+137,Coldwell Reservoirs,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,10,1
+138,Collyholme Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+139,Colne Water Pastures,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+140,Colne/Skipton Disused Railway,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,12,0
+141,Conder Green Saltmarsh,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,22,0
+142,Conyries Pasture,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
+143,Cop Lane Cutting,,,,,,,,,1,,,,,,,,,,,,,,1,,1,3,3,50,3
+144,Copped Hill Pasture,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+145,Coppull Hall Wood,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,35,1
+146,Cottam Hall Brick Works,1,5,,,,,1,,,,,,1,,8,,,1,1,,,,1,,,8,19,541,29
+147,Cow Ark Brook Wood and Adjoining Grasslands,,3,,,,,2,,,,,,,,1,,,1,6,2,1,,1,,,8,17,394,18
+148,Cow Close Wood,1,,,,,,,,,,,,,,,,,,,,,,,,,1,1,6,1
+149,Cowpe Moss and Brandwood Moor,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,2,1
+150,Crag Wood and Quarry,1,,,,,,,,,,,,,,,,,,,,,,,,,1,1,24,1
+151,Cragg Lot Bog,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
+152,Cragg Lott Pastures,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+153,Cranberry Moor,,,,,,,,,,,,1,,,1,,,,,,,,1,,,3,3,43,6
+154,Cranberry Moss,,,,,,,,,,,,,1,,1,,,,,,,,,,,2,2,29,2
+155,Crane Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+156,Crawshaw Hall Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,10,0
+157,Crawshaw Wood (R. Douglas Valley),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,14,0
+158,Crawstone Wood,,1,,,,,,,,,,,,,,,,,,,,,,,,1,1,12,1
+159,Cribden Moor,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+160,Cronshaw Chair,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+161,Crook O'Lune Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,20,0
+162,Crookfield Road Mire,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+163,Cross Hill Quarry,,2,1,,,,,,,,1,,,1,3,,,1,1,,,,,,,7,10,252,12
+164,"Cross of Greet, Raven's Castle and Catlow Hill",,,,,,,,,,,,,,,1,,,,,,,,2,,,2,3,13,3
+165,Croston Moss,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
+166,Cuerden Farm Ponds,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+167,Cuerden Valley Park and River Lostock,,1,1,,,,,,,,,,1,,11,,,2,2,,,,1,,1,8,20,652,28
+168,Darlington Sidings and Clancutt Brook,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,22,0
+169,Darwen Moors,3,,,,,,,,,,,,,,14,,,1,8,,,,1,,,5,27,325,144
+170,Darwen Valley Parkway,6,1,,,,,,,,,,,,,46,,,6,1,,,,,,,5,60,153,95
+171,Davies Gate Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+172,Dean Clough Reservoir,,,,,,,,,,,,,,,3,,,,,,,,,,,1,3,47,5
+173,Dean Head Clough,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,5,1
+174,Dean Wood,,,,,,,,,,,,,,,,,,1,3,1,,,,,,3,5,121,5
+175,Dean Wood and Higher Dean Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+176,Dearden Clough (Plunge Valley),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,15,0
+177,Deep Clough Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+178,Deepdale Wood,,,,,,,,,,,,,,,10,,,,,,,,,,,1,10,17,10
+179,Deer Pond,,,,,,,,,,,,,2,,,,,,,,,,,,,1,2,39,2
+180,Delph Clough,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,7,0
+181,Delph Pasture,,,,,,,,,,,,,,,5,,,,1,,,,,,,2,6,8,6
+182,Delph Reservoir,,,,,,,,,,,,,,,,,,,1,,,,1,,,2,2,36,5
+183,Denham Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+184,Dob Dale,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+185,Dock Acres North,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
+186,Docker Moor,,,2,,,,,,,,,,,1,,,,4,13,,,,2,,,5,22,584,28
+187,Doeford Bridge Grasslands,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
+188,"Doeholme Wood, Hinberry Wood and Bond Clough",,,,,,,,,1,,,,,,,,,,1,3,,,,1,,4,6,74,6
+189,Dog Kennel and Cockshott Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,12,0
+190,Downholland and Associated Brooks,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,17,0
+191,Downholland Moss,1,,,,,,,,,,,,,,6,,,,,,,,,,,2,7,70,7
+192,Drakehouse Wood,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,1,1
+193,Drybones and Burgh Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
+194,Duddel Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
+195,Dugdale Syke Pastures,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,1,1
+196,Dunsop Fell and Low Fell,,,,,,,,,,,,,,,,,,,1,,,,1,,,2,2,8,4
+197,Duxbury Woods,,1,,,,,,,,,,,,,3,,,2,,,,,,,,3,6,92,6
+198,Earnsdale Reservoir and Embankment,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,9,1
+199,Earton Hill Flush,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+200,Eccleshill Old Iron Works,,,,,,,,,,,2,,,,,,,,3,,1,,,,,3,6,73,7
+201,Edgerton Moss and Boardman Close,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,13,3
+202,Eller Brook and Hoscar Moss Fields,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+203,Ellerbeck Colliery,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,26,1
+204,Elmer's Green Common and Clough,1,,,,,,,,,,,,,,12,,,1,,,,,,,,3,14,36,18
+205,Euxton Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,31,0
+206,Eyes Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+207,Fairy Glen and Delf House Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
+208,Faithwaite Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+209,Far Mealbank Pasture,,,,,,,,,,,1,,,,,,,,1,,,,,,,2,2,3,3
+210,Fenton's Cottage Moss,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+211,Fern Isle and Doctors Wood (Danes Wood),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+212,Fernhurst Wood,,1,,,,,,,,,,,,,11,,,2,,,,,,,,3,14,25,19
+213,Fir Trees Brook Pasture,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+214,Fishers Farm Ponds,,,,,,,,,1,,,,1,,,,,,,,,,,,,2,2,86,3
+215,Fishwick Bottoms,,,,,,,,,,,,,,,7,,,,,,,,,,,1,7,50,8
+216,Flash Brook Fields,,,,,,,,,,,,,,,,,,,2,,,,,,,1,2,22,2
+217,Flashers Wood and Long Dingle,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
+218,Fleetwood Cemetery,1,,,,,,,,,,,,,,2,,,1,,,,,,,,3,4,12,7
+219,Fleetwood Farm Fields,,,,,,,,,1,1,,,3,,,,,,,,,1,,,,4,6,117,6
+220,Fleetwood Golf Course,1,,,,,,,,,,,,,,1,,,,,,,,,,,2,2,30,4
+221,Fleetwood Marsh Industrial Lands,2,1,,,,,,,,,2,,6,,5,,1,2,,,,,,,,7,19,405,33
+222,"Fleetwood Promenade - Coastal and Dune Grassland,  (Rossall School to Marine Gardens)",2,,,,,,,,,,3,,,,4,,,,,,,,,,,3,9,101,12
+223,"Fleetwood Railway Branch Line, Trunnah to Burn Naze",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+224,Ford Lane Bridge Railway Cutting,,,,,,,,,,,,,,,,,,1,,,,,,,,1,1,104,1
+225,"Foss Bank Wood, Tower Holme Wood and Middleton Wood",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,50,0
+226,Foulridge Reservoirs,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,14,1
+227,Four Acre Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+228,Fox's Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+229,Foxhill Bank BHS within Foxhill Bank LNR,,,,,,,,,,,,,2,,3,,,,,,1,1,,,,4,7,74,7
+230,Freckleton Naze,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,31,0
+231,Freeman's Pools and Wood and Aldcliffe Marsh Fields,,2,,,,,,,,1,,,2,1,2,,1,,4,,,,,,,7,13,364,19
+232,"Front Meadow and Bull Coppy Meadow, Dean Slack",,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,1,1
+233,Fullegde Swamp,,,,,,,,,,,,,,,4,,,,,,,,,,,1,4,9,4
+234,"Gait Barrows Limestone Pavement, Grassland and Woodland outside the SSSI/NNR",,1,,,,,1,,,,1,,,,,,,1,,,,,,,,4,4,94,4
+235,Gamble Hole Farm Pasture,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+236,Garstang Road West Field Pond,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+237,Gilford Clough (Trawden Brook),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+238,Gindles Farm Clough,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,41,0
+239,"Goit Mire, White Coppice",,,,,,,,,,,,,,,2,,,,,1,,,,,,2,3,16,3
+240,Goodber Common  (Including Summersgill Fell and White Moss),,,,,,,,1,,,,,,,,,,,4,,,,,,,2,5,277,5
+241,Gorton and Mill Brook Woods,,,,,,,,,,,,,,,,,,,1,,,,,,1,2,2,119,2
+242,Gragareth,,,1,,,,,1,,,,,,,,,,,8,,,,3,,,4,13,302,17
+243,"Grain Bank, Cranberry",1,,,,,,,,,,,,,,14,,,,,,,,,,,2,15,24,22
+244,Grassland Adjoining Faithwaite Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+245,Grassland South of Robert Hall Moor SSSI,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+246,"Grassland, Hole House Lane",,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,4,1
+247,Great Close Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+248,Great Wood and Mill Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
+249,Green Alley Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+250,Greenhalgh Castle Tarn,,,,,,,,,,,,,,,3,,,,,,,,,,,1,3,30,3
+251,"Greenhill Farm Inbye, Belmont",,,,,,,,,,,,,,,2,,,,,,,,1,,,2,3,33,4
+252,Greens Arms Road Ponds,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
+253,Greta Wood and Windy Bank Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+254,Grey Heights Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
+255,Grimehills Moor,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+256,Grimsargh Reservoirs,2,1,,,,,,,,,1,,2,,3,,,2,,,,,,,,6,11,222,12
+257,Grimshaw Brook Valley,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,7,0
+258,Grizedale Reservoir,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+259,Hagg Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
+260,Haighton Park and Fulwood Park Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
+261,Hall Hill Farm Pond,,,,,,,,,,,,,1,,,,,,,,,,,,,1,1,11,1
+262,Halsall and Plex Mosses,,,,,,,,,,,,,,,2,,,,,,,,,,,1,2,20,2
+263,Hampsons Flushes and Scrub,,,,,,,,,,,,,,,,,,,2,,,,,,,1,2,148,2
+264,Hamstone Gill Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+265,Harrock Hill,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,5,1
+266,Haskayne Cutting,1,2,1,,,,1,,,,,,,,7,,,3,,,,,,,,6,15,232,15
+267,"Haslingden Grane, Valley and Reservoirs",,,,,,,,,,,,,,,6,,,,1,,,,1,,,3,8,78,11
+268,Haslingden Moor Escarpment,1,,,,,,,,,,,,,,,,,,,,,,,,,1,1,4,1
+269,Haugh Wood,,,,,,,,,,,1,,,,,,,,,,,,,,,1,1,4,1
+270,Haw Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,18,0
+271,Hawthorns Rocks,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+272,Hazelhurst Clough and Turton Golf Course Roughs,,,,,,,,,,,,,,,,,,,2,,,,,,,1,2,115,4
+273,Hazelwood Farm Grasslands,,,,,,,,,,,1,,,,,,,,,,,,,,,1,1,5,1
+274,Heald Brow (Including Fleagarth Wood and Magstone Wood),5,8,2,,,1,1,,,,7,,,,14,,1,8,5,,,,1,,,11,53,801,65
+275,Heald Moor and Deerplay Moor,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+276,Heald Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,82,0
+277,Healey Dell LNR,,,,,,,1,,,,,,,,,,,,,,,,,,,1,1,107,1
+278,Healey Nab,5,,,,,,2,,,,,1,1,,12,,,4,4,,,,1,,,8,30,119,37
+279,Helks Wood Farm Pasture,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
+280,Hell Clough,,,,,,,,,,,,,,,,,,,,1,,,,,,1,1,38,1
+281,Herons Reach Golf Course/Marton Mere Habitat Complex,,,,,,,,,1,,,,,,2,,,,,,,,,,,2,3,92,3
+282,"Hesketh Bank Brickworks, South",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,59,0
+283,Heysham Cliffs and Headland,5,1,,,,,,,,,,,,,18,,,5,,,,,,,,4,29,77,31
+284,Heysham Golf Course Reedbed,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+285,Heysham Moss-land Adjoining SSSI,1,,1,,,,1,,,,,,,1,,,,,3,,,,1,,,6,8,390,8
+286,Heysham Nature Reserve,13,4,,,,,2,,,,5,,,1,43,,,9,7,,,,2,,,9,86,1512,163
+287,Hic-bibi Claypit,,1,,,,,,,1,,,,,1,7,,,1,2,,,,1,,,7,14,333,15
+288,High Brows Covert,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+289,High Buckbank and Low Buckbank Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
+290,"High Wood, Breast Wood and Fairy Hole Wood",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
+291,Higher Boarsgreave Lodge,,,,,,,,,,,,,,,,,,,,1,,,,,,1,1,51,1
+292,Higher Fence Wood Meadows,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+293,Higher Heysham Knoll,,1,,,,,,,,,,,,,5,,,,,,,,,,,2,6,42,6
+294,Higher Old Laund Pastures,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,32,1
+295,Higher Red Lees Pastures,,,,,,2,,,,,,,,,,,,,,,,,,,,1,2,2,2
+296,"Higher Whittaker Inbye, Belmont",,,,,,,,,,,,,,,1,,,,,,,,1,,,2,2,58,5
+297,"Hill Top Clough and Grange Brook, Belmont",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
+298,Hill Top Clough Pasture,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,22,2
+299,Hoddlesden Moss,,,,,,,,,,,,,,,1,,,,,,,,1,,,2,2,38,15
+300,Holcombe Moor,1,,,,,,,,,,,,,,3,,,,2,,,,1,,,4,7,75,44
+301,Hole House and Lower House Grasslands,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,25,0
+302,Hole House Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,45,0
+303,Holland Fold Field,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,9,0
+304,Holland Moss,,,,,,,,,,,,,,,2,,,,1,,,,,,,2,3,37,3
+305,Holland Wood,,,,,,,,,,,,,,,,,,1,,,,,,,,1,1,4,1
+306,Hollins Wood and Dinckley Fields,,,,,,,,,,,,,,,2,,,,,,,,,,,1,2,12,2
+307,Holmeswood Woodlands,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,78,1
+308,Holt Brow Wood and Foxholes Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+309,Horse Close Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,12,0
+310,Houghton Hag,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,11,1
+311,Howick Hall Ponds,,,,,,,,,1,,,,4,,,,,,,,,,,,,2,5,145,7
+312,Howson's New Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+313,Hunger Hill Farm Fields and Ponds,,,,,,,,,,1,,,1,1,,,,,,,,1,,,,4,4,78,5
+314,Hunter's Hill Delf and Hawett Hill Delf,2,2,,,,,1,,,,,,3,,18,,,2,1,,,1,,,,8,30,423,57
+315,Huntroyde Demesne,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
+316,Hurst Grange Park,,,,,,,,,,,,,1,,4,,,,,,,1,1,,,4,7,196,12
+317,Hurst Well Valley,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,22,0
+318,Hyning Scout Wood and Adjoining Land,1,1,1,,,,,,,,,,1,1,,,,2,6,,,,,,,7,13,878,22
+319,ICI Hillhouse Estuary Banks,,,,,,,1,,,,,,,,2,,,,,,,,,,,2,3,29,3
+320,ICI Salt Pools,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,19,0
+321,Ings Beck Valley,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,48,0
+322,Ings Point Cliff,,,,,,,,,,,1,,,,,,,,,,,,,,,1,1,1,1
+323,Ireby Fell,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,48,0
+324,Jack Kay's (Jacks Key),7,2,,,,,,,,,,,,,27,,,2,2,,,,1,,,6,41,128,85
+325,Jackhouse Reservoir,,,,,,,,,,,,,,,1,,,,1,,,,,,,2,2,175,2
+326,Jackson's Banks Wood and Ramsholme Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+327,Joan Meadow and Gorsyfield Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,13,0
+328,Jumbles Reservoir,,,,,,,,,,,,,,,3,,,1,1,,,,,,,3,5,92,5
+329,Jumbles Wood (Bradshaw Brook),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,24,0
+330,"Kelbrook Moor, Wood and Grassland",,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,15,1
+331,King Edward VII and Queen Mary School Playing Field Margins,,,,,,,,,,,,,,,,,,,2,,,,,,,1,2,15,2
+332,King Syke Meadow,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,7,1
+333,King Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
+334,Kit Bill Wood,,,,,,1,2,,,,,,,,,,,,1,,,,,,,3,4,19,5
+335,Knipe Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+336,"Knot Clough Mire and Moorland, Hasgill Fell",,,,,,,,,,,,,,,,,,,,,,,3,,,1,3,20,5
+337,Knot Hill,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+338,Knowles' Wood Ponds,,,,,,,,,1,,,,1,,,,,,,,,,,,,2,2,74,2
+339,Lambclose Wood and Gutterflat Wood,,,,,,,1,,,,,,,,,,,,,,,,,,,1,1,6,1
+340,Lambert's Meadow,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+341,Lambing Clough Meadow,,,,,,,,,,,1,,,,,,,,,,,,,,,1,1,1,1
+342,Lancaster Canal Whole Length in Lancashire Including Glasson Branch,1,,,,,,1,,,,1,,1,,4,,,,4,,,,,,,6,12,546,13
+343,Lancaster Moor Hospital Grassland,,,,,,,,,,,,,,,2,,,,,,,,,,,1,2,12,2
+344,Land at Outlay,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,10,0
+345,Laund Wood,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,6,1
+346,Lea Marsh,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+347,Lead Mines Clough andTwitch-Hills Clough,1,,,,,,,,,,,,,,,,,1,1,,,,,,,3,3,53,3
+348,"Leaper's Wood, Bowman Stout Wood and Slack's Wood",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,13,0
+349,Leathercote Wood,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,16,1
+350,Leathercote Wood and Holme Wood,,,,,,,1,,,,,,,,,,,,,,,,,,,1,1,50,1
+351,Leck Beck Valley (North),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,42,0
+352,Leck Fell Heathland Outside Leck Beck Head Catchment Area SSSI,,,,,,,,,,,,,,,,,,,3,,,,,,,1,3,99,4
+353,Lee Quarry,,,,,,,,,,,,4,2,,,,,,,,,,1,,,3,7,215,19
+354,Leece's Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
+355,Leeds/Liverpool Canal (Walton Summit Branch),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,9,0
+356,"Leeds/Liverpool Canal Section, Barrowford Locks to Foulridge Tunnel",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+357,"Leeds/Liverpool Canal Section, Foulridge Wharf to County Boundary",1,,,,,,,,,,,,,,,,,,,,,1,,,,2,2,66,4
+358,"Leeds/Liverpool Canal Section, Old Hall Street to M65 Junction 12",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+359,"Leeds/Liverpool Canal, Rufford Branch",,,,,,,,,,,,,,1,3,,,,,,,,,,,2,4,28,4
+360,Lees Brook Pasture,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,1,1
+361,Lever Park,,3,,,,1,,,,,,,,,9,,,1,3,,,,1,,,6,18,368,25
+362,"Levi Well, Grindleton Forest",,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,20,1
+363,Little Cockshades Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
+364,Little Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,7,0
+365,Lomeshaye Marsh and Green,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,42,0
+366,Long Bank Wood,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,21,1
+367,Long Causeway Mire,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,5,1
+368,"Long Close Wood, Calf Close Wood and Cherry Tree Bank Wood",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+369,Long Dales Lane Fields,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
+370,Long Knots,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+371,Longridge Fell,1,1,,,,,,,,,,,,,8,,,2,9,,,,2,,,6,23,369,38
+372,Longton Brickcroft,,1,,,,,,,,,,,,,1,,,,,,,1,,,,3,3,269,3
+373,Lord's Lot Bog and Adjoining Woodland,,1,1,,,,,,,,,,,,8,,,5,6,,,,2,,,6,23,701,34
+374,Loud Mytham Pasture,,,,,,,,,,1,,,,,,,,,,,,,,,,1,1,1,1
+375,"Low Meadows, North and Wham Ditch",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+376,Lower Blacko Water,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,9,0
+377,Lower Dean Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+378,Lower Helks Pastures,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,17,0
+379,Lower House Lodges,,,,,,,,,,1,,,1,,,,,,,,,,,,,2,2,31,2
+380,Lower House Plantation,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+381,"Lower Red Lees, Buckden Wood and Ox Hey Wood",,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,25,2
+382,Lower Ridding Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+383,Lower Rivington Reservoir,,,,,,1,,,,,,,,,,,,,2,,,,,,,2,3,96,3
+384,Lower Whitendale Clough,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+385,Lundsfield Quarry Central,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+386,Lundsfield Quarry North,,,,,,,,,,,,,,,1,,,,1,,,,,,,2,2,50,2
+387,Lundsfield Quarry South,,2,,,,,,,,1,,,,1,,,,,1,,,,,,,4,5,92,5
+388,Lytham Foreshore Dunes and Saltmarsh,18,,,,,,,,,,4,,,,10,,,2,1,,,,,,,5,35,404,52
+389,Lytham Hall Woods,,,,,,,1,,,,,,1,,7,,,,,,,,,,,3,9,97,9
+390,Lytham Moss,,,,,,,,,,,,,1,,,,,1,,,,,,,,2,2,67,2
+391,Lytham Moss Copses,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,11,0
+392,Maiden Bridge Meadow,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+393,Mainstones,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
+394,Manor House Farm Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+395,Marles Wood,1,,,,,,,,,,,,,,1,,,,,,,,,,,2,2,43,2
+396,Marsh Farm Fields,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+397,Martholme Railway,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+398,Martin Mere Mosslands,,1,,,,,,,,,,,,,,,,,,,,,,,,1,1,107,1
+399,Mason's Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,15,0
+400,Meadows Adjoining Far Holme Meadow SSSI,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+401,Meldham Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+402,Melling Green,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+403,Melling Moor,,,,,,,,,,,,,,,,,,1,1,,,,,,,2,2,43,2
+404,Melling's Wood and Dark Wood,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,4,1
+405,"Mercyfield Wood, Sandiford Wood and Green Rid Wood",,4,,,,,,,,,,,,,,,,,,,,,,,,1,4,11,4
+406,Mere Brow (Leisure Lakes),,1,,,,,,,,,,,1,,,,,,,,,,,,,2,2,53,2
+407,Mere Sands Wood,7,8,1,,,4,1,1,,,1,,2,5,17,1,,5,8,1,1,,1,,,16,64,2773,119
+408,Michelin Factory and Smallshaw Industrial Estate Grounds,,,,,,,,,,,,1,,1,,,,,,,,,,,,2,2,28,2
+409,Middleton Former Refinery Site,2,1,1,,,,1,,1,,2,,,2,17,,,8,5,1,,,1,,,12,42,1613,83
+410,Mill Brook Valley,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+411,Mill Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+412,"Mireynook, Lambhill Farm, Slaidburn - Bentham Road; Bowland Forest High",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+413,Mitton Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
+414,Moor Gill Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+415,Moor Isles Clough,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,2,1
+416,Moor Lane Roadside Verges,,1,,,,,,,,,,,,,,,,,,,,,,,,1,1,7,1
+417,Moor Piece,1,,,,,,,,,,,,,,,,,,3,,,,,,,2,4,62,4
+418,"Morecambe Wood, Flat Wood and Storrs Brow",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+419,Moyser Wood and Angerham Wood,,1,,,,,3,,,,,,,,,,,,,,,,,,,2,4,23,4
+420,Much Hoole Moss,,,,,,,,,,,,,,,,,,,3,,,,,,,1,3,20,3
+421,Musbury Valley,,,,,,,,,,,,,,,2,,,,,,,,1,,,2,3,17,3
+422,Myers Dyke,,1,,,,,,,,,,,,,1,,,,,,,,,,,2,2,4,2
+423,Nan King's Grasslands,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+424,"Nanny's Breast Wood, Bannister Hey Wood and Brock Mill",1,5,,,,,6,,,,,,,,5,,,,,1,,,,,,5,18,346,21
+425,Neddy Park Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+426,New House Flushes,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+427,New Laund Hill,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
+428,New Park Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+429,Newton Beck Valley,,1,,,,,1,,,,,,,,3,,,1,,,,,,,,4,6,161,7
+430,"Nicka Wood/ Wisp Wood, (Including Skelbow Foot Wood and Field Foot Wood)",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
+431,Nicky Nook,4,,,,,,1,,,,,,2,,15,,,3,2,,,,,,,6,27,230,38
+432,Nightfield Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+433,Nipe Lane,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+434,Norcross Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+435,Norden Valley,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
+436,"Nottage Crag, Belt Wood and Adjoining Woodland and Scrub",1,,,,,,,,,,1,,,,6,,,2,1,,,,,,,5,11,107,15
+437,Nuck's Wood,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,32,2
+438,Ogden Valley (Raven Shore and Lower Cockham),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+439,"Old Adam's Hill Troughs, Belmont",,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,12,5
+440,"Old Park Plantation, New Marls Wood and Sager Heys Plantation",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
+441,Old Park Wood,,3,,,,3,2,,,,,,,,,,,,,,1,,,,,4,9,25,9
+442,Old Russia Pastures,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,13,0
+443,Old Wennington Mire,,,,,,,,,,,,,,,3,,,,,,,,,,,1,3,18,3
+444,"Ooze Castle Wood, Rock Haugh Clough and Tinkler's Brook",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+445,Orchard Field,,,2,,,,,,,,,,,,2,,,3,4,1,,,1,,,6,13,797,21
+446,Ormerod and Gin Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+447,Ortner Wood (Sparrow Gill),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+448,"Oswaldtwistle Moor, Haslingden Moor and Thirteen Stone Hill",,,,,,,,,,,,,,,3,,,,1,,,,1,,,3,5,59,18
+449,Outflow from Leighton Moss to Morecambe Bay,,,,,,,,,,,,,,1,,,2,,,,,,,,,2,3,27,3
+450,"Over Close Wood, Proctor Wood and Fall Coppice Wood",,,1,,,,,,,,,,,,,,,1,1,,,,,,,3,3,134,3
+451,Over Hacking Wood,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,21,2
+452,Over Hey Wood and Hougher Fall Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+453,Over Houses Great Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+454,Over Kellet Craggs,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+455,Overhead Quarry,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,27,0
+456,Owshaw Clough,,1,,,,,,,,,,,,,1,,,,3,,,,,,,3,5,66,5
+457,Park Coppice,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+458,Park Farm Brow,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,5,1
+459,Park Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
+460,Park Wood - Bottoms Beck,,1,,,,,,,,,,,,,,,,,1,,,,,,,2,2,53,2
+461,"Pasture Barn Inbye, Belmont",,,,,,,,,,,,,,,1,,,,1,,,,,,,2,2,18,2
+462,Peel Park Heathland,1,,,,,,1,,,,,,,,8,,,1,3,,,,,,,5,14,120,16
+463,Pendle Hill,,,,,,,,,,,,,,,1,,,,3,,,,,,,2,4,152,5
+464,Pickup Bank Height,,,,,,,,,,,,,,,1,,,,,,,,1,,,2,2,9,3
+465,Pilling Moss - Eagland Hill,,,,,,,,,,,,,,,3,,,,,,,,,,,1,3,62,6
+466,Pilling Moss - Head Dyke,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,82,0
+467,Planes Wood,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,17,1
+468,Plantation Road,,,,,,,,,,,,,,,,,,,,,,,1,,1,2,2,187,2
+469,Platts Lane Pits,,,,,,,1,,,1,,,2,,,,,,,,,,1,,,4,5,130,7
+470,"Pleasington Field (North), Witton Woods and Tongue Hill",,,1,,,,,,,,,,,,16,,,1,,,,,,,,3,18,91,31
+471,Pleasington Playing Fields (South),,,,,,,,,,,,,,,10,,,1,2,1,,,,,,4,14,140,21
+472,Plock Wood,,2,,,,,,,,,,,,,1,,,,,,,,,,,2,3,126,5
+473,Poorsland's Pasture,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+474,Pope Lane Ponds,,,,,,,,,,,,,1,,,,,,,,,,,,,1,1,94,1
+475,Post Office Lots,1,,,,,,,,,,2,,,,6,,,,,,,,,,,3,9,36,11
+476,"Potts Wood, Artle Dale",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,13,0
+477,Poulton's Wood and Lower Brock Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+478,"Powley Wood (Including Beck Gill Wood, Scroggy Wood, Audland Close Wood, Stubb Wood and Tenter Hill Wood)",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
+479,Preston Junction LNR and Adjacent Habitats,,,,,,,,,,,,,,,8,,,,,,,,1,,,2,9,128,22
+480,Priestly Clough and East Lancashire Railway,,,,,,,,,,,,,,,4,,,1,,,,,,,,2,5,20,5
+481,Primrose Lodge,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+482,Priory Meadows,,1,,,,,,,,,,,,,,,,,,,,1,1,,,3,3,21,3
+483,"Quarry Wood (Including Hoskin's Wood, Mill Wood and Spout Brow Wood)",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+484,Queen's Promenade Coastal Grassland - Blackpool North Shore Boating Pool to Little Bispham,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,9,0
+485,Rabbit Lane Meadow,,,,,,,,,,,,,1,,,,,,,,,,,,,1,1,9,1
+486,Raid Deep Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,24,0
+487,Rainsber Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+488,Rakes Head,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,68,0
+489,Ram's Close Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
+490,Ramsbotham Wood and Miller Wood,,,,,,,,,,,,,1,,,,,,,,,1,,,,2,2,25,2
+491,Rawcliffe Moss,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,43,1
+492,Red Moss,,,,,,,,,,,,,,,2,,,,,,,,,,,1,2,28,2
+493,Rimington Moor,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+494,River Conder Valley,,,,,,,,,,,,,,,2,,,,,,,,,,,1,2,37,2
+495,River Darwen Field,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,1,1
+496,River Don - Brun Valley,,,,,,,,,,,,,,,10,,,2,4,,,1,1,,,5,18,258,20
+497,River Douglas Estuary,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,18,0
+498,River Hindburn,,,,,,,,,,,,,,,,,,2,,,,,,1,,2,3,81,3
+499,River Hodder From Confluence with River Ribble Upstream to Cross of Greet Bridge/ Bowland Fells SSSI Boundary,,,,,,,,,,,,,,,,,,,,,,1,,1,,2,2,65,3
+500,River Lune,5,8,,,1,,2,,,,,,6,1,28,1,1,6,4,2,3,1,,3,,15,72,1369,107
+501,"River Ribble from London Road Bridge Preston, in West, to County Boundary, in East",,2,,,,,1,,,,,,,,10,,,,1,,5,1,,1,,7,21,339,29
+502,"River Ribble, Lower Tidal Section",,,,,,,,,,,1,,,,,,,,,,,,,,,1,1,178,1
+503,"River Ribble, Upper Tidal Section",,,,,,,,,,,,,,,3,,,,,,,,,,,1,3,37,4
+504,River Roeburn,,,,,,,,,,,,,,,1,,,,,2,,,,,,2,3,28,3
+505,River Wyre - Upper Tidal Section,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,2,1
+506,Robins Lane Pond Cluster,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,9,0
+507,Roddlesworth Valley,,3,,,,,,,,,,,,,12,,,2,5,3,,,1,1,,7,27,239,48
+508,Roeburndale Grasslands,1,,,,,,,,,,1,,,,,,,1,3,,,,,,,4,6,209,6
+509,Roper Wood and New Plantation,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
+510,Rossall Lane Wood and Pasture,,2,,,,,,,,,,,,,,,1,,,,,,,,,2,3,13,3
+511,Rossall School Fields - Ditches and Bankings,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+512,"Roundwood Swamp, Meadows and Scrub",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+513,Rowton Brook Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+514,Royal Lytham St. Annes Golf Course,,,,,,,,,,,,,,,2,,,,,,,,,,,1,2,75,2
+515,Ruff Wood,1,,,,,,,,,,1,,,,3,,,,1,,,,,,,4,6,59,7
+516,Rufford Park (New),,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,4,1
+517,Rufford Railway Hollows,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,16,1
+518,Rushy Hill,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+519,Sagar's Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,36,0
+520,"Salisbury Garden, Woodside Drive",,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,5,1
+521,Salthill Quarry,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,24,1
+522,Sandy Brook,,1,,,,,,,,,,,,,1,,,1,,,,,,,,3,3,31,4
+523,Savick Bridge,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,15,0
+524,Scarisbrick Hall Woods and Dam Wood,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,51,1
+525,Seed Park,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,9,0
+526,Shaw Brook and Mill Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
+527,"Shaw, Altcar and Ruin Woods",,,,,,1,,,,,,,,,,,,,,,,,,,,1,1,8,1
+528,Shaw's Clough and Shaw's Wood,,,,,,,,,,,,,,,1,,,,,2,,,,,,2,3,41,3
+529,Shay Wood and Lent Bank Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+530,Sheddon Clough,1,,,,,,,,,,,,,,7,,,,1,,,,,,,3,9,38,10
+531,"Shoefoot Wood, Park House Wood and Parks Wood",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,20,0
+532,Silverdale Coastal Cliffs and 'The Lots',1,,,,,,,,,,,,,,1,,,,,,,,,,,2,2,11,2
+533,Silverdale Golf Course,1,10,1,,,,,,,,1,,,1,13,,,9,3,,,,,,,8,39,758,44
+534,Silverdale Golf Course East,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+535,Silverdale Moss,,3,3,,,,,,,,,,,1,,,,5,1,,,,,,,5,13,709,17
+536,Simms Clough,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,12,0
+537,Skippool Marsh and Thornton Bank,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
+538,Skirden Beck South,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,33,0
+539,Slate Brook Field (Valentine's),,,,,,,,,,,,1,,,,,,,,,,,,,,1,1,30,1
+540,Snab Beck Wood and Crow Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+541,Snab Pasture,1,,,,,,,,,,,,,,,,,,,,,,,,,1,1,10,1
+542,Spen Wood,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,5,1
+543,Spring Wood,1,2,1,,,,1,,,,,,,,3,,,2,1,1,,,1,,,9,13,327,15
+544,Springs Wood,,,,,,,1,,,,,,,,,,,,1,1,1,,,,,4,4,75,4
+545,"St Saviour's Churchyard, Aughton",,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,35,1
+546,St. Anne's Old Links Golf Course and Blackpool South Railway Line,1,,,,,,,,,,,,5,,1,,,,1,,,,,,,4,8,129,11
+547,St. Peter's Churchyard,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,16,1
+548,"Stake Moss, Belmont",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
+549,Stanworth Valley Grassland,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+550,Stanworth Valley Wood - West,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,17,0
+551,"Stanworth Valley Woods - East  (Stockclough, Heald and Hole Bottom Woods)",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
+552,Stanworth Woods and Reservoir (Star Paper Mill Woods),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+553,Starrick's Pastures,1,,,,,,,,,,,,,,,,,,,,,,,,,1,1,18,2
+554,Steamtown,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,4,0
+555,"Stephen Park, Gisburn Forest",,,,,,,,,,,,,,,,,,,,,,,,,,0,0,10,0
+556,Stocks Reservoir,1,1,,,,,,,,,,,,,,,,,,,,,,,,2,2,58,2
+557,Stronstrey Bank,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,14,1
+558,Stubbins Nature Reserve and Woodland,,,1,,,,,,,,,,,,,,,1,1,,,,,,,3,3,134,3
+559,"Stubbins Wood (Including Bull Gill Wood, High Holme Wood, Tenter Hill Wood, Far Plain Wood, Bent Close Wood and Long Field Wood",,,,,,,,,,,1,,,,,,,,,,,,,,,1,1,2,1
+560,Stydd Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+561,Sugar Loaf,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+562,Sullom Wood and Curwen Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,16,0
+563,Sunnyhurst Fields,,,,,,,,,,,,,,,4,,,,,,,,1,,,2,5,22,9
+564,Sunnyhurst Wood,,,,,,,,,,,,,,,6,,,1,,2,,,,,,3,9,77,13
+565,Swaintley Hill Fields,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,17,0
+566,Swaney Holme Wood and New Ground Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+567,Swans Wood (Including Far Close Wood),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+568,Swanside Beck and Smithies Brook Valley,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,12,0
+569,Swantley,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+570,Swinden Bridge Valley,,,,,,,,,,,,,,,,,,,,3,,,,,,1,3,33,3
+571,Syd Brook Valley,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,8,0
+572,Tan House Valley,,,,,,,,,,,,,,,13,,,2,,,,,,,,2,15,62,18
+573,Tawd Valley Park,,1,,,,,,,,,,,,,4,,,1,,,,,,,,3,6,151,14
+574,Tawd Valley Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,18,0
+575,Temmera Wood,1,,,,,,,,,,,,,,,,,,,,,,,,,1,1,25,1
+576,Tennis Court Field,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+577,Tennis Court Pond,,,1,,,,,,,,,,,,,,,1,,,,,,,,2,2,102,2
+578,The Bog Field,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+579,The Goit,,,,,,,,,,,,,,,3,,,,,,,,1,,,2,4,51,5
+580,The Stables Bank,,,,,,,,,,,,,,,,,,1,1,,,,,,,2,2,56,2
+581,Thornybank Clough,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,3,1
+582,Thrang Coppice,,1,,,,,1,,,,1,,,,7,,,1,2,,,,,,,6,13,66,13
+583,Thrang End and Creep-a-Crawl Woods,,,,,,,,,1,,,,,,,,,,,,,,,,,1,1,67,1
+584,Thrang Fields,,,,,,,,,,,,,,,2,,,,,,,,,,,1,2,30,2
+585,Three Lowes Mire,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,2,1
+586,Three Nooked Shaw Clough,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+587,Throslock Wood,,,,,,,,,,,,,,,7,,,,,,,,,,,1,7,56,8
+588,Thrush Gill Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,12,0
+589,Thursden Valley,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,16,0
+590,Tinsley's Lane Moss,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,33,1
+591,Top Hebor and Farther Laithe Grasslands,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+592,Trowbarrow Pasture,,,,,,,,,,,1,,,,,,,,,,,,,,,1,1,5,1
+593,Trowbarrow Quarry and The Trough Plantation,8,6,1,,,,3,,,,5,,,1,27,,,6,4,,,,1,,,10,62,576,96
+594,Troy Plantation,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+595,Troy Quarry,,,,,,,,,,,,,,,1,,,,,,,,1,,,2,2,37,5
+596,Tunstall Church and Churchyard,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,7,0
+597,"Turnholes Flushes and Grassland, Wycoller",,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,1,1
+598,Turton and Longworth Moors,,,,,,,,,,,,,,,3,,,,,,,,1,,,2,4,39,6
+599,Turton Heights,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,22,1
+600,Twiston Beck Valley,,,,,,,,,,,,,,,,,,,,3,,,,,,1,3,12,3
+601,Ulnes Walton,,,,,,,,,,,,,2,,,,,,,,,,,,,1,2,206,3
+602,Upper Hindburn Valley - Grassland and Woodland Between Stairend Bridge and Botton Bridge,,,,,,,,,,,,,,,1,,,1,,,,,,,,2,2,107,2
+603,Upper Longworth Clough,,,,,,,,,,,,,,,,,,2,,2,,,,,1,3,5,144,5
+604,Upper Rivington Reservoir,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,32,1
+605,Valley of the River Dunsop,1,,,,,,,,,,,,,,1,,,,,,,,,,,2,2,23,2
+606,Waddington Fell and Browsholme Moor,,,,,,,,,,,,,,,2,,,,,,,,2,,,2,4,23,4
+607,"Walletts Wood, Copper Works Wood and Big Wood",,,,,,,,,,,,,,,,,,,,,,,,,1,1,1,75,1
+608,Walmden Clough,1,,,,,,,,,,,,,,,,,2,,3,,,,,,3,6,67,7
+609,Warton Brows,,,,,,,,,,,,,1,,,,,,,,,,,,,1,1,57,1
+610,Warton Crag North of Occupation Road (Including Grisedale Wood and Stoney Wood),,17,1,,,7,5,,,,1,,,,25,,,6,,,,,,,,7,62,543,130
+611,Warton Crag Quarry and Cliffs,,4,,,,,1,,,,2,,,,19,,,9,2,,,,,,,6,37,669,57
+612,Warton Crag South of Occupation Road,1,1,1,,,,,,,,,,,1,5,,,5,3,,,,,,,7,17,1057,30
+613,Wash Dub Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,10,0
+614,Waterside and Pickup Bank Valley,,1,,,,,,,,,,,,,10,,,2,1,,,,,,,4,14,134,19
+615,Wayoh Reservoir,,,,,,,,,,,,,,,3,,,,,,,,,,,1,3,104,4
+616,Well Beck Wood (Including Helks Home Wood and Middlefield Wood),,,,,,,,,,,,,,,,,,1,2,,,,,,,2,3,443,6
+617,Wesham Marsh,,,,,,,,,,1,,,,,4,,,,1,,,,,,,3,6,109,7
+618,West Clough Wood,,,,,,,,,,,,,,,,,,,,2,,,,,,1,2,19,2
+619,West Hall Park (Big Wood),,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+620,Westby Clay Pit,,,,,,,,,,,,,,1,,,,,,,,,1,,,2,2,22,2
+621,Westheads Clough,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+622,Whave's Brook Fields,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,6,0
+623,Wheelton Plantation,,,1,,,,,,,,,,,,,,,1,3,1,,,1,,,5,7,185,8
+624,Whinney Bank and Feniscowles Woods,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,7,1
+625,White Coppice Cricket Field,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+626,White Hough and Hugh Woods,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,1,1
+627,White Moor and Weets Hill,,,,,,,,,,,,,,,1,,,,,,,,1,,,2,2,14,2
+628,White Moss,,5,,,,3,,,,,,,,,,,,1,1,,,,,,,4,10,239,11
+629,Whittingham Mires and Ponds,,,,,,,,,,,,,,,,,,,,,,,1,,,1,1,50,1
+630,Whittlestone Head Clough,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,31,1
+631,Wild Bottom's Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
+632,Wild Carr Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,5,0
+633,Winder Wood and Hill Field Pastures,,,,,,,,,,,2,,,,,,,1,3,,,,,,,3,6,98,8
+634,Winderkeer Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,76,0
+635,Windmill Fields,,,,,,,,,,,,,,,2,,,,,,,,,,,1,2,24,3
+636,Winsnape Wood and Snape Rake Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,18,0
+637,"Winter Hill, Rivington Moor and Daddy Meadows",,,,,,,,1,,,,,,,7,,,2,5,,,,1,,,5,16,177,38
+638,Withnell and Wheelton Moors and White Coppice,,1,1,,,,,,,,,,,,7,,,2,13,1,,,3,,,7,28,470,65
+639,Withnell Fold LNR,,,,,,,,,,,,,1,,,,,,,,,,,,,1,1,40,1
+640,Withray Farm Pastures,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+641,Wood Lane Pasture,,,,,,,,,,,,,,,8,,,,,,,,,,,1,8,13,8
+642,Wood Top Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+643,Woodfold and Jeffery Woods,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,10,0
+644,Woodhouse Farm Swamp and adjacent ponds,,,,,,,,,,,,,1,,,,,,,,,,,,,1,1,94,1
+645,Woodwards Plantation,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+646,"Woodwell (Including Bottoms Wood, Scout Wood, Pointer Wood and Long Wood)",,,,,,,,,,,,,,,4,,,,,,,,,,,1,4,157,4
+647,Worden Wood,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,2,0
+648,"Worsaw Hill, Warren Hill, Crow Hill and The Ridge",,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,81,2
+649,Wray Wood Moor,,,,,,,,,,,,,,,,,,,1,,,,,,,1,1,47,1
+650,Wycoller Beck,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,14,0
+651,Wycoller Pastures,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,1,0
+652,Wyre Valley Gravel Pits,,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,108,1
+653,"Yarnsdale, Cadshaw",1,1,,,,1,,,,,,,,,4,,,,1,,,,,,,5,8,33,9
+654,Yarrow Bank,,,,,,,,,,,,,,,,,,,,,,,,,,0,0,3,0
+655,"Yarrow Head Valley, Sam Pasture and Flushes",1,,,,,,,,,,,,,,,,,,1,,,,1,,,3,3,34,3
+656,Yarrow Valley (Pincock),,,,,,,,,,,,,,,1,,,,,,,,,,,1,1,3,1
+657,Yarrow Valley Park,,3,,,,,1,,,,,,,,7,,,1,,,,,,,,4,12,244,19

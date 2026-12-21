@@ -1,26 +1,26 @@
 Preprocessed records:
-  Records: 397,654
-  Records with a SAT value: 15,311
-  Records without a SAT value: 382,343
+  Records: 232,720
+  Records with a SAT value: 13,366
+  Records without a SAT value: 219,354
   Unique taxa per SAT:
     bare sand & chalk: 77
-    bark & sapwood decay: 132
+    bark & sapwood decay: 130
     epiphyte fauna: 9
     exposed sea-cliff: 2
     fast flowing streams & waterfalls: 6
     fungal fruiting bodies: 23
     heartwood decay: 26
-    montane & upland: 8
+    montane & upland: 7
     moss & tussock fen: 8
-    northern lakes & lochs: 5
-    open short sward: 47
+    northern lakes & lochs: 4
+    open short sward: 46
     open water in acid mire: 7
     open water on disturbed mineral sediments: 26
     reed-fen & pools: 22
     rich flower resource: 103
     riparian sand: 3
     saltmarsh & transitional brackish marsh: 28
-    scrub edge: 78
+    scrub edge: 77
     scrub-heath & moorland: 87
     seepage: 13
     shingle banks: 9

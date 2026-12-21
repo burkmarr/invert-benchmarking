@@ -35,6 +35,37 @@
 	border-top: 1px solid #dce5e5;
 }
 
+.record-species-list {
+	display: grid;
+	gap: 5px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.record-species-entry {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.record-species-name {
+	overflow-wrap: anywhere;
+}
+
+.record-status-tag {
+	flex: 0 0 auto;
+	padding: 1px 5px;
+	color: var(--record-status-color, #708078);
+	background: #f5f8f7;
+	border: 1px solid var(--record-status-color, #708078);
+	border-radius: 999px;
+	font-size: 9px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
 .map-feature-popup-section h3 {
 	margin: 0 0 6px;
 	color: #263d49;
